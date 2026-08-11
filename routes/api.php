@@ -1,0 +1,20 @@
+<?php
+
+use App\Http\Controllers\Auth\AuthController;
+use Illuminate\Support\Facades\Route;
+
+// TODO: Add throttling middleware to prevent brute force attacks
+Route::post('/login', [AuthController::class, 'login'])
+    ->name('login');
+    
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware('auth:sanctum')
+    ->name('register');
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth:sanctum')
+    ->name('logout');
+
+Route::get('/me', [AuthController::class, 'me'])
+    ->middleware('auth:sanctum')
+    ->name('me');

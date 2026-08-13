@@ -5,6 +5,7 @@ namespace Database\Seeders;
 // use App\Models\User;
 
 use App\Models\HrisUser;
+use App\Models\PersonalInfo;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -17,7 +18,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // PersonalInfo::factory(10)->create();
 
         HrisUser::factory()->create([
             'firstname' => 'Gagagam',

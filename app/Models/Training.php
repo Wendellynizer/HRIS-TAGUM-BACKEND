@@ -10,6 +10,8 @@ class Training extends Model
 
     protected $primaryKey = 'PMID';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'ControlNo',
         'Training',

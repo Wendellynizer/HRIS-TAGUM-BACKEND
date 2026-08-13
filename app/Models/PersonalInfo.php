@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class PersonalInfo extends Model
 {
-
     use HasFactory;
 
     protected $table = 'xPersonal';
@@ -62,7 +61,7 @@ class PersonalInfo extends Model
         'Q5',
         'R5',
         'Q6',
-        'R6',   
+        'R6',
         'Q7',
         'R7',
         'Tax',
@@ -80,7 +79,6 @@ class PersonalInfo extends Model
             'DateAccom' => 'datetime',
         ];
     }
-
 
     public function personalInfoAddition(): HasOne
     {
@@ -110,6 +108,11 @@ class PersonalInfo extends Model
     public function ngos(): HasMany
     {
         return $this->hasMany(NGO::class, 'CONTROLNO', 'ControlNo');
+    }
+
+    public function organizations(): HasMany
+    {
+        return $this->hasMany(Organization::class, 'ControlNo', 'ControlNo');
     }
 
     public function trainings(): HasMany

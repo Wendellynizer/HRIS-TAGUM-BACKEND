@@ -10,6 +10,8 @@ class WorkExperience extends Model
 
     protected $primaryKey = 'ID';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'CONTROLNO',
         'WFrom',

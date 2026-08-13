@@ -8,7 +8,9 @@ class Education extends Model
 {
     protected $table = 'xEducation';
 
-    protected $primaryKey = 'PM ID';
+    protected $primaryKey = 'PMID';
+
+    public $timestamps = false;
 
     protected $fillable = [
         'ControlNo',
@@ -17,9 +19,9 @@ class Education extends Model
         'Degree',
         'NumUnits',
         'YearLevel',
-        'DateAttended',
+        'DateAttend',
         'Honors',
         'Graduated',
-        'Orders'
+        'Orders',
     ];
 }

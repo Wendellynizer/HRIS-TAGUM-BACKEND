@@ -6,9 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class PersonalInfoAdditional extends Model
 {
-    protected $table = 'xPersonalInfoAdditional';
+    protected $table = 'xPersonalAddt';
 
     protected $primaryKey = 'ID';
+
+    public $timestamps = false;
 
     protected $fillable = [
         'ControlNo',

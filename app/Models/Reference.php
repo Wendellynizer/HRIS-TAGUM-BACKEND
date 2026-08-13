@@ -10,6 +10,8 @@ class Reference extends Model
 
     protected $primaryKey = 'PMID';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'ControlNo',
         'Names',

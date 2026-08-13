@@ -8,6 +8,8 @@ class PersonalDiversity extends Model
 {
     protected $table = 'xPersonalDiversity';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'controlno',
         'Religion',

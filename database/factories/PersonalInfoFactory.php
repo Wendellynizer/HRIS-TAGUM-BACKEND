@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
-use Illuminate\Support\Str;
 use App\Enums\CivilStatus;
 use App\Enums\Gender;
 use App\Models\PersonalInfo;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<PersonalInfo>
@@ -20,59 +22,409 @@ class PersonalInfoFactory extends Factory
      */
     public function definition(): array
     {
+        static $counter = null;
+
+        if ($counter === null) {
+            $currentMaxControlNo = (int) (PersonalInfo::query()->max('ControlNo') ?? 0);
+            $counter = $currentMaxControlNo + 1;
+        }
+
         return [
-            'ControlNo' => $this->faker->unique()->randomNumber(6),
+            'ControlNo' => sprintf('%06d', $counter++),
+
+            // xPersonal
             'Surname' => $this->faker->lastName(),
-            'FirstName' => $this->faker->firstName(),
-            'MiddleName' => $this->faker->lastName(),
+            'Firstname' => $this->faker->firstName(),
+            'Middlename' => $this->faker->lastName(),
             'Sex' => $this->faker->randomElement(Gender::cases())->value,
             'CivilStatus' => $this->faker->randomElement(CivilStatus::cases())->value,
-            'MaidenName' => $this->faker->randomElement([$this->faker->lastName(), null]),
-            'SpouseName' => $this->faker->randomElement([$this->faker->name(), null]),
-            'Occupation' => Str::limit(fake()->jobTitle(), 50, ''),
+            'MaidenName' => $this->faker->optional()->lastName(),
+            'SpouseName' => $this->faker->optional()->name(),
+            'Occupation' => Str::limit($this->faker->jobTitle(), 50, ''),
+
+            'TINNo' => $this->faker->optional()->numerify('###-###-###'),
+            'GSISNo' => $this->faker->optional()->numerify('############'),
+            'PAGIBIGNo' => $this->faker->optional()->numerify('############'),
+            'SSSNo' => $this->faker->optional()->numerify('############'),
+            'PHEALTHNo' => $this->faker->optional()->numerify('############'),
+
             'Citizenship' => 'FILIPINO',
             'Religion' => 'ROMAN CATHOLIC',
             'BirthDate' => $this->faker->date(),
             'BirthPlace' => $this->faker->city(),
+
             'Heights' => $this->faker->randomFloat(2, 1.5, 2.0),
             'Weights' => $this->faker->randomFloat(2, 50, 100),
-            'BloodType' => $this->faker->randomElement(['A', 'B', 'AB', 'O']),
+            'BloodType' => $this->faker->randomElement([
+                'A',
+                'B',
+                'AB',
+                'O',
+            ]),
+
             'Address' => $this->faker->address(),
             'TelNo' => $this->faker->phoneNumber(),
+
             'FatherName' => $this->faker->name('male'),
             'FatherBirth' => $this->faker->date(),
             'MotherName' => $this->faker->name('female'),
             'MotherBirth' => $this->faker->date(),
+
             'Skills' => $this->faker->words(3, true),
             'Qualifications' => $this->faker->words(3, true),
+
             'Q1' => $q1 = $this->faker->randomElement(['YES', 'NO']),
-            'R1' => $q1 === 'YES' ? $this->faker->words(3, true) : null,
+            'R1' => $q1 === 'YES'
+                ? $this->faker->words(3, true)
+                : null,
 
             'Q11' => $q11 = $this->faker->randomElement(['YES', 'NO']),
-            'R11' => $q11 === 'YES' ? $this->faker->words(3, true) : null,
+            'R11' => $q11 === 'YES'
+                ? $this->faker->words(3, true)
+                : null,
 
             'Q2' => $q2 = $this->faker->randomElement(['YES', 'NO']),
-            'R2' => $q2 === 'YES' ? $this->faker->words(3, true) : null,
+            'R2' => $q2 === 'YES'
+                ? $this->faker->words(3, true)
+                : null,
 
-            'Q22' => $q22 = $this->faker->randomElement(['YES', 'NO']),
+            'Q22' => $this->faker->randomElement(['YES', 'NO']),
 
             'Q3' => $q3 = $this->faker->randomElement(['YES', 'NO']),
-            'R3' => $q3 === 'YES' ? $this->faker->words(3, true) : null,
+            'R3' => $q3 === 'YES'
+                ? $this->faker->words(3, true)
+                : null,
 
             'Q4' => $q4 = $this->faker->randomElement(['YES', 'NO']),
-            'R4' => $q4 === 'YES' ? $this->faker->words(3, true) : null,
+            'R4' => $q4 === 'YES'
+                ? $this->faker->words(3, true)
+                : null,
 
             'Q5' => $q5 = $this->faker->randomElement(['YES', 'NO']),
-            'R5' => $q5 === 'YES' ? $this->faker->words(3, true) : null,
+            'R5' => $q5 === 'YES'
+                ? $this->faker->words(3, true)
+                : null,
 
             'Q6' => $q6 = $this->faker->randomElement(['YES', 'NO']),
-            'R6' => $q6 === 'YES' ? $this->faker->words(3, true) : null,
+            'R6' => $q6 === 'YES'
+                ? $this->faker->words(3, true)
+                : null,
 
             'Q7' => $q7 = $this->faker->randomElement(['YES', 'NO']),
-            'R7' => $q7 === 'YES' ? $this->faker->words(3, true) : null,
+            'R7' => $q7 === 'YES'
+                ? $this->faker->words(3, true)
+                : null,
+
             'Tax' => $this->faker->randomFloat(2, 0, 10000),
             'IssuedAt' => $this->faker->date(),
             'IssuedOn' => $this->faker->date(),
+            'DateAccom' => $this->faker->date(),
+            'Pics' => $this->faker->optional()->imageUrl(),
         ];
+    }
+
+    /**
+     * Add randomly generated PDS-related records.
+     */
+    public function withRelations(): static
+    {
+        return $this->afterCreating(function (PersonalInfo $personalInfo): void {
+            $controlNo = $personalInfo->ControlNo;
+
+            /*
+             * xPersonalAddt
+             */
+            if ($this->faker->boolean(70)) {
+                $personalInfo->personalInfoAddition()->create([
+                    'ControlNo' => $controlNo,
+                    'EmailAdd' => $this->faker->safeEmail(),
+                    'CellphoneNo' => $this->faker->phoneNumber(),
+
+                    'SpouseFirstname' => $this->faker->optional()->firstName(),
+                    'SpouseMiddlename' => $this->faker->optional()->lastName(),
+                    'SpouseEmployer' => $this->faker->optional()->company(),
+                    'SpouseEmpAddress' => $this->faker->optional()->address(),
+                    'SpouseEmpTel' => $this->faker->optional()->phoneNumber(),
+
+                    'FatherFirstname' => $this->faker->optional()->firstName('male'),
+                    'FatherMiddlename' => $this->faker->optional()->lastName(),
+                    'MotherFirstname' => $this->faker->optional()->firstName('female'),
+                    'MotherMiddlename' => $this->faker->optional()->lastName(),
+
+                    'IP' => $this->faker->optional()->word(),
+                    'IPR' => $this->faker->optional()->sentence(),
+                    'PWD' => $this->faker->optional()->randomElement([
+                        'YES',
+                        'NO',
+                    ]),
+                    'PWDR' => $this->faker->optional()->sentence(),
+
+                    'SoloP' => $this->faker->optional()->randomElement([
+                        'YES',
+                        'NO',
+                    ]),
+                    'SoloPR' => $this->faker->optional()->sentence(),
+
+                    'Rhouse' => $this->faker->optional()->buildingNumber(),
+                    'Rstreet' => $this->faker->optional()->streetName(),
+                    'Rsubdivision' => $this->faker->optional()->word(),
+                    'Rbarangay' => $this->faker->city(),
+                    'Rcity' => $this->faker->city(),
+                    'Rprovince' => $this->faker->state(),
+                    'Rzip' => $this->faker->postcode(),
+
+                    'Pregion' => 'NCR',
+                    'Phouse' => $this->faker->optional()->buildingNumber(),
+                    'Pstreet' => $this->faker->optional()->streetName(),
+                    'Psubdivision' => $this->faker->optional()->word(),
+                    'Pbarangay' => $this->faker->city(),
+                    'Pcity' => $this->faker->city(),
+                    'Pprovince' => $this->faker->state(),
+                    'Pzip' => $this->faker->postcode(),
+
+                    'local' => $this->faker->optional()->word(),
+                    'localdetails' => $this->faker->optional()->sentence(),
+                    'country' => $this->faker->optional()->country(),
+                    'countrydetails' => $this->faker->optional()->sentence(),
+
+                    'datefiled' => $this->faker->optional()->date(),
+                    'gender' => $this->faker->optional()->randomElement([
+                        'MALE',
+                        'FEMALE',
+                    ]),
+                    'citizenshipStatus' => $this->faker->optional()->word(),
+                    'birthcountry' => $this->faker->optional()->country(),
+                ]);
+            }
+
+            /*
+             * xChildren
+             */
+            if ($this->faker->boolean(60)) {
+                $children = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 3); $i++) {
+                    $children[] = [
+                        'ControlNo' => $controlNo,
+                        'ChildName' => $this->faker->name(),
+                        'BirthDate' => $this->faker->date(),
+                    ];
+                }
+
+                $personalInfo->children()->createMany($children);
+            }
+
+            /*
+             * xEducation
+             */
+            if ($this->faker->boolean(80)) {
+                $education = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 4); $i++) {
+                    $education[] = [
+                        'ControlNo' => $controlNo,
+                        'School' => $this->faker->company(),
+                        'Codes' => $this->faker->optional()->word(),
+                        'Degree' => $this->faker->optional()->sentence(2),
+                        'NumUnits' => $this->faker->optional()->numberBetween(20, 200),
+                        'YearLevel' => $this->faker->optional()->randomElement([
+                            'ELEMENTARY',
+                            'SECONDARY',
+                            'COLLEGE',
+                            'GRADUATE',
+                        ]),
+                        'DateAttend' => $this->faker->optional()->date(),
+                        'Honors' => $this->faker->optional()->sentence(),
+                        'Graduated' => $this->faker->optional()->randomElement([
+                            'YES',
+                            'NO',
+                        ]),
+                        'Orders' => $this->faker->optional()->numberBetween(1, 10),
+                    ];
+                }
+
+                $personalInfo->educations()->createMany($education);
+            }
+
+            /*
+             * xCivilService
+             */
+            if ($this->faker->boolean(50)) {
+                $civilServices = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 2); $i++) {
+                    $civilServices[] = [
+                        'ControlNo' => $controlNo,
+                        'Codes' => $this->faker->optional()->word(),
+                        'CivilServe' => $this->faker->jobTitle(),
+                        'Dates' => $this->faker->optional()->date(),
+                        'Rates' => $this->faker->optional()->randomFloat(2, 1, 100),
+                        'Place' => $this->faker->city(),
+                        'LNumber' => $this->faker->optional()->numerify('LIC-#####'),
+                        'LDate' => $this->faker->optional()->date(),
+                    ];
+                }
+
+                $personalInfo->civilServices()->createMany($civilServices);
+            }
+
+            /*
+             * xExperience
+             */
+            if ($this->faker->boolean(70)) {
+                $experiences = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 4); $i++) {
+                    $experiences[] = [
+                        'CONTROLNO' => $controlNo,
+                        'WFrom' => $this->faker->date(),
+                        'WTo' => $this->faker->optional()->date(),
+                        'WPosition' => $this->faker->jobTitle(),
+                        'WCompany' => $this->faker->company(),
+                        'WSalary' => $this->faker->randomFloat(2, 15000, 100000),
+                        'WGrade' => $this->faker->optional()->word(),
+                        'Status' => $this->faker->optional()->randomElement([
+                            'Permanent',
+                            'Contractual',
+                            'Temporary',
+                        ]),
+                        'WGov' => $this->faker->randomElement([
+                            'YES',
+                            'NO',
+                        ]),
+                    ];
+                }
+
+                $personalInfo->workExperiences()->createMany($experiences);
+            }
+
+            /*
+             * xNGO
+             */
+            if ($this->faker->boolean(40)) {
+                $ngos = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 2); $i++) {
+                    $ngos[] = [
+                        'CONTROLNO' => $controlNo,
+                        'OrgName' => $this->faker->company(),
+                        'DateFrom' => $this->faker->optional()->date(),
+                        'DateTo' => $this->faker->optional()->date(),
+                        'NoHours' => $this->faker->optional()->randomFloat(2, 1, 100),
+                        'OrgPosition' => $this->faker->optional()->jobTitle(),
+                    ];
+                }
+
+                $personalInfo->ngos()->createMany($ngos);
+            }
+
+            /*
+             * xOrganization
+             */
+            if ($this->faker->boolean(50)) {
+                $organizations = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 3); $i++) {
+                    $organizations[] = [
+                        'ControlNo' => $controlNo,
+                        'Organization' => $this->faker->company(),
+                    ];
+                }
+
+                $personalInfo->organizations()->createMany($organizations);
+            }
+
+            /*
+             * xTrainings
+             */
+            if ($this->faker->boolean(60)) {
+                $trainings = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 4); $i++) {
+                    $trainings[] = [
+                        'ControlNo' => $controlNo,
+                        'Training' => $this->faker->sentence(3),
+                        'Dates' => $this->faker->optional()->date(),
+                        'NumHours' => $this->faker->optional()->randomFloat(2, 1, 40),
+                        'Conductor' => $this->faker->company(),
+                        'DateFrom' => $this->faker->optional()->date(),
+                        'DateTo' => $this->faker->optional()->date(),
+                        'type' => $this->faker->optional()->word(),
+                    ];
+                }
+
+                $personalInfo->trainings()->createMany($trainings);
+            }
+
+            /*
+             * xSkills
+             */
+            if ($this->faker->boolean(60)) {
+                $skills = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 3); $i++) {
+                    $skills[] = [
+                        'ControlNo' => $controlNo,
+                        'Skills' => $this->faker->words(3, true),
+                    ];
+                }
+
+                $personalInfo->skills()->createMany($skills);
+            }
+
+            /*
+             * xNonAcademic
+             */
+            if ($this->faker->boolean(30)) {
+                $nonAcademics = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 2); $i++) {
+                    $nonAcademics[] = [
+                        'ControlNo' => $controlNo,
+                        'NonAcademic' => $this->faker->sentence(3),
+                    ];
+                }
+
+                $personalInfo->nonAcademics()->createMany($nonAcademics);
+            }
+
+            /*
+             * xPersonalDiversity
+             */
+            if ($this->faker->boolean(50)) {
+                $personalInfo->personalDiversity()->create([
+                    'controlno' => $controlNo,
+                    'Religion' => $this->faker->optional()->word(),
+                    'ethnicity' => $this->faker->optional()->word(),
+                    'indigenousGroup' => $this->faker->optional()->word(),
+                    'PWD' => $this->faker->optional()->randomElement([
+                        'YES',
+                        'NO',
+                    ]),
+                    'SoloParent' => $this->faker->randomElement([
+                        0,
+                        1,
+                    ]),
+                ]);
+            }
+
+            /*
+             * xReference
+             */
+            if ($this->faker->boolean(50)) {
+                $references = [];
+
+                for ($i = 0; $i < $this->faker->numberBetween(1, 3); $i++) {
+                    $references[] = [
+                        'ControlNo' => $controlNo,
+                        'Names' => $this->faker->name(),
+                        'Address' => $this->faker->address(),
+                        'TelNo' => $this->faker->phoneNumber(),
+                    ];
+                }
+
+                $personalInfo->references()->createMany($references);
+            }
+        });
     }
 }

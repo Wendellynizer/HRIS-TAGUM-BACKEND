@@ -10,6 +10,8 @@ class CivilService extends Model
 
     protected $primaryKey = 'PMID';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'ControlNo',
         'Codes',

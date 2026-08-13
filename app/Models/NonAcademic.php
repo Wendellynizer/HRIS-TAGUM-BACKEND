@@ -10,6 +10,8 @@ class NonAcademic extends Model
 
     protected $primaryKey = 'ID';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'ControlNo',
         'NonAcademic',

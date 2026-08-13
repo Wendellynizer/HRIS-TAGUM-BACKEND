@@ -10,7 +10,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
-{   
+{
     use WithoutModelEvents;
 
     /**
@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // PersonalInfo::factory(10)->create();
+        PersonalInfo::factory()->count(50)->withRelations()->create();
 
         HrisUser::factory()->create([
             'firstname' => 'Gagagam',

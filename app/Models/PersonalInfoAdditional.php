@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class PersonalInfoAdditional extends Model
+{
+    protected $table = 'xPersonalInfoAdditional';
+
+    protected $primaryKey = 'ID';
+
+    protected $fillable = [
+        'ControlNo',
+        'EmailAdd',
+        'CellphoneNo',
+        'SpouseFirstname',
+        'SpouseMiddlename',
+        'SpouseEmployer',
+        'SpouseEmpAddress',
+        'SpouseEmpTel',
+        'FatherFirstname',
+        'FatherMiddlename',
+        'MotherFirstname',
+        'MotherMiddlename',
+        'IP',
+        'IPR',
+        'PWD',
+        'PWDR',
+        'SoloP',
+        'SoloPR',
+        'Rhouse',
+        'Rstreet',
+        'Rsubdivision',
+        'Rbarangay',
+        'Rcity',
+        'Rprovince',
+        'Rzip',
+        'Pregion',
+        'Phouse',
+        'Pstreet',
+        'Psubdivision',
+        'Pbarangay',
+        'Pcity',
+        'Pprovince',
+        'Pzip',
+        'local',
+        'localdetails',
+        'country',
+        'countrydetails',
+        'datefiled',
+        'gender',
+        'citizenshipStatus',
+        'birthcountry',
+    ];
+}

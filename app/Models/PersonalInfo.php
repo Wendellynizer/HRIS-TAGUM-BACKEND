@@ -1,0 +1,139 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class PersonalInfo extends Model
+{
+
+    use HasFactory;
+
+    protected $table = 'xPersonal';
+
+    protected $primaryKey = 'PMID';
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'ControlNo',
+        'Surname',
+        'Firstname',
+        'Middlename',
+        'Sex',
+        'CivilStatus',
+        'MaidenName',
+        'SpouseName',
+        'Occupation',
+        'TINNo',
+        'GSISNo',
+        'PAGIBIGNo',
+        'SSSNo',
+        'PHEALTHNo',
+        'Citizenship',
+        'Religion',
+        'BirthDate',
+        'BirthPlace',
+        'Heights',
+        'Weights',
+        'BloodType',
+        'Address',
+        'TelNo',
+        'FatherName',
+        'FatherBirth',
+        'MotherName',
+        'MotherBirth',
+        'Skills',
+        'Qualifications',
+        'Q1',
+        'R11',
+        'Q11',
+        'R1',
+        'Q2',
+        'Q22',
+        'R2',
+        'Q3',
+        'R3',
+        'Q4',
+        'R4',
+        'Q5',
+        'R5',
+        'Q6',
+        'R6',   
+        'Q7',
+        'R7',
+        'Tax',
+        'IssuedAt',
+        'IssuedOn',
+        'DateAccom',
+        'Pics',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'BirthDate' => 'date',
+            'IssuedOn' => 'datetime',
+            'DateAccom' => 'datetime',
+        ];
+    }
+
+
+    public function personalInfoAddition(): HasOne
+    {
+        return $this->hasOne(PersonalInfoAdditional::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(Children::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function educations(): HasMany
+    {
+        return $this->hasMany(Education::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function civilServices(): HasMany
+    {
+        return $this->hasMany(CivilService::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function workExperiences(): HasMany
+    {
+        return $this->hasMany(WorkExperience::class, 'CONTROLNO', 'ControlNo');
+    }
+
+    public function ngos(): HasMany
+    {
+        return $this->hasMany(NGO::class, 'CONTROLNO', 'ControlNo');
+    }
+
+    public function trainings(): HasMany
+    {
+        return $this->hasMany(Training::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function skills(): HasMany
+    {
+        return $this->hasMany(Skill::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function nonAcademics(): HasMany
+    {
+        return $this->hasMany(NonAcademic::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function personalDiversity(): HasOne
+    {
+        return $this->hasOne(PersonalDiversity::class, 'controlno', 'ControlNo');
+    }
+
+    public function references(): HasMany
+    {
+        return $this->hasMany(Reference::class, 'ControlNo', 'ControlNo');
+    }
+}

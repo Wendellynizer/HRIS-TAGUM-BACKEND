@@ -1,9 +1,8 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Repositories;
 
+use App\Models\PDSUpdate\PersonalInfoUpdate;
 use App\Models\PersonalInfo;
 
 class PersonalInfoRepository
@@ -12,7 +11,7 @@ class PersonalInfoRepository
         array $personalData,
         array $relatedData
     ): PersonalInfo {
-        
+
         $personalInfo = PersonalInfo::create($personalData);
 
         if (! empty($relatedData['personal_addt'])) {
@@ -88,5 +87,31 @@ class PersonalInfoRepository
         }
 
         return $personalInfo;
+    }
+
+    public function update(string $controlNo, array $data) {}
+
+    /**
+     * Get the next incremental session ID.
+     */
+    public function getNextSessionId(): string
+    {
+        $maxSessionId = PersonalInfoUpdate::query()->max('sessionID');
+
+        return (string) (((int) $maxSessionId) + 1);
+    }
+
+    /**
+     * Bulk create PDS update change requests.
+     *
+     * @param  array<int, array<string, mixed>>  $updateRecords
+     */
+    public function createUpdateRequests(array $updateRecords): bool
+    {
+        if (empty($updateRecords)) {
+            return false;
+        }
+
+        return PersonalInfoUpdate::insert($updateRecords);
     }
 }

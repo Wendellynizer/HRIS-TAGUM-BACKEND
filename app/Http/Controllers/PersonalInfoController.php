@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PDS\StorePdsPersonalUpdateRequest;
 use App\Http\Requests\PersonalInfo\StorePersonalInfoRequest;
+use App\Http\Requests\PersonalInfo\UpdatePersonalInfoRequest;
 use App\Http\Resources\PersonalInfoResource;
 use App\Models\PersonalInfo;
 use App\Services\PersonalInfoService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class PersonalInfoController extends Controller
@@ -15,7 +16,8 @@ class PersonalInfoController extends Controller
     public function index()
     {
         $personalInfo = PersonalInfo::query()
-            ->paginate(10,
+            ->paginate(
+                10,
                 [
                     'ControlNo',
                     'Surname',
@@ -43,7 +45,6 @@ class PersonalInfoController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-
     public function show(PersonalInfo $personalInfo)
     {
         $data = $personalInfo->load([
@@ -64,10 +65,39 @@ class PersonalInfoController extends Controller
         return PersonalInfoResource::make($data);
     }
 
-  
-    public function update(Request $request, PersonalInfo $personalInfo)
+    // ! NOT WORKING YET
+    public function update(
+        UpdatePersonalInfoRequest $request,
+        PersonalInfo $personalInfo,
+        PersonalInfoService $service
+    ): JsonResponse {
+        $result = $service->requestUpdate(
+            $personalInfo,
+            $request->validated()
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Personal Data Sheet update request has been sent.',
+            'data' => $result,
+            'errors' => null,
+        ], Response::HTTP_OK);
+    }
+
+    public function requestUpdate(StorePdsPersonalUpdateRequest $request, PersonalInfoService $service, PersonalInfo $personalInfo)
     {
-        //
+
+        $result = $service->requestUpdate(
+            $personalInfo,
+            $request->validated()
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Personal Data Sheet update request has been sent.',
+            'data' => $result,
+            'errors' => null,
+        ], Response::HTTP_OK);
     }
 
     public function destroy(PersonalInfo $personalInfo)

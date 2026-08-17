@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\HrisUser;
 use App\Models\User;
 
 return [
@@ -66,7 +67,7 @@ return [
             // 'driver' => 'eloquent',
             // 'model' => env('AUTH_MODEL', User::class),
             'driver' => 'eloquent',
-            'model' => App\Models\HrisUser::class,
+            'model' => HrisUser::class,
         ],
 
         // 'users' => [

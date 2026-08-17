@@ -4,12 +4,12 @@ namespace Tests\Feature\PersonalInfo;
 
 use App\Models\PersonalInfo;
 use App\Services\PersonalInfoService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
 class StorePersonalInfoTest extends TestCase
 {
-    use RefreshDatabase;
+    use DatabaseTransactions;
 
     public function test_it_creates_a_personal_data_sheet(): void
     {
@@ -70,6 +70,7 @@ class StorePersonalInfoTest extends TestCase
         $personalInfo = app(PersonalInfoService::class)->create($data);
 
         $this->assertInstanceOf(PersonalInfo::class, $personalInfo);
+        $this->assertNotEmpty($personalInfo->ControlNo);
 
         $this->assertDatabaseHas('xPersonal', [
             'ControlNo' => $personalInfo->ControlNo,
@@ -77,16 +78,33 @@ class StorePersonalInfoTest extends TestCase
             'Firstname' => 'John',
         ]);
 
-        $this->assertDatabaseCount('xChildren', 2);
-        $this->assertDatabaseCount('xEducation', 1);
-        $this->assertDatabaseCount('xExperience', 1);
-        $this->assertDatabaseCount('xSkills', 2);
+        $this->assertDatabaseHas('xChildren', [
+            'ControlNo' => $personalInfo->ControlNo,
+            'ChildName' => 'Child One',
+        ]);
+        $this->assertDatabaseHas('xChildren', [
+            'ControlNo' => $personalInfo->ControlNo,
+            'ChildName' => 'Child Two',
+        ]);
+        $this->assertDatabaseHas('xEducation', [
+            'ControlNo' => $personalInfo->ControlNo,
+            'School' => 'Test University',
+        ]);
+        $this->assertDatabaseHas('xExperience', [
+            'ControlNo' => $personalInfo->ControlNo,
+            'WCompany' => 'Test Company',
+        ]);
+        $this->assertDatabaseHas('xSkills', [
+            'ControlNo' => $personalInfo->ControlNo,
+            'Skills' => 'PHP',
+        ]);
+        $this->assertDatabaseHas('xSkills', [
+            'ControlNo' => $personalInfo->ControlNo,
+            'Skills' => 'Laravel',
+        ]);
 
-        $this->assertDatabaseCount('xOrganization', 0);
-        $this->assertDatabaseCount('xTrainings', 0);
-        $this->assertDatabaseCount('xReference', 0);
-        $this->assertDatabaseCount('xNGO', 0);
-        $this->assertDatabaseCount('xNonAcademic', 0);
-        $this->assertDatabaseCount('xCivilService', 0);
+        // Verify next creation increments ControlNo
+        $secondPersonalInfo = app(PersonalInfoService::class)->create($data);
+        $this->assertNotSame($personalInfo->ControlNo, $secondPersonalInfo->ControlNo);
     }
 }

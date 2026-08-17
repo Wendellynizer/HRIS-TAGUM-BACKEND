@@ -2,11 +2,13 @@
 
 namespace App\Mappers;
 
-//* used to map keys from snake_case to prod DB column names
+use App\Enums\ApprovalStatus;
+
+// * used to map keys from snake_case to prod DB column names
 
 class PersonalInfoMapper
 {
-    public function personalInfo(array $data, string $controlNo): array
+    public function mapPersonalInfo(array $data, string $controlNo): array
     {
         return [
             'ControlNo' => $controlNo,
@@ -129,7 +131,7 @@ class PersonalInfoMapper
         ];
     }
 
-    private function personalAdditional(array $data): array
+    public function personalAdditional(array $data): array
     {
         return [
             'EmailAdd' => $data['email_add'] ?? null,
@@ -173,6 +175,154 @@ class PersonalInfoMapper
             'citizenshipStatus' => $data['citizenship_status'] ?? null,
             'birthcountry' => $data['birth_country'] ?? null,
         ];
+    }
+
+    /**
+     * Map frontend update rows to tblPDSUpdates records.
+     *
+     * @param  array<int, array{control_no: string, field: string, label?: ?string, dfrom: ?string, dto: ?string, type: string}>  $data
+     * @return array<int, array<string, mixed>>
+     */
+    public function mapPersonalInfoUpdates(array $data, string $sessionId): array
+    {
+        $fieldMapping = $this->getFieldMapping();
+        $requestDate = now()->toDateString();
+        $excluded = ['control_no', 'controlno', 'pmid', 'id'];
+
+        $filtered = array_filter(
+            $data,
+            fn (array $item): bool => ! in_array(strtolower($item['field']), $excluded, true)
+        );
+
+        return array_values(array_map(
+            function (array $item) use ($fieldMapping, $sessionId, $requestDate): array {
+                $field = $item['field'];
+                $meta = $fieldMapping[$field] ?? null;
+
+                return [
+                    'ControlNo' => $item['control_no'],
+                    'type' => $item['type'],
+                    'col' => $meta['col'] ?? $field,
+                    'label' => ! empty($item['label']) ? $item['label'] : ($meta['label'] ?? $field),
+                    'Dfrom' => $item['dfrom'] ?? null,
+                    'Dto' => $item['dto'] ?? null,
+                    'status' => ApprovalStatus::Pending->value,
+                    'sessionID' => $sessionId,
+                    'requestDate' => $requestDate,
+                ];
+            },
+            $filtered
+        ));
+    }
+
+    /**
+     * @return array<string, array{col: string, label: string}>
+     */
+    public function getFieldMapping(): array
+    {
+        return [
+            // xPersonal
+            'surname' => ['col' => 'Surname', 'label' => 'Surname'],
+            'firstname' => ['col' => 'Firstname', 'label' => 'First Name'],
+            'middlename' => ['col' => 'Middlename', 'label' => 'Middle Name'],
+            'sex' => ['col' => 'Sex', 'label' => 'Sex'],
+            'civil_status' => ['col' => 'CivilStatus', 'label' => 'Civil Status'],
+            'maidenname' => ['col' => 'MaidenName', 'label' => 'Maiden Name'],
+            'spouse_name' => ['col' => 'SpouseName', 'label' => 'Spouse Name'],
+            'occupation' => ['col' => 'Occupation', 'label' => 'Occupation'],
+            'tin_no' => ['col' => 'TINNo', 'label' => 'TIN No.'],
+            'gsis_no' => ['col' => 'GSISNo', 'label' => 'GSIS No.'],
+            'pagibig_no' => ['col' => 'PAGIBIGNo', 'label' => 'PAG-IBIG No.'],
+            'sss_no' => ['col' => 'SSSNo', 'label' => 'SSS No.'],
+            'phealth_no' => ['col' => 'PHEALTHNo', 'label' => 'PhilHealth No.'],
+            'citizenship' => ['col' => 'Citizenship', 'label' => 'Citizenship'],
+            'religion' => ['col' => 'Religion', 'label' => 'Religion'],
+            'birthdate' => ['col' => 'BirthDate', 'label' => 'Birth Date'],
+            'birth_place' => ['col' => 'BirthPlace', 'label' => 'Birth Place'],
+            'heights' => ['col' => 'Heights', 'label' => 'Height'],
+            'weights' => ['col' => 'Weights', 'label' => 'Weight'],
+            'blood_type' => ['col' => 'BloodType', 'label' => 'Blood Type'],
+            'address' => ['col' => 'Address', 'label' => 'Address'],
+            'tel_no' => ['col' => 'TelNo', 'label' => 'Telephone No.'],
+            'father_name' => ['col' => 'FatherName', 'label' => 'Father Name'],
+            'father_birth' => ['col' => 'FatherBirth', 'label' => 'Father Birth Date'],
+            'mother_name' => ['col' => 'MotherName', 'label' => 'Mother Name'],
+            'mother_birth' => ['col' => 'MotherBirth', 'label' => 'Mother Birth Date'],
+            'skills' => ['col' => 'Skills', 'label' => 'Skills'],
+            'qualifications' => ['col' => 'Qualifications', 'label' => 'Qualifications'],
+            'q1' => ['col' => 'Q1', 'label' => 'Question 1'],
+            'r1' => ['col' => 'R1', 'label' => 'Response 1'],
+            'q11' => ['col' => 'Q11', 'label' => 'Question 11'],
+            'r11' => ['col' => 'R11', 'label' => 'Response 11'],
+            'q2' => ['col' => 'Q2', 'label' => 'Question 2'],
+            'r2' => ['col' => 'R2', 'label' => 'Response 2'],
+            'q22' => ['col' => 'Q22', 'label' => 'Question 22'],
+            'q3' => ['col' => 'Q3', 'label' => 'Question 3'],
+            'r3' => ['col' => 'R3', 'label' => 'Response 3'],
+            'q4' => ['col' => 'Q4', 'label' => 'Question 4'],
+            'r4' => ['col' => 'R4', 'label' => 'Response 4'],
+            'q5' => ['col' => 'Q5', 'label' => 'Question 5'],
+            'r5' => ['col' => 'R5', 'label' => 'Response 5'],
+            'q6' => ['col' => 'Q6', 'label' => 'Question 6'],
+            'r6' => ['col' => 'R6', 'label' => 'Response 6'],
+            'q7' => ['col' => 'Q7', 'label' => 'Question 7'],
+            'r7' => ['col' => 'R7', 'label' => 'Response 7'],
+            'tax' => ['col' => 'Tax', 'label' => 'Tax'],
+            'issued_at' => ['col' => 'IssuedAt', 'label' => 'Issued At'],
+            'issued_on' => ['col' => 'IssuedOn', 'label' => 'Issued On'],
+            'date_accomplished' => ['col' => 'DateAccom', 'label' => 'Date Accomplished'],
+            'profile_pic' => ['col' => 'Pics', 'label' => 'Profile Picture'],
+
+            // xPersonalAddt
+            'email_add' => ['col' => 'EmailAdd', 'label' => 'Email Address'],
+            'mobile_no' => ['col' => 'CellphoneNo', 'label' => 'Mobile No.'],
+            'spouse_firstname' => ['col' => 'SpouseFirstname', 'label' => 'Spouse First Name'],
+            'spouse_middlename' => ['col' => 'SpouseMiddlename', 'label' => 'Spouse Middle Name'],
+            'spouse_employer' => ['col' => 'SpouseEmployer', 'label' => 'Spouse Employer'],
+            'spouse_employer_address' => ['col' => 'SpouseEmpAddress', 'label' => 'Spouse Employer Address'],
+            'spouse_telephone_no' => ['col' => 'SpouseEmpTel', 'label' => 'Spouse Employer Tel'],
+            'father_firstname' => ['col' => 'FatherFirstname', 'label' => 'Father First Name'],
+            'father_middlename' => ['col' => 'FatherMiddlename', 'label' => 'Father Middle Name'],
+            'mother_firstname' => ['col' => 'MotherFirstname', 'label' => 'Mother First Name'],
+            'mother_middlename' => ['col' => 'MotherMiddlename', 'label' => 'Mother Middle Name'],
+            'ip' => ['col' => 'IP', 'label' => 'Indigenous People'],
+            'ipr' => ['col' => 'IPR', 'label' => 'Indigenous People Details'],
+            'pwd' => ['col' => 'PWD', 'label' => 'Person With Disability'],
+            'pwdr' => ['col' => 'PWDR', 'label' => 'PWD Details'],
+            'solo_p' => ['col' => 'SoloP', 'label' => 'Solo Parent'],
+            'solo_pr' => ['col' => 'SoloPR', 'label' => 'Solo Parent Details'],
+            'rhouse' => ['col' => 'Rhouse', 'label' => 'Residential House No.'],
+            'rstreet' => ['col' => 'Rstreet', 'label' => 'Residential Street'],
+            'rsubdivision' => ['col' => 'Rsubdivision', 'label' => 'Residential Subdivision'],
+            'rbarangay' => ['col' => 'Rbarangay', 'label' => 'Residential Barangay'],
+            'rcity' => ['col' => 'Rcity', 'label' => 'Residential City'],
+            'rprovince' => ['col' => 'Rprovince', 'label' => 'Residential Province'],
+            'rzip' => ['col' => 'Rzip', 'label' => 'Residential Zip Code'],
+            'phouse' => ['col' => 'Phouse', 'label' => 'Permanent House No.'],
+            'pstreet' => ['col' => 'Pstreet', 'label' => 'Permanent Street'],
+            'psubdivision' => ['col' => 'Psubdivision', 'label' => 'Permanent Subdivision'],
+            'pbarangay' => ['col' => 'Pbarangay', 'label' => 'Permanent Barangay'],
+            'pcity' => ['col' => 'Pcity', 'label' => 'Permanent City'],
+            'pprovince' => ['col' => 'Pprovince', 'label' => 'Permanent Province'],
+            'pregion' => ['col' => 'Pregion', 'label' => 'Permanent Region'],
+            'pzip' => ['col' => 'Pzip', 'label' => 'Permanent Zip Code'],
+            'local' => ['col' => 'local', 'label' => 'Dual Citizenship Local'],
+            'localdetails' => ['col' => 'localdetails', 'label' => 'Dual Citizenship Local Details'],
+            'country' => ['col' => 'country', 'label' => 'Dual Citizenship Country'],
+            'countrydetails' => ['col' => 'countrydetails', 'label' => 'Dual Citizenship Country Details'],
+            'date_filed' => ['col' => 'datefiled', 'label' => 'Date Filed'],
+            'gender' => ['col' => 'gender', 'label' => 'Gender'],
+            'citizenship_status' => ['col' => 'citizenshipStatus', 'label' => 'Citizenship Status'],
+            'birth_country' => ['col' => 'birthcountry', 'label' => 'Birth Country'],
+        ];
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getNormalizedFields(): array
+    {
+        return array_keys($this->getFieldMapping());
     }
 
     private function children(array $items): array

@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\HrisUserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
+
 // use Illuminate\Database\Eloquent\Model;
 
 class HrisUser extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\HrisUserFactory> */
+    /** @use HasFactory<HrisUserFactory> */
     use HasApiTokens, HasFactory;
 
     protected $table = 'tblHrisUser';

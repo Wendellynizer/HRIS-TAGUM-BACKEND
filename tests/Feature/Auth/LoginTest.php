@@ -1,10 +1,10 @@
 <?php
 
 use App\Models\HrisUser;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 
-uses(RefreshDatabase::class);
+uses(DatabaseTransactions::class);
 
 it('returns a token for valid credentials', function () {
     $user = HrisUser::create([

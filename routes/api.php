@@ -3,15 +3,15 @@
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
-require __DIR__ . '/api/pds.php';
+require __DIR__.'/api/pds.php';
 
 // TODO: Add throttling middleware to prevent brute force attacks
 Route::post('/login', [AuthController::class, 'login'])
     ->name('login');
-    
+
 Route::post('/register', [AuthController::class, 'register'])
-    ->middleware('auth:sanctum')
-    ->name('register');
+        ->middleware('auth:sanctum')
+        ->name('register');
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth:sanctum')

@@ -26,7 +26,7 @@ class RegisterRequest extends FormRequest
             'firstname' => ['required', 'string', 'max:255'],
             'lastname' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],  
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
             'designation' => ['nullable', 'string', 'max:255'],
         ];
     }

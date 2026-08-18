@@ -13,7 +13,8 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function me(Request $request) {
+    public function me(Request $request)
+    {
         return response()->json([
             'user' => HrisUserResource::make($request->user()),
         ]);
@@ -40,7 +41,8 @@ class AuthController extends Controller
         ]);
     }
 
-    public function register(RegisterRequest $request) {
+    public function register(RegisterRequest $request)
+    {
         $validatedData = $request->validated();
         $validatedData['password'] = bcrypt($validatedData['password']);
         $user = HrisUser::create($validatedData);
@@ -53,7 +55,8 @@ class AuthController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    public function logout(Request $request) {
+    public function logout(Request $request)
+    {
         $request->user()->currentAccessToken()->delete();
 
         return response()->json(['message' => 'Logged out successfully']);

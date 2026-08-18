@@ -4,177 +4,415 @@ namespace App\Mappers;
 
 use App\Enums\ApprovalStatus;
 
-// * used to map keys from snake_case to prod DB column names
-
 class PersonalInfoMapper
 {
+
+    private const PERSONAL_INFO_MAP = [
+        'surname' => 'Surname',
+        'firstname' => 'Firstname',
+        'middlename' => 'Middlename',
+        'sex' => 'Sex',
+        'civil_status' => 'CivilStatus',
+        'maidenname' => 'MaidenName',
+        'spouse_name' => 'SpouseName',
+        'occupation' => 'Occupation',
+        'tin_no' => 'TINNo',
+        'gsis_no' => 'GSISNo',
+        'pagibig_no' => 'PAGIBIGNo',
+        'sss_no' => 'SSSNo',
+        'phealth_no' => 'PHEALTHNo',
+        'citizenship' => 'Citizenship',
+        'religion' => 'Religion',
+        'birthdate' => 'BirthDate',
+        'birth_place' => 'BirthPlace',
+        'heights' => 'Heights',
+        'weights' => 'Weights',
+        'blood_type' => 'BloodType',
+        'address' => 'Address',
+        'tel_no' => 'TelNo',
+        'father_name' => 'FatherName',
+        'father_birth' => 'FatherBirth',
+        'mother_name' => 'MotherName',
+        'mother_birth' => 'MotherBirth',
+        'skills' => 'Skills',
+        'qualifications' => 'Qualifications',
+        'q1' => 'Q1',
+        'r1' => 'R1',
+        'q11' => 'Q11',
+        'r11' => 'R11',
+        'q2' => 'Q2',
+        'r2' => 'R2',
+        'q22' => 'Q22',
+        'q3' => 'Q3',
+        'r3' => 'R3',
+        'q4' => 'Q4',
+        'r4' => 'R4',
+        'q5' => 'Q5',
+        'r5' => 'R5',
+        'q6' => 'Q6',
+        'r6' => 'R6',
+        'q7' => 'Q7',
+        'r7' => 'R7',
+        'tax' => 'Tax',
+        'issued_at' => 'IssuedAt',
+        'issued_on' => 'IssuedOn',
+        'date_accomplished' => 'DateAccom',
+        'profile_pic' => 'Pics',
+    ];
+
+
+    private const PERSONAL_ADDT_MAP = [
+        'email_add' => 'EmailAdd',
+        'mobile_no' => 'CellphoneNo',
+        'spouse_firstname' => 'SpouseFirstname',
+        'spouse_middlename' => 'SpouseMiddlename',
+        'spouse_employer' => 'SpouseEmployer',
+        'spouse_employer_address' => 'SpouseEmpAddress',
+        'spouse_telephone_no' => 'SpouseEmpTel',
+        'father_firstname' => 'FatherFirstname',
+        'father_middlename' => 'FatherMiddlename',
+        'mother_firstname' => 'MotherFirstname',
+        'mother_middlename' => 'MotherMiddlename',
+        'ip' => 'IP',
+        'ipr' => 'IPR',
+        'pwd' => 'PWD',
+        'pwdr' => 'PWDR',
+        'solo_p' => 'SoloP',
+        'solo_pr' => 'SoloPR',
+        'rhouse' => 'Rhouse',
+        'rstreet' => 'Rstreet',
+        'rsubdivision' => 'Rsubdivision',
+        'rbarangay' => 'Rbarangay',
+        'rcity' => 'Rcity',
+        'rprovince' => 'Rprovince',
+        'rzip' => 'Rzip',
+        'phouse' => 'Phouse',
+        'pstreet' => 'Pstreet',
+        'psubdivision' => 'Psubdivision',
+        'pbarangay' => 'Pbarangay',
+        'pcity' => 'Pcity',
+        'pprovince' => 'Pprovince',
+        'pregion' => 'Pregion',
+        'pzip' => 'Pzip',
+        'local' => 'local',
+        'localdetails' => 'localdetails',
+        'country' => 'country',
+        'countrydetails' => 'countrydetails',
+        'date_filed' => 'datefiled',
+        'gender' => 'gender',
+        'citizenship_status' => 'citizenshipStatus',
+        'birth_country' => 'birthcountry',
+    ];
+
+
+    private const PERSONAL_DIVERSITY_MAP = [
+        'religion' => 'Religion',
+        'ethnicity' => 'ethnicity',
+        'indigenous_group' => 'indigenousGroup',
+        'pwd' => 'PWD',
+        'solo_parent' => 'SoloParent',
+    ];
+
+    /**
+     * @var array<string, array{pk: string, fields: array<string, string>}>
+     */
+    private const HAS_MANY_CONFIG = [
+        'children' => [
+            'pk' => 'pmid',
+            'fields' => [
+                'child_name' => 'ChildName',
+                'birthdate' => 'BirthDate',
+            ],
+        ],
+        'education' => [
+            'pk' => 'pmid',
+            'fields' => [
+                'school' => 'School',
+                'codes' => 'Codes',
+                'degree' => 'Degree',
+                'num_units' => 'NumUnits',
+                'year_level' => 'YearLevel',
+                'date_attended' => 'DateAttend',
+                'honors' => 'Honors',
+                'graduated' => 'Graduated',
+                'orders' => 'Orders',
+            ],
+        ],
+        'civil_service' => [
+            'pk' => 'pmid',
+            'fields' => [
+                'codes' => 'Codes',
+                'service' => 'CivilServe',
+                'dates' => 'Dates',
+                'rates' => 'Rates',
+                'place' => 'Place',
+                'license_no' => 'LNumber',
+                'license_date' => 'LDate',
+            ],
+        ],
+        'experience' => [
+            'pk' => 'id',
+            'fields' => [
+                'date_from' => 'WFrom',
+                'date_to' => 'WTo',
+                'position' => 'WPosition',
+                'company' => 'WCompany',
+                'salary' => 'WSalary',
+                'grade' => 'WGrade',
+                'status' => 'Status',
+                'is_government' => 'WGov',
+            ],
+        ],
+        'ngo' => [
+            'pk' => 'id',
+            'fields' => [
+                'org_name' => 'OrgName',
+                'date_from' => 'DateFrom',
+                'date_to' => 'DateTo',
+                'no_hours' => 'NoHours',
+                'org_position' => 'OrgPosition',
+            ],
+        ],
+        'non_academic' => [
+            'pk' => 'id',
+            'fields' => [
+                'non_academic_name' => 'NonAcademic',
+            ],
+        ],
+        'organization' => [
+            'pk' => 'id',
+            'fields' => [
+                'org_name' => 'Organization',
+            ],
+        ],
+        'references' => [
+            'pk' => 'pmid',
+            'fields' => [
+                'name' => 'Names',
+                'address' => 'Address',
+                'tel_no' => 'TelNo',
+            ],
+        ],
+        'skills' => [
+            'pk' => 'id',
+            'fields' => [
+                'skill_name' => 'Skills',
+            ],
+        ],
+        'trainings' => [
+            'pk' => 'pmid',
+            'fields' => [
+                'training_name' => 'Training',
+                'dates' => 'Dates',
+                'num_hours' => 'NumHours',
+                'conductor' => 'Conductor',
+                'date_from' => 'DateFrom',
+                'date_to' => 'DateTo',
+                'type' => 'type',
+            ],
+        ],
+    ];
+
+    /**
+     * Map scalar personal info fields for store.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
     public function mapPersonalInfo(array $data, string $controlNo): array
     {
-        return [
-            'ControlNo' => $controlNo,
-            'Surname' => $data['surname'],
-            'Firstname' => $data['firstname'],
-            'Middlename' => $data['middlename'] ?? null,
-            'Sex' => $data['sex'],
-            'CivilStatus' => $data['civil_status'],
-            'MaidenName' => $data['maidenname'] ?? null,
-            'SpouseName' => $data['spouse_name'] ?? null,
-            'Occupation' => $data['occupation'] ?? null,
+        $mapped = $this->mapFields($data, self::PERSONAL_INFO_MAP);
+        $mapped['ControlNo'] = $controlNo;
 
-            'TINNo' => $data['tin_no'] ?? null,
-            'GSISNo' => $data['gsis_no'] ?? null,
-            'PAGIBIGNo' => $data['pagibig_no'] ?? null,
-            'SSSNo' => $data['sss_no'] ?? null,
-            'PHEALTHNo' => $data['phealth_no'] ?? null,
-
-            'Citizenship' => $data['citizenship'] ?? null,
-            'Religion' => $data['religion'] ?? null,
-            'BirthDate' => $data['birthdate'],
-            'BirthPlace' => $data['birth_place'] ?? null,
-            'Heights' => $data['heights'] ?? null,
-            'Weights' => $data['weights'] ?? null,
-            'BloodType' => $data['blood_type'] ?? null,
-
-            'Address' => $data['address'] ?? null,
-            'TelNo' => $data['tel_no'] ?? null,
-
-            'FatherName' => $data['father_name'] ?? null,
-            'FatherBirth' => $data['father_birth'] ?? null,
-            'MotherName' => $data['mother_name'] ?? null,
-            'MotherBirth' => $data['mother_birth'] ?? null,
-
-            'Skills' => $data['skills'] ?? null,
-            'Qualifications' => $data['qualifications'] ?? null,
-
-            'Q1' => $data['q1'] ?? null,
-            'R1' => $data['r1'] ?? null,
-            'Q11' => $data['q11'] ?? null,
-            'R11' => $data['r11'] ?? null,
-
-            'Q2' => $data['q2'] ?? null,
-            'R2' => $data['r2'] ?? null,
-            'Q22' => $data['q22'] ?? null,
-
-            'Q3' => $data['q3'] ?? null,
-            'R3' => $data['r3'] ?? null,
-
-            'Q4' => $data['q4'] ?? null,
-            'R4' => $data['r4'] ?? null,
-
-            'Q5' => $data['q5'] ?? null,
-            'R5' => $data['r5'] ?? null,
-
-            'Q6' => $data['q6'] ?? null,
-            'R6' => $data['r6'] ?? null,
-
-            'Q7' => $data['q7'] ?? null,
-            'R7' => $data['r7'] ?? null,
-
-            'Tax' => $data['tax'] ?? null,
-            'IssuedAt' => $data['issued_at'] ?? null,
-            'IssuedOn' => $data['issued_on'] ?? null,
-            'DateAccom' => $data['date_accomplished'] ?? null,
-            'Pics' => $data['profile_pic'] ?? null,
-        ];
+        return $mapped;
     }
 
+    /**
+     * Map scalar personal info fields for update (ignores nulls and unpassed keys).
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public function mapPersonalInfoForUpdate(array $data): array
+    {
+        return $this->mapFieldsForUpdate($data, self::PERSONAL_INFO_MAP);
+    }
+
+    /**
+     * Map related data for store.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
     public function relatedData(array $data): array
     {
         return [
             'personal_addt' => ! empty($data['personal_addt'])
-                ? $this->personalAdditional($data['personal_addt'])
-                : null,
-
+                ? $this->mapFields($data['personal_addt'], self::PERSONAL_ADDT_MAP)
+                : [],
             'children' => ! empty($data['children'])
-                ? $this->children($data['children'])
+                ? $this->mapList($data['children'], self::HAS_MANY_CONFIG['children']['fields'])
                 : [],
-
             'education' => ! empty($data['education'])
-                ? $this->education($data['education'])
+                ? $this->mapList($data['education'], self::HAS_MANY_CONFIG['education']['fields'])
                 : [],
-
             'civil_service' => ! empty($data['civil_service'])
-                ? $this->civilServices($data['civil_service'])
+                ? $this->mapList($data['civil_service'], self::HAS_MANY_CONFIG['civil_service']['fields'])
                 : [],
-
             'experience' => ! empty($data['experience'])
-                ? $this->experiences($data['experience'])
+                ? $this->mapList($data['experience'], self::HAS_MANY_CONFIG['experience']['fields'])
                 : [],
-
             'ngo' => ! empty($data['ngo'])
-                ? $this->ngos($data['ngo'])
+                ? $this->mapList($data['ngo'], self::HAS_MANY_CONFIG['ngo']['fields'])
                 : [],
-
             'non_academic' => ! empty($data['non_academic'])
-                ? $this->nonAcademics($data['non_academic'])
+                ? $this->mapList($data['non_academic'], self::HAS_MANY_CONFIG['non_academic']['fields'])
                 : [],
-
             'organization' => ! empty($data['organization'])
-                ? $this->organizations($data['organization'])
+                ? $this->mapList($data['organization'], self::HAS_MANY_CONFIG['organization']['fields'])
                 : [],
-
             'personal_diversity' => ! empty($data['personal_diversity'])
-                ? $this->diversity($data['personal_diversity'])
-                : null,
-
+                ? $this->mapFields($data['personal_diversity'], self::PERSONAL_DIVERSITY_MAP)
+                : [],
             'references' => ! empty($data['references'])
-                ? $this->references($data['references'])
+                ? $this->mapList($data['references'], self::HAS_MANY_CONFIG['references']['fields'])
                 : [],
-
             'skills' => ! empty($data['skills_list'])
-                ? $this->skills($data['skills_list'])
-                : [],
-
+                ? $this->mapList($data['skills_list'], self::HAS_MANY_CONFIG['skills']['fields'])
+                : (! empty($data['skills']) ? $this->mapList($data['skills'], self::HAS_MANY_CONFIG['skills']['fields']) : []),
             'trainings' => ! empty($data['trainings'])
-                ? $this->trainings($data['trainings'])
+                ? $this->mapList($data['trainings'], self::HAS_MANY_CONFIG['trainings']['fields'])
                 : [],
         ];
     }
 
-    public function personalAdditional(array $data): array
+    /**
+     * Map all related data for update (HasOne and HasMany).
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public function relatedDataForUpdate(array $data): array
     {
-        return [
-            'EmailAdd' => $data['email_add'] ?? null,
-            'CellphoneNo' => $data['mobile_no'] ?? null,
-            'SpouseFirstname' => $data['spouse_firstname'] ?? null,
-            'SpouseMiddlename' => $data['spouse_middlename'] ?? null,
-            'SpouseEmployer' => $data['spouse_employer'] ?? null,
-            'SpouseEmpAddress' => $data['spouse_employer_address'] ?? null,
-            'SpouseEmpTel' => $data['spouse_telephone_no'] ?? null,
-            'FatherFirstname' => $data['father_firstname'] ?? null,
-            'FatherMiddlename' => $data['father_middlename'] ?? null,
-            'MotherFirstname' => $data['mother_firstname'] ?? null,
-            'MotherMiddlename' => $data['mother_middlename'] ?? null,
-            'IP' => $data['ip'] ?? null,
-            'IPR' => $data['ipr'] ?? null,
-            'PWD' => $data['pwd'] ?? null,
-            'PWDR' => $data['pwdr'] ?? null,
-            'SoloP' => $data['solo_p'] ?? null,
-            'SoloPR' => $data['solo_pr'] ?? null,
-            'Rhouse' => $data['rhouse'] ?? null,
-            'Rstreet' => $data['rstreet'] ?? null,
-            'Rsubdivision' => $data['rsubdivision'] ?? null,
-            'Rbarangay' => $data['rbarangay'] ?? null,
-            'Rcity' => $data['rcity'] ?? null,
-            'Rprovince' => $data['rprovince'] ?? null,
-            'Rzip' => $data['rzip'] ?? null,
-            'Phouse' => $data['phouse'] ?? null,
-            'Pstreet' => $data['pstreet'] ?? null,
-            'Psubdivision' => $data['psubdivision'] ?? null,
-            'Pbarangay' => $data['pbarangay'] ?? null,
-            'Pcity' => $data['pcity'] ?? null,
-            'Pprovince' => $data['pprovince'] ?? null,
-            'Pregion' => $data['pregion'] ?? null,
-            'Pzip' => $data['pzip'] ?? null,
-            'local' => $data['local'] ?? null,
-            'localdetails' => $data['localdetails'] ?? null,
-            'country' => $data['country'] ?? null,
-            'countrydetails' => $data['countrydetails'] ?? null,
-            'datefiled' => $data['date_filed'] ?? null,
-            'gender' => $data['gender'] ?? null,
-            'citizenshipStatus' => $data['citizenship_status'] ?? null,
-            'birthcountry' => $data['birth_country'] ?? null,
+        $result = [];
+
+        if (array_key_exists('personal_addt', $data) && is_array($data['personal_addt'])) {
+            $result['personal_addt'] = $this->mapFieldsForUpdate($data['personal_addt'], self::PERSONAL_ADDT_MAP);
+        }
+
+        if (array_key_exists('personal_diversity', $data) && is_array($data['personal_diversity'])) {
+            $result['personal_diversity'] = $this->mapFieldsForUpdate($data['personal_diversity'], self::PERSONAL_DIVERSITY_MAP);
+        }
+
+        foreach (self::HAS_MANY_CONFIG as $relationKey => $config) {
+            $inputKey = $relationKey === 'skills' && array_key_exists('skills_list', $data) ? 'skills_list' : $relationKey;
+
+            if (array_key_exists($inputKey, $data) && is_array($data[$inputKey])) {
+                $result[$relationKey] = $this->mapHasManyForUpdate($data[$inputKey], $config['pk'], $config['fields']);
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * Map input keys to database column names for store.
+     *
+     * @param  array<string, mixed>  $data
+     * @param  array<string, string>  $fieldMap
+     * @return array<string, mixed>
+     */
+    public function mapFields(array $data, array $fieldMap): array
+    {
+        $mapped = [];
+        foreach ($fieldMap as $requestKey => $dbColumn) {
+            if (array_key_exists($requestKey, $data)) {
+                $mapped[$dbColumn] = $data[$requestKey];
+            }
+        }
+
+        return $mapped;
+    }
+
+    /**
+     * Map input keys to database column names for update (ignores nulls and missing keys).
+     *
+     * @param  array<string, mixed>  $data
+     * @param  array<string, string>  $fieldMap
+     * @return array<string, mixed>
+     */
+    public function mapFieldsForUpdate(array $data, array $fieldMap): array
+    {
+        $mapped = [];
+        foreach ($fieldMap as $requestKey => $dbColumn) {
+            if (array_key_exists($requestKey, $data) && $data[$requestKey] !== null) {
+                $mapped[$dbColumn] = $data[$requestKey];
+            }
+        }
+
+        return $mapped;
+    }
+
+    /**
+     * Map a list of associative arrays for store.
+     *
+     * @param  array<int, array<string, mixed>>  $items
+     * @param  array<string, string>  $fieldMap
+     * @return array<int, array<string, mixed>>
+     */
+    private function mapList(array $items, array $fieldMap): array
+    {
+        return array_map(
+            fn(array $item): array => $this->mapFields($item, $fieldMap),
+            $items
+        );
+    }
+
+    /**
+     * Map created/updated/deleted HasMany payload structure for update.
+     *
+     * @param  array{created?: array<int, array<string, mixed>>, updated?: array<int, array<string, mixed>>, deleted?: array<int, string|int>}  $data
+     * @param  array<string, string>  $fieldMap
+     * @return array{created: array<int, array<string, mixed>>, updated: array<int, array{id: string|int, data: array<string, mixed>}>, deleted: array<int, string|int>}
+     */
+    private function mapHasManyForUpdate(array $data, string $pkKey, array $fieldMap): array
+    {
+        $result = [
+            'created' => [],
+            'updated' => [],
+            'deleted' => $data['deleted'] ?? [],
         ];
+
+        if (! empty($data['created'])) {
+            $result['created'] = array_map(
+                fn(array $item): array => $this->mapFields($item, $fieldMap),
+                $data['created']
+            );
+        }
+
+        if (! empty($data['updated'])) {
+            $result['updated'] = array_values(array_filter(array_map(
+                function (array $item) use ($pkKey, $fieldMap): ?array {
+                    $id = $item[$pkKey] ?? $item['pmid'] ?? $item['id'] ?? null;
+                    if (! $id) {
+                        return null;
+                    }
+
+                    $mappedData = $this->mapFieldsForUpdate($item, $fieldMap);
+                    if (empty($mappedData)) {
+                        return null;
+                    }
+
+                    return [
+                        'id' => $id,
+                        'data' => $mappedData,
+                    ];
+                },
+                $data['updated']
+            )));
+        }
+
+        return $result;
     }
 
     /**
@@ -191,7 +429,7 @@ class PersonalInfoMapper
 
         $filtered = array_filter(
             $data,
-            fn (array $item): bool => ! in_array(strtolower($item['field']), $excluded, true)
+            fn(array $item): bool => ! in_array(strtolower($item['field']), $excluded, true)
         );
 
         return array_values(array_map(
@@ -220,101 +458,15 @@ class PersonalInfoMapper
      */
     public function getFieldMapping(): array
     {
-        return [
-            // xPersonal
-            'surname' => ['col' => 'Surname', 'label' => 'Surname'],
-            'firstname' => ['col' => 'Firstname', 'label' => 'First Name'],
-            'middlename' => ['col' => 'Middlename', 'label' => 'Middle Name'],
-            'sex' => ['col' => 'Sex', 'label' => 'Sex'],
-            'civil_status' => ['col' => 'CivilStatus', 'label' => 'Civil Status'],
-            'maidenname' => ['col' => 'MaidenName', 'label' => 'Maiden Name'],
-            'spouse_name' => ['col' => 'SpouseName', 'label' => 'Spouse Name'],
-            'occupation' => ['col' => 'Occupation', 'label' => 'Occupation'],
-            'tin_no' => ['col' => 'TINNo', 'label' => 'TIN No.'],
-            'gsis_no' => ['col' => 'GSISNo', 'label' => 'GSIS No.'],
-            'pagibig_no' => ['col' => 'PAGIBIGNo', 'label' => 'PAG-IBIG No.'],
-            'sss_no' => ['col' => 'SSSNo', 'label' => 'SSS No.'],
-            'phealth_no' => ['col' => 'PHEALTHNo', 'label' => 'PhilHealth No.'],
-            'citizenship' => ['col' => 'Citizenship', 'label' => 'Citizenship'],
-            'religion' => ['col' => 'Religion', 'label' => 'Religion'],
-            'birthdate' => ['col' => 'BirthDate', 'label' => 'Birth Date'],
-            'birth_place' => ['col' => 'BirthPlace', 'label' => 'Birth Place'],
-            'heights' => ['col' => 'Heights', 'label' => 'Height'],
-            'weights' => ['col' => 'Weights', 'label' => 'Weight'],
-            'blood_type' => ['col' => 'BloodType', 'label' => 'Blood Type'],
-            'address' => ['col' => 'Address', 'label' => 'Address'],
-            'tel_no' => ['col' => 'TelNo', 'label' => 'Telephone No.'],
-            'father_name' => ['col' => 'FatherName', 'label' => 'Father Name'],
-            'father_birth' => ['col' => 'FatherBirth', 'label' => 'Father Birth Date'],
-            'mother_name' => ['col' => 'MotherName', 'label' => 'Mother Name'],
-            'mother_birth' => ['col' => 'MotherBirth', 'label' => 'Mother Birth Date'],
-            'skills' => ['col' => 'Skills', 'label' => 'Skills'],
-            'qualifications' => ['col' => 'Qualifications', 'label' => 'Qualifications'],
-            'q1' => ['col' => 'Q1', 'label' => 'Question 1'],
-            'r1' => ['col' => 'R1', 'label' => 'Response 1'],
-            'q11' => ['col' => 'Q11', 'label' => 'Question 11'],
-            'r11' => ['col' => 'R11', 'label' => 'Response 11'],
-            'q2' => ['col' => 'Q2', 'label' => 'Question 2'],
-            'r2' => ['col' => 'R2', 'label' => 'Response 2'],
-            'q22' => ['col' => 'Q22', 'label' => 'Question 22'],
-            'q3' => ['col' => 'Q3', 'label' => 'Question 3'],
-            'r3' => ['col' => 'R3', 'label' => 'Response 3'],
-            'q4' => ['col' => 'Q4', 'label' => 'Question 4'],
-            'r4' => ['col' => 'R4', 'label' => 'Response 4'],
-            'q5' => ['col' => 'Q5', 'label' => 'Question 5'],
-            'r5' => ['col' => 'R5', 'label' => 'Response 5'],
-            'q6' => ['col' => 'Q6', 'label' => 'Question 6'],
-            'r6' => ['col' => 'R6', 'label' => 'Response 6'],
-            'q7' => ['col' => 'Q7', 'label' => 'Question 7'],
-            'r7' => ['col' => 'R7', 'label' => 'Response 7'],
-            'tax' => ['col' => 'Tax', 'label' => 'Tax'],
-            'issued_at' => ['col' => 'IssuedAt', 'label' => 'Issued At'],
-            'issued_on' => ['col' => 'IssuedOn', 'label' => 'Issued On'],
-            'date_accomplished' => ['col' => 'DateAccom', 'label' => 'Date Accomplished'],
-            'profile_pic' => ['col' => 'Pics', 'label' => 'Profile Picture'],
+        $fields = [];
+        foreach (self::PERSONAL_INFO_MAP as $key => $col) {
+            $fields[$key] = ['col' => $col, 'label' => ucwords(str_replace('_', ' ', $key))];
+        }
+        foreach (self::PERSONAL_ADDT_MAP as $key => $col) {
+            $fields[$key] = ['col' => $col, 'label' => ucwords(str_replace('_', ' ', $key))];
+        }
 
-            // xPersonalAddt
-            'email_add' => ['col' => 'EmailAdd', 'label' => 'Email Address'],
-            'mobile_no' => ['col' => 'CellphoneNo', 'label' => 'Mobile No.'],
-            'spouse_firstname' => ['col' => 'SpouseFirstname', 'label' => 'Spouse First Name'],
-            'spouse_middlename' => ['col' => 'SpouseMiddlename', 'label' => 'Spouse Middle Name'],
-            'spouse_employer' => ['col' => 'SpouseEmployer', 'label' => 'Spouse Employer'],
-            'spouse_employer_address' => ['col' => 'SpouseEmpAddress', 'label' => 'Spouse Employer Address'],
-            'spouse_telephone_no' => ['col' => 'SpouseEmpTel', 'label' => 'Spouse Employer Tel'],
-            'father_firstname' => ['col' => 'FatherFirstname', 'label' => 'Father First Name'],
-            'father_middlename' => ['col' => 'FatherMiddlename', 'label' => 'Father Middle Name'],
-            'mother_firstname' => ['col' => 'MotherFirstname', 'label' => 'Mother First Name'],
-            'mother_middlename' => ['col' => 'MotherMiddlename', 'label' => 'Mother Middle Name'],
-            'ip' => ['col' => 'IP', 'label' => 'Indigenous People'],
-            'ipr' => ['col' => 'IPR', 'label' => 'Indigenous People Details'],
-            'pwd' => ['col' => 'PWD', 'label' => 'Person With Disability'],
-            'pwdr' => ['col' => 'PWDR', 'label' => 'PWD Details'],
-            'solo_p' => ['col' => 'SoloP', 'label' => 'Solo Parent'],
-            'solo_pr' => ['col' => 'SoloPR', 'label' => 'Solo Parent Details'],
-            'rhouse' => ['col' => 'Rhouse', 'label' => 'Residential House No.'],
-            'rstreet' => ['col' => 'Rstreet', 'label' => 'Residential Street'],
-            'rsubdivision' => ['col' => 'Rsubdivision', 'label' => 'Residential Subdivision'],
-            'rbarangay' => ['col' => 'Rbarangay', 'label' => 'Residential Barangay'],
-            'rcity' => ['col' => 'Rcity', 'label' => 'Residential City'],
-            'rprovince' => ['col' => 'Rprovince', 'label' => 'Residential Province'],
-            'rzip' => ['col' => 'Rzip', 'label' => 'Residential Zip Code'],
-            'phouse' => ['col' => 'Phouse', 'label' => 'Permanent House No.'],
-            'pstreet' => ['col' => 'Pstreet', 'label' => 'Permanent Street'],
-            'psubdivision' => ['col' => 'Psubdivision', 'label' => 'Permanent Subdivision'],
-            'pbarangay' => ['col' => 'Pbarangay', 'label' => 'Permanent Barangay'],
-            'pcity' => ['col' => 'Pcity', 'label' => 'Permanent City'],
-            'pprovince' => ['col' => 'Pprovince', 'label' => 'Permanent Province'],
-            'pregion' => ['col' => 'Pregion', 'label' => 'Permanent Region'],
-            'pzip' => ['col' => 'Pzip', 'label' => 'Permanent Zip Code'],
-            'local' => ['col' => 'local', 'label' => 'Dual Citizenship Local'],
-            'localdetails' => ['col' => 'localdetails', 'label' => 'Dual Citizenship Local Details'],
-            'country' => ['col' => 'country', 'label' => 'Dual Citizenship Country'],
-            'countrydetails' => ['col' => 'countrydetails', 'label' => 'Dual Citizenship Country Details'],
-            'date_filed' => ['col' => 'datefiled', 'label' => 'Date Filed'],
-            'gender' => ['col' => 'gender', 'label' => 'Gender'],
-            'citizenship_status' => ['col' => 'citizenshipStatus', 'label' => 'Citizenship Status'],
-            'birth_country' => ['col' => 'birthcountry', 'label' => 'Birth Country'],
-        ];
+        return $fields;
     }
 
     /**
@@ -323,150 +475,5 @@ class PersonalInfoMapper
     public function getNormalizedFields(): array
     {
         return array_keys($this->getFieldMapping());
-    }
-
-    private function children(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'ChildName' => $item['child_name'],
-                'BirthDate' => $item['birthdate'],
-            ],
-            $items
-        );
-    }
-
-    private function education(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'School' => $item['school'],
-                'Codes' => $item['codes'] ?? null,
-                'Degree' => $item['degree'] ?? null,
-                'NumUnits' => $item['num_units'] ?? null,
-                'YearLevel' => $item['year_level'] ?? null,
-                'DateAttend' => $item['date_attended'] ?? null,
-                'Honors' => $item['honors'] ?? null,
-                'Graduated' => $item['graduated'] ?? null,
-                'Orders' => $item['orders'] ?? null,
-            ],
-            $items
-        );
-    }
-
-    private function civilServices(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'Codes' => $item['codes'] ?? null,
-                'CivilServe' => $item['service'],
-                'Dates' => $item['dates'] ?? null,
-                'Rates' => $item['rates'] ?? null,
-                'Place' => $item['place'] ?? null,
-                'LNumber' => $item['license_no'] ?? null,
-                'LDate' => $item['license_date'] ?? null,
-            ],
-            $items
-        );
-    }
-
-    private function experiences(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'WFrom' => $item['date_from'] ?? null,
-                'WTo' => $item['date_to'] ?? null,
-                'WPosition' => $item['position'],
-                'WCompany' => $item['company'],
-                'WSalary' => $item['salary'] ?? null,
-                'WGrade' => $item['grade'] ?? null,
-                'Status' => $item['status'] ?? null,
-                'WGov' => $item['is_government'] ?? null,
-            ],
-            $items
-        );
-    }
-
-    private function ngos(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'OrgName' => $item['org_name'],
-                'DateFrom' => $item['date_from'] ?? null,
-                'DateTo' => $item['date_to'] ?? null,
-                'NoHours' => $item['no_hours'] ?? null,
-                'OrgPosition' => $item['org_position'] ?? null,
-            ],
-            $items
-        );
-    }
-
-    private function nonAcademics(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'NonAcademic' => $item['non_academic_name'],
-            ],
-            $items
-        );
-    }
-
-    private function organizations(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'Organization' => $item['org_name'],
-            ],
-            $items
-        );
-    }
-
-    private function diversity(array $data): array
-    {
-        return [
-            'Religion' => $data['religion'] ?? null,
-            'ethnicity' => $data['ethnicity'] ?? null,
-            'indigenousGroup' => $data['indigenous_group'] ?? null,
-            'PWD' => $data['pwd'] ?? null,
-            'SoloParent' => $data['solo_parent'] ?? null,
-        ];
-    }
-
-    private function references(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'Names' => $item['name'],
-                'Address' => $item['address'] ?? null,
-                'TelNo' => $item['tel_no'] ?? null,
-            ],
-            $items
-        );
-    }
-
-    private function skills(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'Skills' => $item['skill_name'],
-            ],
-            $items
-        );
-    }
-
-    private function trainings(array $items): array
-    {
-        return array_map(
-            fn (array $item): array => [
-                'Training' => $item['training_name'],
-                'Dates' => $item['dates'] ?? null,
-                'NumHours' => $item['num_hours'] ?? null,
-                'Conductor' => $item['conductor'] ?? null,
-                'DateFrom' => $item['date_from'] ?? null,
-                'DateTo' => $item['date_to'] ?? null,
-                'type' => $item['type'] ?? null,
-            ],
-            $items
-        );
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Mappers\PersonalInfoMapper;
-use App\Models\PDSUpdate\PersonalInfoUpdate;
 use App\Models\PersonalInfo;
 use App\Repositories\PersonalInfoRepository;
 use Illuminate\Support\Facades\DB;
@@ -15,10 +14,14 @@ class PersonalInfoService
         private readonly PersonalInfoMapper $mapper,
     ) {}
 
+    /**
+     * Create new personal info record.
+     *
+     * @param  array<string, mixed>  $data
+     */
     public function create(array $data): PersonalInfo
     {
         return DB::transaction(function () use ($data): PersonalInfo {
-
             $controlNo = $this->generateControlNo();
 
             return $this->repository->create(
@@ -29,46 +32,24 @@ class PersonalInfoService
     }
 
     /**
-     * Create PDS update requests (1 row per changed field in tblPDSUpdates).
+     * Update existing personal info and sync all related records.
      *
-     * @param  array<int, array{control_no?: string, field: string, label?: ?string, dfrom: ?string, dto: ?string, type: string}>  $data
-     * @return array{session_id: string, count: int, changes: array<int, array<string, mixed>>}
+     * @param  array<string, mixed>  $data
      */
-    public function requestUpdate(PersonalInfo $personalInfo, array $data): array
+    public function update(PersonalInfo $personalInfo, array $data): PersonalInfo
     {
-        return DB::transaction(function () use ($personalInfo, $data): array {
-
-            $sessionId = $this->generateSessionId($personalInfo->ControlNo);
-
-            // appending current personalinfo control_no to data
-            $data = array_map(fn (array $item): array => [
-                ...$item,
-                'control_no' => $personalInfo->ControlNo,
-            ], $data);
-
-            $mappedData = $this->mapper->mapPersonalInfoUpdates($data, $sessionId);
-
-            if (! empty($mappedData)) {
-                $this->repository->createUpdateRequests($mappedData);
-            }
-
-            return [
-                'session_id' => $sessionId,
-                'count' => count($mappedData),
-                'changes' => $mappedData,
-            ];
+        return DB::transaction(function () use ($personalInfo, $data): PersonalInfo {
+            return $this->repository->update(
+                $personalInfo,
+                $this->mapper->mapPersonalInfoForUpdate($data),
+                $this->mapper->relatedDataForUpdate($data)
+            );
         });
     }
 
-    private function generateSessionId(string $controlNo): string
-    {
-        $maxSessionId = PersonalInfoUpdate::query()
-            ->where('ControlNo', $controlNo)
-            ->max('sessionID');
-
-        return (string) (((int) $maxSessionId) + 1);
-    }
-
+    /**
+     * Generate next incremental 6-digit zero-padded ControlNo.
+     */
     private function generateControlNo(): string
     {
         $maxControlNo = PersonalInfo::query()->max('ControlNo');

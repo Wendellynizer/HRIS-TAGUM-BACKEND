@@ -10,5 +10,5 @@ Route::prefix('/pds')->group(function () {
     Route::post('/', [PersonalInfoController::class, 'store'])->name('store');
     Route::post('/{personalInfo}/delete', [PersonalInfoController::class, 'destroy'])->name('destroy');
 
-    Route::post('/{personalInfo}/request-update', [PersonalInfoController::class, 'requestUpdate'])->name('request-update');
+    // Route::post('/{personalInfo}/request-update', [PersonalInfoController::class, 'requestUpdate'])->name('request-update');
 });

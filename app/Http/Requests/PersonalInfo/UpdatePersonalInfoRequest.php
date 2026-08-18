@@ -170,12 +170,12 @@ class UpdatePersonalInfoRequest extends FormRequest
             'children.created.*.birthdate' => ['required', 'date'],
 
             'children.updated' => ['sometimes', 'array'],
-            'children.updated.*.pmid' => ['required', 'string'],
+            'children.updated.*.pmid' => ['required', 'integer'],
             'children.updated.*.child_name' => ['sometimes', 'string', 'max:150'],
             'children.updated.*.birthdate' => ['sometimes', 'date'],
 
             'children.deleted' => ['sometimes', 'array'],
-            'children.deleted.*' => ['required', 'string'],
+            'children.deleted.*' => ['required', 'integer'],
         ];
     }
 
@@ -196,7 +196,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'education.created.*.orders' => ['nullable', 'integer'],
 
             'education.updated' => ['sometimes', 'array'],
-            'education.updated.*.pmid' => ['required', 'string'],
+            'education.updated.*.pmid' => ['required', 'integer'],
             'education.updated.*.school' => ['sometimes', 'string', 'max:255'],
             'education.updated.*.codes' => ['sometimes', 'nullable', 'string', 'max:100'],
             'education.updated.*.degree' => ['sometimes', 'nullable', 'string', 'max:255'],
@@ -208,7 +208,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'education.updated.*.orders' => ['sometimes', 'nullable', 'integer'],
 
             'education.deleted' => ['sometimes', 'array'],
-            'education.deleted.*' => ['required', 'string'],
+            'education.deleted.*' => ['required', 'integer'],
         ];
     }
 
@@ -227,7 +227,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'civil_service.created.*.license_date' => ['nullable', 'date'],
 
             'civil_service.updated' => ['sometimes', 'array'],
-            'civil_service.updated.*.pmid' => ['required', 'string'],
+            'civil_service.updated.*.pmid' => ['required', 'integer'],
             'civil_service.updated.*.codes' => ['sometimes', 'nullable', 'string', 'max:100'],
             'civil_service.updated.*.service' => ['sometimes', 'string', 'max:255'],
             'civil_service.updated.*.dates' => ['sometimes', 'nullable', 'date'],
@@ -237,7 +237,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'civil_service.updated.*.license_date' => ['sometimes', 'nullable', 'date'],
 
             'civil_service.deleted' => ['sometimes', 'array'],
-            'civil_service.deleted.*' => ['required', 'string'],
+            'civil_service.deleted.*' => ['required', 'integer'],
         ];
     }
 
@@ -257,7 +257,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'experience.created.*.is_government' => ['nullable', 'string', Rule::in(['YES', 'NO'])],
 
             'experience.updated' => ['sometimes', 'array'],
-            'experience.updated.*.id' => ['required', 'string'],
+            'experience.updated.*.id' => ['required', 'integer'],
             'experience.updated.*.date_from' => ['sometimes', 'nullable', 'date'],
             'experience.updated.*.date_to' => ['sometimes', 'nullable', 'date'],
             'experience.updated.*.position' => ['sometimes', 'string', 'max:255'],
@@ -268,7 +268,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'experience.updated.*.is_government' => ['sometimes', 'nullable', 'string', Rule::in(['YES', 'NO'])],
 
             'experience.deleted' => ['sometimes', 'array'],
-            'experience.deleted.*' => ['required', 'string'],
+            'experience.deleted.*' => ['required', 'integer'],
         ];
     }
 
@@ -285,7 +285,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'ngo.created.*.org_position' => ['nullable', 'string', 'max:255'],
 
             'ngo.updated' => ['sometimes', 'array'],
-            'ngo.updated.*.id' => ['required', 'string'],
+            'ngo.updated.*.id' => ['required', 'integer'],
             'ngo.updated.*.org_name' => ['sometimes', 'string', 'max:255'],
             'ngo.updated.*.date_from' => ['sometimes', 'nullable', 'date'],
             'ngo.updated.*.date_to' => ['sometimes', 'nullable', 'date'],
@@ -293,7 +293,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'ngo.updated.*.org_position' => ['sometimes', 'nullable', 'string', 'max:255'],
 
             'ngo.deleted' => ['sometimes', 'array'],
-            'ngo.deleted.*' => ['required', 'string'],
+            'ngo.deleted.*' => ['required', 'integer'],
         ];
     }
 
@@ -306,11 +306,11 @@ class UpdatePersonalInfoRequest extends FormRequest
             'non_academic.created.*.non_academic_name' => ['required', 'string', 'max:255'],
 
             'non_academic.updated' => ['sometimes', 'array'],
-            'non_academic.updated.*.id' => ['required', 'string'],
+            'non_academic.updated.*.id' => ['required', 'integer'],
             'non_academic.updated.*.non_academic_name' => ['sometimes', 'string', 'max:255'],
 
             'non_academic.deleted' => ['sometimes', 'array'],
-            'non_academic.deleted.*' => ['required', 'string'],
+            'non_academic.deleted.*' => ['required', 'integer'],
         ];
     }
 
@@ -323,11 +323,11 @@ class UpdatePersonalInfoRequest extends FormRequest
             'organization.created.*.org_name' => ['required', 'string', 'max:255'],
 
             'organization.updated' => ['sometimes', 'array'],
-            'organization.updated.*.id' => ['required', 'string'],
+            'organization.updated.*.id' => ['required', 'integer'],
             'organization.updated.*.org_name' => ['sometimes', 'string', 'max:255'],
 
             'organization.deleted' => ['sometimes', 'array'],
-            'organization.deleted.*' => ['required', 'string'],
+            'organization.deleted.*' => ['required', 'integer'],
         ];
     }
 
@@ -355,13 +355,13 @@ class UpdatePersonalInfoRequest extends FormRequest
             'references.created.*.tel_no' => ['nullable', 'string', 'max:50'],
 
             'references.updated' => ['sometimes', 'array'],
-            'references.updated.*.pmid' => ['required', 'string'],
+            'references.updated.*.pmid' => ['required', 'integer'],
             'references.updated.*.name' => ['sometimes', 'string', 'max:255'],
             'references.updated.*.address' => ['sometimes', 'nullable', 'string', 'max:500'],
             'references.updated.*.tel_no' => ['sometimes', 'nullable', 'string', 'max:50'],
 
             'references.deleted' => ['sometimes', 'array'],
-            'references.deleted.*' => ['required', 'string'],
+            'references.deleted.*' => ['required', 'integer'],
         ];
     }
 
@@ -374,11 +374,11 @@ class UpdatePersonalInfoRequest extends FormRequest
             'skills_list.created.*.skill_name' => ['required', 'string', 'max:255'],
 
             'skills_list.updated' => ['sometimes', 'array'],
-            'skills_list.updated.*.id' => ['required', 'string'],
+            'skills_list.updated.*.id' => ['required', 'integer'],
             'skills_list.updated.*.skill_name' => ['sometimes', 'string', 'max:255'],
 
             'skills_list.deleted' => ['sometimes', 'array'],
-            'skills_list.deleted.*' => ['required', 'string'],
+            'skills_list.deleted.*' => ['required', 'integer'],
         ];
     }
 
@@ -397,7 +397,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'trainings.created.*.type' => ['nullable', 'string', 'max:100'],
 
             'trainings.updated' => ['sometimes', 'array'],
-            'trainings.updated.*.pmid' => ['required', 'string'],
+            'trainings.updated.*.pmid' => ['required', 'integer'],
             'trainings.updated.*.training_name' => ['sometimes', 'string', 'max:255'],
             'trainings.updated.*.dates' => ['sometimes', 'nullable', 'string', 'max:100'],
             'trainings.updated.*.num_hours' => ['sometimes', 'nullable', 'numeric'],
@@ -407,7 +407,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'trainings.updated.*.type' => ['sometimes', 'nullable', 'string', 'max:100'],
 
             'trainings.deleted' => ['sometimes', 'array'],
-            'trainings.deleted.*' => ['required', 'string'],
+            'trainings.deleted.*' => ['required', 'integer'],
         ];
     }
 }

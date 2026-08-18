@@ -122,19 +122,24 @@ class PersonalInfoRepository
         }
 
         if (! empty($data['updated'])) {
-            $ids = array_column($data['updated'], 'id');
-            $records = $relation->whereIn($primaryKey, $ids)->get()->keyBy($primaryKey);
+            $ids = array_filter(array_column($data['updated'], 'id'), fn ($id) => is_numeric($id));
+            if (! empty($ids)) {
+                $records = $relation->whereIn($primaryKey, $ids)->get()->keyBy($primaryKey);
 
-            foreach ($data['updated'] as $item) {
-                $record = $records->get($item['id']);
-                if ($record && ! empty($item['data'])) {
-                    $record->update($item['data']);
+                foreach ($data['updated'] as $item) {
+                    $record = $records->get($item['id']);
+                    if ($record && ! empty($item['data'])) {
+                        $record->update($item['data']);
+                    }
                 }
             }
         }
 
         if (! empty($data['deleted'])) {
-            $relation->whereIn($primaryKey, $data['deleted'])->delete();
+            $deletedIds = array_filter($data['deleted'], fn ($id) => is_numeric($id));
+            if (! empty($deletedIds)) {
+                $relation->whereIn($primaryKey, $deletedIds)->delete();
+            }
         }
     }
 

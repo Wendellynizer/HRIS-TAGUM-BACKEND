@@ -35,15 +35,15 @@ class StorePersonalInfoRequest extends FormRequest
             'sss_no' => ['nullable', 'string', 'max:50'],
             'phealth_no' => ['nullable', 'string', 'max:50'],
 
-            'citizenship' => ['nullable', 'string', 'max:100'],
+            'citizenship' => ['required', 'string', 'max:100'],
             'religion' => ['nullable', 'string', 'max:100'],
             'birthdate' => ['required', 'date'],
             'birth_place' => ['nullable', 'string', 'max:255'],
-            'heights' => ['nullable', 'numeric'],
-            'weights' => ['nullable', 'numeric'],
+            'heights' => ['nullable', 'numeric', 'between:0,999.99'],
+            'weights' => ['nullable', 'numeric', 'between:0,999.99'],
             'blood_type' => ['nullable', 'string', 'max:10'],
 
-            'address' => ['nullable', 'string', 'max:500'],
+            // 'address' => ['nullable', 'string', 'max:500'],
             'tel_no' => ['nullable', 'string', 'max:50'],
 
             'father_name' => ['nullable', 'string', 'max:150'],
@@ -51,18 +51,18 @@ class StorePersonalInfoRequest extends FormRequest
             'mother_name' => ['nullable', 'string', 'max:150'],
             'mother_birth' => ['nullable', 'date'],
 
-            'skills' => ['nullable', 'string'],
-            'qualifications' => ['nullable', 'string'],
+            // 'skills' => ['nullable', 'string'],
+            // 'qualifications' => ['nullable', 'string'],
 
-            'q1' => ['nullable', Rule::in(['YES', 'NO'])],
-            'q11' => ['nullable', Rule::in(['YES', 'NO'])],
-            'q2' => ['nullable', Rule::in(['YES', 'NO'])],
-            'q22' => ['nullable', Rule::in(['YES', 'NO'])],
-            'q3' => ['nullable', Rule::in(['YES', 'NO'])],
-            'q4' => ['nullable', Rule::in(['YES', 'NO'])],
-            'q5' => ['nullable', Rule::in(['YES', 'NO'])],
-            'q6' => ['nullable', Rule::in(['YES', 'NO'])],
-            'q7' => ['nullable', Rule::in(['YES', 'NO'])],
+            'q1' => ['required', Rule::in(['YES', 'NO'])],
+            'q11' => ['required', Rule::in(['YES', 'NO'])],
+            'q2' => ['required', Rule::in(['YES', 'NO'])],
+            'q22' => ['required', Rule::in(['YES', 'NO'])],
+            'q3' => ['required', Rule::in(['YES', 'NO'])],
+            'q4' => ['required', Rule::in(['YES', 'NO'])],
+            'q5' => ['required', Rule::in(['YES', 'NO'])],
+            'q6' => ['required', Rule::in(['YES', 'NO'])],
+            'q7' => ['required', Rule::in(['YES', 'NO'])],
 
             'r1' => ['nullable', 'string', 'max:100'],
             'r11' => ['nullable', 'string', 'max:100'],
@@ -96,11 +96,11 @@ class StorePersonalInfoRequest extends FormRequest
             'personal_addt.mother_firstname' => ['nullable', 'string', 'max:100'],
             'personal_addt.mother_middlename' => ['nullable', 'string', 'max:100'],
 
-            'personal_addt.ip' => ['nullable', 'string', 'max:100'],
+            'personal_addt.ip' => ['nullable', 'string', 'max:100', Rule::in(['YES', 'NO'])],
             'personal_addt.ipr' => ['nullable', 'string', 'max:255'],
-            'personal_addt.pwd' => ['nullable', 'string', 'max:100'],
+            'personal_addt.pwd' => ['nullable', 'string', 'max:100', Rule::in(['YES', 'NO'])],
             'personal_addt.pwdr' => ['nullable', 'string', 'max:255'],
-            'personal_addt.solo_p' => ['nullable', 'string', 'max:100'],
+            'personal_addt.solo_p' => ['nullable', 'string', 'max:100', Rule::in(['YES', 'NO'])],
             'personal_addt.solo_pr' => ['nullable', 'string', 'max:255'],
 
             'personal_addt.rhouse' => ['nullable', 'string', 'max:100'],
@@ -136,44 +136,45 @@ class StorePersonalInfoRequest extends FormRequest
 
             // * xEducation
             'education' => ['nullable', 'array'],
+            'education.*.education' => ['required', 'string', 'max:255'],
             'education.*.school' => ['required', 'string', 'max:255'],
-            'education.*.codes' => ['nullable', 'string', 'max:100'],
-            'education.*.degree' => ['nullable', 'string', 'max:255'],
+            'education.*.code' => ['required', 'string', 'max:100'],
+            'education.*.degree' => ['required', 'string', 'max:255'],
             'education.*.num_units' => ['nullable', 'numeric'],
             'education.*.year_level' => ['nullable', 'string', 'max:100'],
-            'education.*.date_attended' => ['nullable', 'date'],
+            'education.*.date_attended' => ['required', 'string', 'max:100'],
             'education.*.honors' => ['nullable', 'string', 'max:255'],
-            'education.*.graduated' => ['nullable', 'string', 'max:50'],
-            'education.*.orders' => ['nullable', 'integer'],
+            'education.*.graduated' => ['required', 'string', 'max:50', Rule::in(['YES', 'NO'])],
+            'education.*.orders' => ['integer'],
 
             // * xCivilService
             'civil_service' => ['nullable', 'array'],
-            'civil_service.*.codes' => ['nullable', 'string', 'max:100'],
+            'civil_service.*.code' => ['required', 'string', 'max:100'],
             'civil_service.*.service' => ['required', 'string', 'max:255'],
-            'civil_service.*.dates' => ['nullable', 'date'],
-            'civil_service.*.rates' => ['nullable', 'string', 'max:100'],
-            'civil_service.*.place' => ['nullable', 'string', 'max:255'],
+            'civil_service.*.dates' => ['required', 'date'],
+            'civil_service.*.rates' => ['numeric', 'decimal:0,2', 'between:0,100'],
+            'civil_service.*.place' => ['required', 'string', 'max:255'],
             'civil_service.*.license_no' => ['nullable', 'string', 'max:100'],
             'civil_service.*.license_date' => ['nullable', 'date'],
 
             // * xWorkExperience
             'experience' => ['nullable', 'array'],
-            'experience.*.date_from' => ['nullable', 'date'],
-            'experience.*.date_to' => ['nullable', 'date'],
-            'experience.*.position' => ['required', 'string', 'max:255'],
-            'experience.*.company' => ['required', 'string', 'max:255'],
-            'experience.*.salary' => ['nullable', 'numeric'],
-            'experience.*.grade' => ['nullable', 'string', 'max:100'],
-            'experience.*.status' => ['nullable', 'string', 'max:100'],
-            'experience.*.is_government' => ['nullable', 'string', Rule::in(['YES', 'NO'])],
+            'experience.*.date_from' => ['required', 'date'],
+            'experience.*.date_to' => ['required', 'date', 'after_or_equal:date_from'],
+            'experience.*.position' => ['required', 'string', 'max:200'],
+            'experience.*.company' => ['required', 'string', 'max:200'],
+            'experience.*.salary' => ['required', 'numeric', 'decimal:0,2'],
+            'experience.*.grade' => ['nullable', 'string', 'max:50'],
+            'experience.*.status' => ['required', 'string', 'max:50'],
+            'experience.*.is_government' => ['required', 'string', 'max:5', Rule::in(['YES', 'NO'])],
 
             // * xNGO
             'ngo' => ['nullable', 'array'],
             'ngo.*.org_name' => ['required', 'string', 'max:255'],
-            'ngo.*.date_from' => ['nullable', 'date'],
-            'ngo.*.date_to' => ['nullable', 'date'],
-            'ngo.*.no_hours' => ['nullable', 'numeric'],
-            'ngo.*.org_position' => ['nullable', 'string', 'max:255'],
+            'ngo.*.date_from' => ['required', 'date'],
+            'ngo.*.date_to' => ['required', 'date', 'after_or_equal:date_from'],
+            'ngo.*.no_hours' => ['required', 'numeric'],
+            'ngo.*.org_position' => ['required', 'string', 'max:255'],
 
             // * xNonAcademic
             'non_academic' => ['nullable', 'array'],
@@ -183,18 +184,10 @@ class StorePersonalInfoRequest extends FormRequest
             'organization' => ['nullable', 'array'],
             'organization.*.org_name' => ['required', 'string', 'max:255'],
 
-            // * xPersonalDiversity
-            'personal_diversity' => ['nullable', 'array'],
-            'personal_diversity.religion' => ['nullable', 'string', 'max:100'],
-            'personal_diversity.ethnicity' => ['nullable', 'string', 'max:100'],
-            'personal_diversity.indigenous_group' => ['nullable', 'string', 'max:100'],
-            'personal_diversity.pwd' => ['nullable', 'string', 'max:100'],
-            'personal_diversity.solo_parent' => ['nullable', 'string', Rule::in([1, 0])],
-
             // * xReferences
             'references' => ['nullable', 'array'],
             'references.*.name' => ['required', 'string', 'max:255'],
-            'references.*.address' => ['nullable', 'string', 'max:500'],
+            'references.*.address' => ['required', 'string', 'max:500'],
             'references.*.tel_no' => ['nullable', 'string', 'max:50'],
 
             // * xSkills
@@ -204,11 +197,11 @@ class StorePersonalInfoRequest extends FormRequest
             // * xTrainings
             'trainings' => ['nullable', 'array'],
             'trainings.*.training_name' => ['required', 'string', 'max:255'],
-            'trainings.*.dates' => ['nullable', 'string', 'max:100'],
-            'trainings.*.num_hours' => ['nullable', 'numeric'],
-            'trainings.*.conductor' => ['nullable', 'string', 'max:255'],
-            'trainings.*.date_from' => ['nullable', 'date'],
-            'trainings.*.date_to' => ['nullable', 'date'],
+            'trainings.*.dates' => ['required', 'string', 'max:100'],
+            'trainings.*.num_hours' => ['required', 'numeric'],
+            'trainings.*.conductor' => ['required', 'string', 'max:255'],
+            'trainings.*.date_from' => ['required', 'date'],
+            'trainings.*.date_to' => ['required', 'date', 'after_or_equal:date_from'],
             'trainings.*.type' => ['nullable', 'string', 'max:100'],
         ];
     }

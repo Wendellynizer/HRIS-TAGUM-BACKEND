@@ -80,9 +80,14 @@ class PersonalInfo extends Model
         ];
     }
 
-    public function personalInfoAddition(): HasOne
+    public function personalInfoAdditional(): HasOne
     {
         return $this->hasOne(PersonalInfoAdditional::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function personalDiversity(): HasOne
+    {
+        return $this->hasOne(PersonalDiversity::class, 'controlno', 'ControlNo');
     }
 
     public function children(): HasMany
@@ -128,11 +133,6 @@ class PersonalInfo extends Model
     public function nonAcademics(): HasMany
     {
         return $this->hasMany(NonAcademic::class, 'ControlNo', 'ControlNo');
-    }
-
-    public function personalDiversity(): HasOne
-    {
-        return $this->hasOne(PersonalDiversity::class, 'controlno', 'ControlNo');
     }
 
     public function references(): HasMany

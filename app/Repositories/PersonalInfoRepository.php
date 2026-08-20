@@ -2,8 +2,8 @@
 
 namespace App\Repositories;
 
+use App\Constants\PersonalInfoFieldMap;
 use App\Models\PersonalInfo;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PersonalInfoRepository
@@ -11,46 +11,37 @@ class PersonalInfoRepository
     /**
      * @var array<string, array{relation: string, primaryKey: string}>
      */
-    private const HAS_MANY_RELATIONS = [
-        'children' => ['relation' => 'children', 'primaryKey' => 'PMID'],
-        'education' => ['relation' => 'educations', 'primaryKey' => 'PMID'],
-        'civil_service' => ['relation' => 'civilServices', 'primaryKey' => 'PMID'],
-        'experience' => ['relation' => 'workExperiences', 'primaryKey' => 'ID'],
-        'ngo' => ['relation' => 'ngos', 'primaryKey' => 'ID'],
-        'non_academic' => ['relation' => 'nonAcademics', 'primaryKey' => 'ID'],
-        'organization' => ['relation' => 'organizations', 'primaryKey' => 'ID'],
-        'references' => ['relation' => 'references', 'primaryKey' => 'PMID'],
-        'skills' => ['relation' => 'skills', 'primaryKey' => 'ID'],
-        'trainings' => ['relation' => 'trainings', 'primaryKey' => 'PMID'],
-    ];
-
-    /**
-     * Create personal info record and all related relations.
-     *
-     * @param  array<string, mixed>  $personalData
-     * @param  array<string, mixed>  $relatedData
-     */
     public function create(
         array $personalData,
         array $relatedData = []
     ): PersonalInfo {
+
         $personalInfo = PersonalInfo::create($personalData);
 
+        // ! TODO: all are required (review later)
         if (! empty($relatedData['personal_addt'])) {
-            $personalInfo->personalInfoAddition()->create($relatedData['personal_addt']);
+            $personalInfo->personalInfoAdditional()->create($relatedData['personal_addt']);
         }
 
-        if (! empty($relatedData['personal_diversity'])) {
-            $personalInfo->personalDiversity()->create($relatedData['personal_diversity']);
-        }
-
-        foreach (self::HAS_MANY_RELATIONS as $key => $config) {
+        foreach (PersonalInfoFieldMap::HAS_MANY_MAP as $key => $config) {
             if (! empty($relatedData[$key])) {
                 $personalInfo->{$config['relation']}()->createMany($relatedData[$key]);
             }
         }
 
-        return $personalInfo;
+        return $personalInfo->fresh([
+            'personalInfoAdditional',
+            'children',
+            'educations',
+            'civilServices',
+            'workExperiences',
+            'ngos',
+            'nonAcademics',
+            'organizations',
+            'trainings',
+            'skills',
+            'references',
+        ]);
     }
 
     /**
@@ -70,31 +61,29 @@ class PersonalInfoRepository
         }
 
         if (! empty($relatedData['personal_addt'])) {
-            $personalInfo->personalInfoAddition()->updateOrCreate(
+            $personalInfo->personalInfoAdditional()->updateOrCreate(
                 ['ControlNo' => $personalInfo->ControlNo],
                 $relatedData['personal_addt']
             );
         }
 
-        if (! empty($relatedData['personal_diversity'])) {
-            $personalInfo->personalDiversity()->updateOrCreate(
-                ['controlno' => $personalInfo->ControlNo],
-                $relatedData['personal_diversity']
-            );
-        }
+        // if (! empty($relatedData['personal_addt'])) {
+        //     $personalInfo->personalInfoAdditional()->update($relatedData['personal_addt']);
+        // }
 
-        foreach (self::HAS_MANY_RELATIONS as $key => $config) {
+        foreach (PersonalInfoFieldMap::HAS_MANY_MAP as $key => $config) {
             if (! empty($relatedData[$key])) {
                 $this->syncHasMany(
                     $personalInfo->{$config['relation']}(),
                     $relatedData[$key],
-                    $config['primaryKey']
+                    $config['pk_in_db'],
+                    $key
                 );
             }
         }
 
         return $personalInfo->fresh([
-            'personalInfoAddition',
+            'personalInfoAdditional',
             'children',
             'educations',
             'civilServices',
@@ -104,66 +93,124 @@ class PersonalInfoRepository
             'organizations',
             'trainings',
             'skills',
-            'personalDiversity',
             'references',
         ]);
     }
 
     /**
-     * Sync HasMany relation created, updated, and deleted items.
+     * Delete personal info record and all related relations.
+     */
+    public function delete(PersonalInfo $personalInfo): bool
+    {
+        // ! must be handled in formrequest or policy (authorization)
+        // if (blank($personalInfo->ControlNo)) {
+        //     abort(422, 'Cannot delete PersonalInfo with missing or empty ControlNo.');
+        // }
+
+        $personalInfo->personalInfoAdditional()->delete();
+
+        foreach (PersonalInfoFieldMap::HAS_MANY_MAP as $config) {
+            $personalInfo->{$config['relation']}()->delete();
+        }
+
+        return (bool) $personalInfo->delete();
+    }
+
+    /**
+     * Sync HasMany relation: create new rows, update existing, delete removed.
      *
      * @param  HasMany<Model, PersonalInfo>  $relation
      * @param  array{created?: array<int, array<string, mixed>>, updated?: array<int, array{id: string|int, data: array<string, mixed>}>, deleted?: array<int, string|int>}  $data
      */
-    private function syncHasMany(HasMany $relation, array $data, string $primaryKey): void
+    private function syncHasMany(HasMany $relation, array $data, string $primaryKey, string $relationName): void
     {
-        if (! empty($data['created'])) {
-            $relation->createMany($data['created']);
+        $this->createRelated(clone $relation, $data['created'] ?? []);
+        $this->updateRelated(clone $relation, $data['updated'] ?? [], $primaryKey, $relationName);
+        $this->deleteRelated(clone $relation, $data['deleted'] ?? [], $primaryKey, $relationName);
+    }
+
+    /**
+     * @param  HasMany<Model, PersonalInfo>  $relation
+     * @param  array<int, array<string, mixed>>  $items
+     */
+    private function createRelated(HasMany $relation, array $items): void
+    {
+        if (empty($items)) {
+            return;
         }
 
-        if (! empty($data['updated'])) {
-            $ids = array_filter(array_column($data['updated'], 'id'), fn ($id) => is_numeric($id));
-            if (! empty($ids)) {
-                $records = $relation->whereIn($primaryKey, $ids)->get()->keyBy($primaryKey);
+        $relation->createMany($items);
+    }
 
-                foreach ($data['updated'] as $item) {
-                    $record = $records->get($item['id']);
-                    if ($record && ! empty($item['data'])) {
-                        $record->update($item['data']);
-                    }
-                }
-            }
+    /**
+     * @param  HasMany<Model, PersonalInfo>  $relation
+     * @param  array<int, array{id: string|int, data: array<string, mixed>}>  $items
+     */
+    private function updateRelated(HasMany $relation, array $items, string $primaryKey, string $relationName): void
+    {
+        if (empty($items)) {
+            return;
         }
 
-        if (! empty($data['deleted'])) {
-            $deletedIds = array_filter($data['deleted'], fn ($id) => is_numeric($id));
-            if (! empty($deletedIds)) {
-                $relation->whereIn($primaryKey, $deletedIds)->delete();
+        $ids = $this->extractValidIds($items, 'id', $relationName, 'update');
+
+        $records = $relation->whereIn($primaryKey, $ids)->get()->keyBy($primaryKey);
+
+        $this->assertOwnsAll($records->count(), count($ids), $relationName, 'update');
+
+        foreach ($items as $item) {
+            $record = $records->get($item['id']);
+
+            if ($record && ! empty($item['data'])) {
+                $record->update($item['data']);
             }
         }
     }
 
     /**
-     * Get the next incremental session ID.
+     * @param  HasMany<Model, PersonalInfo>  $relation
+     * @param  array<int, string|int>  $ids
      */
-    // public function getNextSessionId(): string
-    // {
-    //     $maxSessionId = PersonalInfoUpdate::query()->max('sessionID');
+    private function deleteRelated(HasMany $relation, array $ids, string $primaryKey, string $relationName): void
+    {
+        if (empty($ids)) {
+            return;
+        }
 
-    //     return (string) (((int) $maxSessionId) + 1);
-    // }
+        $validIds = $this->extractValidIds($ids, null, $relationName, 'delete');
+
+        $relation->whereIn($primaryKey, $validIds)->delete();
+
+        //  $deletedCount = $relation->whereIn($primaryKey, $validIds)->delete();
+        // $this->assertOwnsAll($deletedCount, count($validIds), $relationName, 'delete');
+    }
 
     /**
-     * Bulk create PDS update change requests.
+     * Pull numeric ids out of a flat list or a list of {id, data} items, deduped.
+     * Throws instead of silently dropping bad/missing ids.
      *
-     * @param  array<int, array<string, mixed>>  $updateRecords
+     * @param  array<int, mixed>  $items
+     * @return array<int, int|string>
      */
-    // public function createUpdateRequests(array $updateRecords): bool
-    // {
-    //     if (empty($updateRecords)) {
-    //         return false;
-    //     }
+    private function extractValidIds(array $items, ?string $idKey, string $relationName, string $action): array
+    {
+        $raw = $idKey === null
+            ? $items
+            : array_column($items, $idKey);
 
-    //     return PersonalInfoUpdate::insert($updateRecords);
-    // }
+        foreach ($raw as $id) {
+            if (! is_numeric($id)) {
+                abort(422, "Invalid or missing id in {$relationName} {$action} payload.");
+            }
+        }
+
+        return array_values(array_unique($raw));
+    }
+
+    private function assertOwnsAll(int $actual, int $expected, string $relationName, string $action): void
+    {
+        if ($actual !== $expected) {
+            abort(403, "One or more {$relationName} records to {$action} do not belong to this profile.");
+        }
+    }
 }

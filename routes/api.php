@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/api/pds.php';
 require __DIR__.'/api/employeeProfile.php';
+require __DIR__.'/api/serviceRecord.php';
 
 // TODO: Add throttling middleware to prevent brute force attacks
 Route::post('/login', [AuthController::class, 'login'])

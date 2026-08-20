@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Override;
 
 class Service extends Model
 {
@@ -16,7 +17,7 @@ class Service extends Model
     protected $fillable = [
         'ControlNo',
         'FromDate',
-        'ToData',
+        'ToDate',
         'DesigCode',
         'Designation',
         'StatCode',
@@ -42,6 +43,19 @@ class Service extends Model
         'Steps',
         'Charges',
     ];
+
+    #[Override]
+    public function casts(): array
+    {
+        return [
+            'FromDate' => 'date',
+            'ToDate' => 'date',
+            'SepData' => 'date',
+            'RateDay' => 'decimal:2',
+            'RateMon' => 'decimal:2',
+            'RateYear' => 'decimal:2',
+        ];
+    }
 
     public function personalInfo(): BelongsTo
     {

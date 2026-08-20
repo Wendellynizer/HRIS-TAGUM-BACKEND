@@ -43,7 +43,7 @@ class EmployeeProfileController extends Controller
             'educations:PMID,ControlNo,Education,School,Degree,Graduated',
             'civilServices:PMID,ControlNo,CivilServe',
             'trainings:PMID,ControlNo,Training,Dates,DateFrom,DateTo',
-            'services:PMID,ControlNo,FromDate,ToData,Designation,Status,Office,RateDay,RateMon,SepData',
+            'services:PMID,ControlNo,FromDate,ToDate,Designation,Status,Office,RateDay,RateMon,SepData',
             'remarks',
         ]);
 

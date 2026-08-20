@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Employee;
 
+use App\Http\Controllers\Controller;
 use App\Models\PersonalInfo;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,6 @@ class EmployeeProfileController extends Controller
      */
     public function index()
     {
-
         $employeeProfiles = PersonalInfo::query()
             ->paginate(10, [
                 'PMID',
@@ -44,7 +44,7 @@ class EmployeeProfileController extends Controller
             'civilServices:PMID,ControlNo,CivilServe',
             'trainings:PMID,ControlNo,Training,Dates,DateFrom,DateTo',
             'services:PMID,ControlNo,FromDate,ToData,Designation,Status,Office,RateDay,RateMon,SepData',
-            'remarks'
+            'remarks',
         ]);
 
         $employeeProfile->setVisible([

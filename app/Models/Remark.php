@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Override;
 
 class Remark extends Model
 {
@@ -18,6 +19,14 @@ class Remark extends Model
         'Remarks',
         'Rdate',
     ];
+
+    #[Override]
+    protected function casts()
+    {
+        return [
+            'Rdate' => 'date',
+        ];
+    }
 
     public function personalInfo(): BelongsTo
     {

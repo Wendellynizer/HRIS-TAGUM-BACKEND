@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Training extends Model
 {
@@ -22,4 +23,9 @@ class Training extends Model
         'DateTo',
         'type',
     ];
+
+    public function personalInfo(): BelongsTo
+    {
+        return $this->belongsTo(PersonalInfo::class, 'ControlNo', 'ControlNo');
+    }
 }

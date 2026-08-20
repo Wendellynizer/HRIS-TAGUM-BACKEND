@@ -14,6 +14,7 @@ class Education extends Model
 
     protected $fillable = [
         'ControlNo',
+        'Education',
         'School',
         'Codes',
         'Degree',

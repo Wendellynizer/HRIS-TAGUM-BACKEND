@@ -18,10 +18,11 @@ class PersonalInfoController extends Controller
             ->paginate(
                 10,
                 [
+                    'PMID',
                     'ControlNo',
                     'Surname',
-                    'FirstName',
-                    'MiddleName',
+                    'Firstname',
+                    'Middlename',
                 ]
             );
 
@@ -47,7 +48,7 @@ class PersonalInfoController extends Controller
     public function show(PersonalInfo $personalInfo): PersonalInfoResource
     {
         $data = $personalInfo->load([
-            'personalInfoAddition',
+            'personalInfoAdditional',
             'children',
             'educations',
             'civilServices',
@@ -57,7 +58,6 @@ class PersonalInfoController extends Controller
             'organizations',
             'trainings',
             'skills',
-            'personalDiversity',
             'references',
         ]);
 
@@ -85,8 +85,21 @@ class PersonalInfoController extends Controller
         ], Response::HTTP_OK);
     }
 
-    public function destroy(PersonalInfo $personalInfo): void
-    {
-        //
+    /**
+     * @response array{success: bool, message: string, data: null, errors: null}
+     */
+    public function destroy(
+        PersonalInfo $personalInfo,
+        PersonalInfoService $service,
+    ): JsonResponse {
+
+        $service->delete($personalInfo);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Personal information deleted successfully.',
+            'data' => null,
+            'errors' => null,
+        ], Response::HTTP_OK);
     }
 }

@@ -26,7 +26,7 @@ class PersonalInfoService
 
             return $this->repository->create(
                 $this->mapper->mapPersonalInfo($data, $controlNo),
-                $this->mapper->relatedData($data),
+                $this->mapper->mapRelatedData($data),
             );
         });
     }
@@ -42,8 +42,18 @@ class PersonalInfoService
             return $this->repository->update(
                 $personalInfo,
                 $this->mapper->mapPersonalInfoForUpdate($data),
-                $this->mapper->relatedDataForUpdate($data)
+                $this->mapper->mapRelatedDataForUpdate($data)
             );
+        });
+    }
+
+    /**
+     * Delete existing personal info and all related records.
+     */
+    public function delete(PersonalInfo $personalInfo): bool
+    {
+        return DB::transaction(function () use ($personalInfo): bool {
+            return $this->repository->delete($personalInfo);
         });
     }
 
@@ -52,7 +62,10 @@ class PersonalInfoService
      */
     private function generateControlNo(): string
     {
-        $maxControlNo = PersonalInfo::query()->max('ControlNo');
+        $maxControlNo = PersonalInfo::query()
+            ->lockForUpdate()
+            ->selectRaw('MAX(CAST(ControlNo AS BIGINT)) as max_no')
+            ->value('max_no');
 
         $nextNumber = ((int) $maxControlNo) + 1;
 

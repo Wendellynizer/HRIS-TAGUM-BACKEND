@@ -135,7 +135,7 @@ class PersonalInfoFactory extends Factory
              * xPersonalAddt
              */
             if ($this->faker->boolean(70)) {
-                $personalInfo->personalInfoAddition()->create([
+                $personalInfo->personalInfoAdditional()->create([
                     'ControlNo' => $controlNo,
                     'EmailAdd' => $this->faker->safeEmail(),
                     'CellphoneNo' => $this->faker->phoneNumber(),

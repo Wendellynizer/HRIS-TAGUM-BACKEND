@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Employee;
 
+use App\Constants\Constants;
 use App\Http\Controllers\Controller;
 use App\Models\PersonalInfo;
 use Illuminate\Http\Request;
@@ -14,13 +15,16 @@ class EmployeeProfileController extends Controller
     public function index()
     {
         $employeeProfiles = PersonalInfo::query()
-            ->paginate(10, [
-                'PMID',
-                'ControlNo',
-                'Surname',
-                'Firstname',
-                'Middlename',
-            ]);
+            ->paginate(
+                Constants::RECORDS_PER_PAGE,
+                [
+                    'PMID',
+                    'ControlNo',
+                    'Surname',
+                    'Firstname',
+                    'Middlename',
+                ]
+            );
 
         return response()->json($employeeProfiles);
     }

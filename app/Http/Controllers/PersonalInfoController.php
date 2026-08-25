@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Constants\Constants;
 use App\Http\Requests\PersonalInfo\StorePersonalInfoRequest;
 use App\Http\Requests\PersonalInfo\UpdatePersonalInfoRequest;
 use App\Http\Resources\PersonalInfoResource;
@@ -15,16 +16,14 @@ class PersonalInfoController extends Controller
     public function index(): JsonResponse
     {
         $personalInfo = PersonalInfo::query()
-            ->paginate(
-                10,
-                [
-                    'PMID',
-                    'ControlNo',
-                    'Surname',
-                    'Firstname',
-                    'Middlename',
-                ]
-            );
+            ->select([
+                'PMID as id',
+                'ControlNo as control_no',
+                'Surname as surname',
+                'Firstname as firstname',
+                'Middlename as middlename',
+            ])
+            ->paginate(Constants::RECORDS_PER_PAGE);
 
         return response()->json($personalInfo);
     }

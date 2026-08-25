@@ -14,6 +14,7 @@ class PersonalInfoResource extends JsonResource
     {
         return [
             // xPersonal
+            'pmid' => $this->PMID,
             'control_no' => $this->ControlNo,
             'surname' => $this->Surname,
             'firstname' => $this->Firstname,

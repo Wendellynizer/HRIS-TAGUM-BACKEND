@@ -13,7 +13,7 @@ class ServiceRecordController extends Controller
     {
         $employees = PersonalInfo::query()
             ->paginate(
-                Constants::PAGINATION_PER_PAGE,
+                Constants::RECORDS_PER_PAGE,
                 ['ControlNo', 'Surname', 'Firstname', 'Middlename']
             );
 

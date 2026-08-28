@@ -1,0 +1,2206 @@
+[
+    {
+        "Codes": "00001",
+        "Descriptions": "NONE"
+    },
+    {
+        "Codes": "00002",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMPUTER SCIENCE"
+    },
+    {
+        "Codes": "00003",
+        "Descriptions": "BACHELOR OF SCIENCE IN NURSING"
+    },
+    {
+        "Codes": "00004",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMPUTER ENGINEERING"
+    },
+    {
+        "Codes": "00005",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE"
+    },
+    {
+        "Codes": "00006",
+        "Descriptions": "BACHELOR OF SCIENCE IN ACCOUNTANCY"
+    },
+    {
+        "Codes": "00007",
+        "Descriptions": "BACHELOR OF SCIENCE IN CIVIL ENGINEERING"
+    },
+    {
+        "Codes": "00008",
+        "Descriptions": "BACHELOR OF SCIENCE IN ELECTRICAL ENGINEERING"
+    },
+    {
+        "Codes": "00009",
+        "Descriptions": "BACHELOR OF SCIENCE IN MARINE TECHNOLOGY"
+    },
+    {
+        "Codes": "00010",
+        "Descriptions": "COMPUTER SYSTEMS DESIGN AND PROGRAMMING"
+    },
+    {
+        "Codes": "00011",
+        "Descriptions": "COMPUTER PROGRAMMING"
+    },
+    {
+        "Codes": "00012",
+        "Descriptions": "BACHELOR OF SCIENCE IN MECHANICAL ENGINEERING"
+    },
+    {
+        "Codes": "00013",
+        "Descriptions": "AUTOMOTIVE TECHNICIAN"
+    },
+    {
+        "Codes": "00014",
+        "Descriptions": "BACHELOR OF SCIENCE IN SECONDARY EDUCATION - P. E"
+    },
+    {
+        "Codes": "00015",
+        "Descriptions": "ELECTRONICS AND COMMUNICATION TECHNICIAN"
+    },
+    {
+        "Codes": "00017",
+        "Descriptions": "BACHELOR OF SCIENCE IN MEDICAL TECHNOLOGY"
+    },
+    {
+        "Codes": "00018",
+        "Descriptions": "MIDWIFERY"
+    },
+    {
+        "Codes": "00020",
+        "Descriptions": "AB LITERATURE"
+    },
+    {
+        "Codes": "00022",
+        "Descriptions": "BACHELOR OF SCIENCE IN MASS COMMUNICATION"
+    },
+    {
+        "Codes": "00023",
+        "Descriptions": "DENTISTRY"
+    },
+    {
+        "Codes": "00025",
+        "Descriptions": "STENO & TYPING"
+    },
+    {
+        "Codes": "00027",
+        "Descriptions": "POLICE SCIENCE"
+    },
+    {
+        "Codes": "00029",
+        "Descriptions": "TYPING"
+    },
+    {
+        "Codes": "00031",
+        "Descriptions": "MAED - LT"
+    },
+    {
+        "Codes": "00032",
+        "Descriptions": "SECRETARIAL"
+    },
+    {
+        "Codes": "00034",
+        "Descriptions": "MASTER IN PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00035",
+        "Descriptions": "INDUSTRIAL ELECTRICITY"
+    },
+    {
+        "Codes": "00037",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN ACCOUNTING"
+    },
+    {
+        "Codes": "00038",
+        "Descriptions": "BACHELOR OF SCIENECE IN COMMERCE MAJOR IN MANAGEMENT ACCOUNTING"
+    },
+    {
+        "Codes": "00040",
+        "Descriptions": "MASTER IN BUSINESS ADMINISTRATION"
+    },
+    {
+        "Codes": "00041",
+        "Descriptions": "BASIC TYPING"
+    },
+    {
+        "Codes": "00043",
+        "Descriptions": "BACHELOR OF SCIENECE IN EDUCATION"
+    },
+    {
+        "Codes": "00045",
+        "Descriptions": "BACHELOR OF SCIENCE IN SOCIAL WORK"
+    },
+    {
+        "Codes": "00047",
+        "Descriptions": "BACHELOR OF SCIENCE IN CRIMINOLOGY"
+    },
+    {
+        "Codes": "00048",
+        "Descriptions": "TECHNICAL DRAFTING"
+    },
+    {
+        "Codes": "00050",
+        "Descriptions": "BACHELOR OF SCIENCE IN FISHERIES"
+    },
+    {
+        "Codes": "00052",
+        "Descriptions": "BACHELOR OF RELIGIOUS EDUCATION"
+    },
+    {
+        "Codes": "00053",
+        "Descriptions": "BASIC AUTO MECHANIC TROUBLE SHOOTING & DRIVING"
+    },
+    {
+        "Codes": "00056",
+        "Descriptions": "ASSOCIATE IN ELECTRONICS TECHNOLOGY"
+    },
+    {
+        "Codes": "00058",
+        "Descriptions": "ARCHITECTURAL DRAFTING"
+    },
+    {
+        "Codes": "00060",
+        "Descriptions": "BACHELOR OF ARTS IN ECONOMICS"
+    },
+    {
+        "Codes": "00062",
+        "Descriptions": "PRE-DENTISTRY"
+    },
+    {
+        "Codes": "00063",
+        "Descriptions": "ASSOCIATE IN SURVEYING"
+    },
+    {
+        "Codes": "00065",
+        "Descriptions": "AUTO & DIESEL MECHANIC"
+    },
+    {
+        "Codes": "00066",
+        "Descriptions": "AIRCRAFT MAINTENANCE TECHNICIAN"
+    },
+    {
+        "Codes": "00068",
+        "Descriptions": "AB ENGLISH"
+    },
+    {
+        "Codes": "00070",
+        "Descriptions": "DOCTOR OF PHILOSOPHY MAJOR IN DEVELOPMENT STUDIES"
+    },
+    {
+        "Codes": "00072",
+        "Descriptions": "BACHELOR OF SCIENCE IN PRE-MED"
+    },
+    {
+        "Codes": "00074",
+        "Descriptions": "ASSOCIATE IN AGRICULTURAL TECHNOLOGY"
+    },
+    {
+        "Codes": "00308",
+        "Descriptions": "DIPLOMA IN OFFICE SKILLS & MANAGEMENT"
+    },
+    {
+        "Codes": "00077",
+        "Descriptions": "BACHELOR OF SCIENCE IN FORESTRY"
+    },
+    {
+        "Codes": "00078",
+        "Descriptions": "MASTER IN EDUCATION"
+    },
+    {
+        "Codes": "00079",
+        "Descriptions": "MICROCOMPUTER HARDWARE SERVICING"
+    },
+    {
+        "Codes": "00081",
+        "Descriptions": "BACHELOR OF SCIENCE IN MARINE TRANSPORTATION"
+    },
+    {
+        "Codes": "00082",
+        "Descriptions": "DOCTOR OF VETERINARY MEDICINE"
+    },
+    {
+        "Codes": "00083",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN MARKETING"
+    },
+    {
+        "Codes": "00084",
+        "Descriptions": "BACHELOR OF ELEMENTARY EDUCATION (BEED)"
+    },
+    {
+        "Codes": "00085",
+        "Descriptions": "BACHERLOR OF SCIENCE IN COMMERCE MAJOR IN BANKING & FINANCE"
+    },
+    {
+        "Codes": "00086",
+        "Descriptions": "ELECTRICAL TECHNOLOGY"
+    },
+    {
+        "Codes": "00087",
+        "Descriptions": "BACHELOR OF SCIENCE IN MARINE ENGINEERING"
+    },
+    {
+        "Codes": "00088",
+        "Descriptions": "DRAFTING"
+    },
+    {
+        "Codes": "00089",
+        "Descriptions": "BACHELOR OF SCIENCE IN CUSTOM ADMINISTRATION"
+    },
+    {
+        "Codes": "00090",
+        "Descriptions": "DRIVER MICHANIC"
+    },
+    {
+        "Codes": "00092",
+        "Descriptions": "CARPENTRY"
+    },
+    {
+        "Codes": "00094",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION AND ACCOUNTING"
+    },
+    {
+        "Codes": "00096",
+        "Descriptions": "ASSOCIATE IN NAUTICAL SCIENCE"
+    },
+    {
+        "Codes": "00097",
+        "Descriptions": "AB PHILOSOPHY"
+    },
+    {
+        "Codes": "00098",
+        "Descriptions": "INFORMATION TECHNOLOGY"
+    },
+    {
+        "Codes": "00099",
+        "Descriptions": "BACHELOR OF SCIENCE IN MATH"
+    },
+    {
+        "Codes": "00100",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRICULTURAL  HOME ECONOMICS"
+    },
+    {
+        "Codes": "00102",
+        "Descriptions": "MASTER OF ARTS IN NURSING"
+    },
+    {
+        "Codes": "00103",
+        "Descriptions": "COMPUTER TECHNICIAN"
+    },
+    {
+        "Codes": "00105",
+        "Descriptions": "TAILORING"
+    },
+    {
+        "Codes": "00106",
+        "Descriptions": "BACHELOR OF SCIENCE IN PHARMACY"
+    },
+    {
+        "Codes": "00107",
+        "Descriptions": "AB - CLASSICAL"
+    },
+    {
+        "Codes": "00109",
+        "Descriptions": "BACHELOR OF SCIENCE IN HOTEL & RESTAURANT ADMINISTRATION"
+    },
+    {
+        "Codes": "00111",
+        "Descriptions": "COBOL PROGRAMING"
+    },
+    {
+        "Codes": "00113",
+        "Descriptions": "COMPUTER SECRETARIAL & OFFICE MANAGEMENT"
+    },
+    {
+        "Codes": "00115",
+        "Descriptions": "BACHELOR OF SCIENCE IN MARINE BIOLOGY"
+    },
+    {
+        "Codes": "00117",
+        "Descriptions": "MASTER IN FISHERIES"
+    },
+    {
+        "Codes": "00119",
+        "Descriptions": "RADIO TELEPHONE AND TELEGRAPHY"
+    },
+    {
+        "Codes": "00120",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN MARKETING"
+    },
+    {
+        "Codes": "00122",
+        "Descriptions": "BACHELOR OF SCIENCE IN NUTRITION"
+    },
+    {
+        "Codes": "00124",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRICULTURAL ECONOMICS"
+    },
+    {
+        "Codes": "00125",
+        "Descriptions": "BACHELOR OF SCIENCE IN ANIMAL HUSBANDRY"
+    },
+    {
+        "Codes": "00126",
+        "Descriptions": "PLUMBING"
+    },
+    {
+        "Codes": "00128",
+        "Descriptions": "ASSOCIATE IN MARINE ENGINNERING"
+    },
+    {
+        "Codes": "00130",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN BANKING & FINANCE"
+    },
+    {
+        "Codes": "00132",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN MANAGEMENT"
+    },
+    {
+        "Codes": "00133",
+        "Descriptions": "MASTER OF ANIMAL SCIENCE"
+    },
+    {
+        "Codes": "00135",
+        "Descriptions": "MASTER IN ENVIRONMENT RESOURCE MANAGEMENT"
+    },
+    {
+        "Codes": "00136",
+        "Descriptions": "MASTER IN ENGINEERING PROGRAM"
+    },
+    {
+        "Codes": "00138",
+        "Descriptions": "BACHELOR OF SCIENCE IN TOURISM"
+    },
+    {
+        "Codes": "00140",
+        "Descriptions": "ASSOCIATE IN MARINE TRANSPORTATION"
+    },
+    {
+        "Codes": "00141",
+        "Descriptions": "BACHELOR OF SCIENCE IN EDUCATION MAJOR IN PEHM"
+    },
+    {
+        "Codes": "00143",
+        "Descriptions": "BACHELOR OF SCIENCE MAJOR IN HOTEL AND RESTAURANT MANAGEMENT"
+    },
+    {
+        "Codes": "00145",
+        "Descriptions": "COMPUTER SYSTEM AND NETWORK TECHNOLOGY"
+    },
+    {
+        "Codes": "00147",
+        "Descriptions": "BACHELOR OF ARTS MAJOR IN COMMUNICATION ARTS"
+    },
+    {
+        "Codes": "00148",
+        "Descriptions": "BACHELOR OF SCIENCE IN APPLIED MATHEMATICS"
+    },
+    {
+        "Codes": "00150",
+        "Descriptions": "BACHELOR OF SCIENCE IN INFORMATION TECHNOLOGY"
+    },
+    {
+        "Codes": "00151",
+        "Descriptions": "MASTER OF URBAN & REGIONAL PLANNING"
+    },
+    {
+        "Codes": "00155",
+        "Descriptions": "BACHELOR OF SCIENCE IN CHEMICAL ENGINEERING"
+    },
+    {
+        "Codes": "00016",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN MANAGEMENT"
+    },
+    {
+        "Codes": "00019",
+        "Descriptions": "BACHELOR OF COMMUNITY HEALTH SERVICE"
+    },
+    {
+        "Codes": "00021",
+        "Descriptions": "BITS"
+    },
+    {
+        "Codes": "00024",
+        "Descriptions": "BACHELOR OF ARTS"
+    },
+    {
+        "Codes": "00026",
+        "Descriptions": "BACHELOR OF SCIENCE IN INDUSTRIAL ENGINEERING"
+    },
+    {
+        "Codes": "00028",
+        "Descriptions": "BASIC COMPUTER TRAINING"
+    },
+    {
+        "Codes": "00030",
+        "Descriptions": "BACHELOR OF SCIENCE IN ELEMENTARY EDUCATION"
+    },
+    {
+        "Codes": "00033",
+        "Descriptions": "GENERAL RADIO COMMUNICATION  OPERATOR"
+    },
+    {
+        "Codes": "00036",
+        "Descriptions": "MASTER OF SCIENCE IN EDUCATIONAL MANAGEMENT"
+    },
+    {
+        "Codes": "00039",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRICULTURE"
+    },
+    {
+        "Codes": "00042",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRICULTURAL ENGINEERING"
+    },
+    {
+        "Codes": "00044",
+        "Descriptions": "DRESSMAKING"
+    },
+    {
+        "Codes": "00046",
+        "Descriptions": "MASTER IN SOCIAL WORK"
+    },
+    {
+        "Codes": "00049",
+        "Descriptions": "BACHELOR OF SCIENCE IN ARCHITECTURE"
+    },
+    {
+        "Codes": "00051",
+        "Descriptions": "MFT"
+    },
+    {
+        "Codes": "00054",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRICULTURAL EDUCATION"
+    },
+    {
+        "Codes": "00055",
+        "Descriptions": "MASTER IN AGRICULTURE EDUCATION"
+    },
+    {
+        "Codes": "00057",
+        "Descriptions": "BACHELOR OF SCIENCE IN BIOLOGY"
+    },
+    {
+        "Codes": "00059",
+        "Descriptions": "BACHELOR OF SCIENCE IN INDUSTRIAL EDUCATION"
+    },
+    {
+        "Codes": "00061",
+        "Descriptions": "MASTER IN DEVELOPMENT ADMINISTRATION"
+    },
+    {
+        "Codes": "00064",
+        "Descriptions": "BACHELOR OF SCIENECE IN COMMERCE MAJOR IN MANAGEMENT"
+    },
+    {
+        "Codes": "00067",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN ECONOMIC"
+    },
+    {
+        "Codes": "00069",
+        "Descriptions": "MASTER OF ARTS IN EDUC. MAJOR IN SUPERVISION & ADM"
+    },
+    {
+        "Codes": "00071",
+        "Descriptions": "MASTER IN PUBLIC ADM - MAJOR IN GOVERNMENTAL ADMIN"
+    },
+    {
+        "Codes": "00073",
+        "Descriptions": "DOCTOR OF MEDICINE"
+    },
+    {
+        "Codes": "00075",
+        "Descriptions": "BACHELOR OF SCIENCE IN MANAGEMENT"
+    },
+    {
+        "Codes": "00080",
+        "Descriptions": "BACHELOR IN COMPUTER TECHNOLOGY"
+    },
+    {
+        "Codes": "00091",
+        "Descriptions": "MASONARY"
+    },
+    {
+        "Codes": "00093",
+        "Descriptions": "MASONARY\/CARPENTRY"
+    },
+    {
+        "Codes": "00095",
+        "Descriptions": "BACHELOR OF LAWS"
+    },
+    {
+        "Codes": "00101",
+        "Descriptions": "MASTER IN CIVIL ENGINEERING PROGRAM"
+    },
+    {
+        "Codes": "00104",
+        "Descriptions": "DOCTOR OF DENTAL MEDICINE"
+    },
+    {
+        "Codes": "00108",
+        "Descriptions": "BACHELOR OF SCIENCE IN PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00110",
+        "Descriptions": "MASTERS IN MANAGEMENT"
+    },
+    {
+        "Codes": "00112",
+        "Descriptions": "DIPLOMA IN MEAT TECHNOLOGY"
+    },
+    {
+        "Codes": "00114",
+        "Descriptions": "COMPUTER SECRETARIAL"
+    },
+    {
+        "Codes": "00116",
+        "Descriptions": "AB - GENERAL"
+    },
+    {
+        "Codes": "00118",
+        "Descriptions": "MASTER IN MANAGEMENT - MAJOR IN HUMAN RESOURCE MANAGEMENT"
+    },
+    {
+        "Codes": "00121",
+        "Descriptions": "PRE- NURSING"
+    },
+    {
+        "Codes": "00123",
+        "Descriptions": "BACHELOR OF SCIENCE IN HUMAN ECOLOGY"
+    },
+    {
+        "Codes": "00127",
+        "Descriptions": "FARM MANAGEMENT TECHNICIAN"
+    },
+    {
+        "Codes": "00129",
+        "Descriptions": "POLICE COURCE (PC) - 2-YEARS"
+    },
+    {
+        "Codes": "00131",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN ACCOUNTING"
+    },
+    {
+        "Codes": "00134",
+        "Descriptions": "BACHELOR OF AGRICULTURAL TECHNOLOGY"
+    },
+    {
+        "Codes": "00137",
+        "Descriptions": "AUTOMOTIVE MECHANIC"
+    },
+    {
+        "Codes": "00139",
+        "Descriptions": "BACHELOR OF SCIENCE IN AUTOMOTIVE ENGINEERING TECHNOLOGY"
+    },
+    {
+        "Codes": "00142",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN MANAGEMENT"
+    },
+    {
+        "Codes": "00144",
+        "Descriptions": "TESDA - DATA ENCODER"
+    },
+    {
+        "Codes": "00146",
+        "Descriptions": "MASTER IN AGRICULTURAL ENGINEER"
+    },
+    {
+        "Codes": "00149",
+        "Descriptions": "GOVERNMENT ACCOUNTING  AND AUDITING"
+    },
+    {
+        "Codes": "00152",
+        "Descriptions": "MASTER OF ARTS"
+    },
+    {
+        "Codes": "00153",
+        "Descriptions": "MASTER IN SCIENCE IN AGRICULTURE"
+    },
+    {
+        "Codes": "00207",
+        "Descriptions": "PRACTICAL ELECTRICITY"
+    },
+    {
+        "Codes": "00156",
+        "Descriptions": "AB - LANGUAGE & LITERATURE"
+    },
+    {
+        "Codes": "00159",
+        "Descriptions": "NURSING AIDE"
+    },
+    {
+        "Codes": "00160",
+        "Descriptions": "VISUAL BASIC PROGRAMMING"
+    },
+    {
+        "Codes": "00161",
+        "Descriptions": "WELDER"
+    },
+    {
+        "Codes": "00162",
+        "Descriptions": "BACHELOR OF SCIENCE IN NUTRITION AND DIETETICS"
+    },
+    {
+        "Codes": "00163",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN MANAGEMENT & ACCOUNTING"
+    },
+    {
+        "Codes": "00164",
+        "Descriptions": "BACHELOR OF SCIENCE IN DEVELOPMENT COMMUNICATION - EDUC. COMM."
+    },
+    {
+        "Codes": "00166",
+        "Descriptions": "MASTER OF SCIENCE IN FORESTRY"
+    },
+    {
+        "Codes": "00168",
+        "Descriptions": "BACHELOR OF SCIENCE IN INDUSTRIAL TECHNOLOGY - MACHINE SHOP"
+    },
+    {
+        "Codes": "00169",
+        "Descriptions": "CAREGIVER"
+    },
+    {
+        "Codes": "00171",
+        "Descriptions": "REFRIGERATION AND AIRCON TECHNICIAN"
+    },
+    {
+        "Codes": "00172",
+        "Descriptions": "URBAN & REGIONAL PLANNING"
+    },
+    {
+        "Codes": "00173",
+        "Descriptions": "ELEMENTARY LEVEL"
+    },
+    {
+        "Codes": "00177",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN EDUCATION"
+    },
+    {
+        "Codes": "00179",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE - ACCOUNTING"
+    },
+    {
+        "Codes": "00180",
+        "Descriptions": "MASTER IN BUSINESS ADMINISTRATION"
+    },
+    {
+        "Codes": "00182",
+        "Descriptions": "BACHELOR OF ARTS MAJOR IN ENGLISH"
+    },
+    {
+        "Codes": "00184",
+        "Descriptions": "PORTFOLIO"
+    },
+    {
+        "Codes": "00185",
+        "Descriptions": "ELECTRONICS TECHNOLOGY"
+    },
+    {
+        "Codes": "00187",
+        "Descriptions": "FISHERY TECHNOLOGY"
+    },
+    {
+        "Codes": "00189",
+        "Descriptions": "CERTIFICATE IN BUILDING TECHNOLOGY"
+    },
+    {
+        "Codes": "00190",
+        "Descriptions": "COLLEGE LEVEL"
+    },
+    {
+        "Codes": "00191",
+        "Descriptions": "LOCAL GOV`T ACCTG. & AUDITING"
+    },
+    {
+        "Codes": "00193",
+        "Descriptions": "DRIVING"
+    },
+    {
+        "Codes": "00194",
+        "Descriptions": "TECHNICAL AUTHO"
+    },
+    {
+        "Codes": "00196",
+        "Descriptions": "MA IN NURSING"
+    },
+    {
+        "Codes": "00197",
+        "Descriptions": "COMPUTER BASIC LITERACY"
+    },
+    {
+        "Codes": "00199",
+        "Descriptions": "MICROSOFT OFFICE"
+    },
+    {
+        "Codes": "00200",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRONOMY"
+    },
+    {
+        "Codes": "00201",
+        "Descriptions": "MET"
+    },
+    {
+        "Codes": "00202",
+        "Descriptions": "BACHELOR OF ARTS - ECONOMICS"
+    },
+    {
+        "Codes": "00203",
+        "Descriptions": "BACHELOR OF SCIENECE IN COMMERCE MAJOR IN MANAGEMENT & BUSINESS ADMINISTRATION"
+    },
+    {
+        "Codes": "00204",
+        "Descriptions": "2-YRS. BACHELOR OF SCIENCE IN BIOLOGY"
+    },
+    {
+        "Codes": "00205",
+        "Descriptions": "AUTOMOTIVE TECHNOLOGY"
+    },
+    {
+        "Codes": "00208",
+        "Descriptions": "MASTER IN FISHERIES TECHNOLOGY"
+    },
+    {
+        "Codes": "00209",
+        "Descriptions": "MASTER OF ARTS IN AGRICULTURE"
+    },
+    {
+        "Codes": "00211",
+        "Descriptions": "FARM MECHANIC"
+    },
+    {
+        "Codes": "00213",
+        "Descriptions": "BACHELOR OF SCIENCE IN INTERNATIONAL RELATION"
+    },
+    {
+        "Codes": "00214",
+        "Descriptions": "COMPUTER TECHNOLOGY"
+    },
+    {
+        "Codes": "00215",
+        "Descriptions": "PRE - MED."
+    },
+    {
+        "Codes": "00216",
+        "Descriptions": "BACHELOR OF SCIENCE IN  AGRICULTURAL EDUCATION MAJOR IN AGRONOMY"
+    },
+    {
+        "Codes": "00217",
+        "Descriptions": "MASTER OF SCIENCE IN BUSINESS ADMINISTRATION"
+    },
+    {
+        "Codes": "00219",
+        "Descriptions": "CHRISTIAN WORKER COURSE"
+    },
+    {
+        "Codes": "00220",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION"
+    },
+    {
+        "Codes": "00222",
+        "Descriptions": "G.N. PROGRAM (OLD CURRICULUM)"
+    },
+    {
+        "Codes": "00223",
+        "Descriptions": "MASTER OF SCIENCE IN INFORMATION SCIENCE"
+    },
+    {
+        "Codes": "00157",
+        "Descriptions": "MECHANICAL AUTOMOTIVE"
+    },
+    {
+        "Codes": "00158",
+        "Descriptions": "BACHELOR OF SCIENCE IN PSYCHOLOGY"
+    },
+    {
+        "Codes": "00165",
+        "Descriptions": "BACHELOP OF SCIENCE IN PHYSICAL THERAPY"
+    },
+    {
+        "Codes": "00167",
+        "Descriptions": "MASTER OF SCIENCE IN BIOLOGY"
+    },
+    {
+        "Codes": "00170",
+        "Descriptions": "TESDA - CONSUMER ELECTRONICS MECHANIC"
+    },
+    {
+        "Codes": "00174",
+        "Descriptions": "SECONDARY LEVEL"
+    },
+    {
+        "Codes": "00176",
+        "Descriptions": "GENERAL CLERICAL COURSE"
+    },
+    {
+        "Codes": "00178",
+        "Descriptions": "PASTORAL STUDIES"
+    },
+    {
+        "Codes": "00181",
+        "Descriptions": "INTENSIVE CAREGIVING"
+    },
+    {
+        "Codes": "00183",
+        "Descriptions": "BACHELOR OF ARTS - HISTORY"
+    },
+    {
+        "Codes": "00186",
+        "Descriptions": "DIESEL MECHANIC"
+    },
+    {
+        "Codes": "00188",
+        "Descriptions": "BACHELOR OF SCIENCE IN EDUCATION"
+    },
+    {
+        "Codes": "00192",
+        "Descriptions": "RADIO TECHNICIAN"
+    },
+    {
+        "Codes": "00195",
+        "Descriptions": "WS VERSION 7.0"
+    },
+    {
+        "Codes": "00198",
+        "Descriptions": "FISH PRESERVATION"
+    },
+    {
+        "Codes": "00206",
+        "Descriptions": "BACHELOR OF SCIENCE IN CUSTOM ADMINISTRATION"
+    },
+    {
+        "Codes": "00210",
+        "Descriptions": "AUTOMOTIVE"
+    },
+    {
+        "Codes": "00212",
+        "Descriptions": "DOCTOR OF BUSINESS ADMINISTRATION"
+    },
+    {
+        "Codes": "00218",
+        "Descriptions": "GRADUATE NURSE"
+    },
+    {
+        "Codes": "00221",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE"
+    },
+    {
+        "Codes": "00224",
+        "Descriptions": "BACHELOR OF ARTS - A. B. PHILOSOPHY"
+    },
+    {
+        "Codes": "00225",
+        "Descriptions": "ELECTRICITY"
+    },
+    {
+        "Codes": "00226",
+        "Descriptions": "BACHELOR OF MASS COMMUNICATION"
+    },
+    {
+        "Codes": "00227",
+        "Descriptions": "BASIC COMPUTER PROGRAM"
+    },
+    {
+        "Codes": "00228",
+        "Descriptions": "DRIVING W\/ TROUBLE SHOOTING"
+    },
+    {
+        "Codes": "00229",
+        "Descriptions": "NON FORMAL EDUCATION\/TESDA-HANDICRAFT"
+    },
+    {
+        "Codes": "00231",
+        "Descriptions": "GENERAL AUTO MECHANIC"
+    },
+    {
+        "Codes": "00232",
+        "Descriptions": "GENERAL ELECTRICITY"
+    },
+    {
+        "Codes": "00233",
+        "Descriptions": "RADIO & TELEVISION TECHNICIAN"
+    },
+    {
+        "Codes": "00235",
+        "Descriptions": "TWO-YEAR TRADE TECHNICAL EDUCATION."
+    },
+    {
+        "Codes": "00237",
+        "Descriptions": "MASTER OF ARTS & PHILOSOPHY"
+    },
+    {
+        "Codes": "00239",
+        "Descriptions": "MASTER OF BUSINESS ADMINISTRATION"
+    },
+    {
+        "Codes": "00240",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION - FINANCE"
+    },
+    {
+        "Codes": "00242",
+        "Descriptions": "ASSOCIATE IN AGRICULTURAL TECHNOLOGY"
+    },
+    {
+        "Codes": "00243",
+        "Descriptions": "AERONAUTIC"
+    },
+    {
+        "Codes": "00244",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN MARKETING AND MANAGEMENT"
+    },
+    {
+        "Codes": "00245",
+        "Descriptions": "BUSINESS APPLICATION SOFTWARE"
+    },
+    {
+        "Codes": "00246",
+        "Descriptions": "MASTER OF SCIENCE IN FORESTRY -FOREST RESOURCE MGT"
+    },
+    {
+        "Codes": "00247",
+        "Descriptions": "WORDSTAR 6.0 WITH NEWSMASTER, FLOW CHARTING&INSET"
+    },
+    {
+        "Codes": "00249",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN COMPUTER SCIENCE"
+    },
+    {
+        "Codes": "00251",
+        "Descriptions": "AUTOCAD"
+    },
+    {
+        "Codes": "00252",
+        "Descriptions": "CERTIFICATE IN PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00253",
+        "Descriptions": "ELECTRIC ARC. WELDING"
+    },
+    {
+        "Codes": "00254",
+        "Descriptions": "AGRICULTURE TECHNICIAN"
+    },
+    {
+        "Codes": "00255",
+        "Descriptions": "MASTER OF ARTS - MATH"
+    },
+    {
+        "Codes": "00256",
+        "Descriptions": "BUSINESS ADMINISTRATION MAJOR IN MARKETING"
+    },
+    {
+        "Codes": "00257",
+        "Descriptions": "INLAND FISHERY"
+    },
+    {
+        "Codes": "00258",
+        "Descriptions": "BACHELOR OF SCIENCE IN POLITICAL SCIENCE"
+    },
+    {
+        "Codes": "00259",
+        "Descriptions": "BUSINESS INFORMATION MANAGEMENT"
+    },
+    {
+        "Codes": "00260",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRICULTURE - CROP SCIENCE"
+    },
+    {
+        "Codes": "00261",
+        "Descriptions": "BACHELOR OF SCIENCE IN ENVIRONMENTAL SCIENCE"
+    },
+    {
+        "Codes": "00262",
+        "Descriptions": "BACHELOR OF SCIENCE IN HOTEL AND RESTAURANT MANAGEMENT"
+    },
+    {
+        "Codes": "00263",
+        "Descriptions": "BACHELOR OF SCIENCE IN ECONOMICS - NATURAL RESOURCE ECONOMICS"
+    },
+    {
+        "Codes": "00265",
+        "Descriptions": "BACHELOR IN SECONDARY EDUCATION"
+    },
+    {
+        "Codes": "00266",
+        "Descriptions": "BACHELOR OF SCIENCE IN TOURISM & TRAVEL MANAGEMENT"
+    },
+    {
+        "Codes": "00267",
+        "Descriptions": "BACHELOR OF SECONDARY EDUCATION MASTERS OF MINISTRIES IN PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00268",
+        "Descriptions": "ELECTRICAL & MOTOR REWIND"
+    },
+    {
+        "Codes": "00269",
+        "Descriptions": "DIPLOMA IN COMPUTER STUDIES-MULTIMEDIA & INTERNET"
+    },
+    {
+        "Codes": "00270",
+        "Descriptions": "BACHELOR OF SCIENCE IN ELECTRONICS & COMMUNICATION ENGINEERING"
+    },
+    {
+        "Codes": "00271",
+        "Descriptions": "TECHNOLOGY"
+    },
+    {
+        "Codes": "00272",
+        "Descriptions": "BACHELOR OF SCIENCE IN INDUSTRIAL TECHNOLOGY - ELECTRICAL TECHNOLOG"
+    },
+    {
+        "Codes": "00273",
+        "Descriptions": "BACHELOR OF ARTS - PSYCHOLOGY"
+    },
+    {
+        "Codes": "00274",
+        "Descriptions": "BACHELOR OF SCIENCE  INDUSTRIAL TECH."
+    },
+    {
+        "Codes": "00275",
+        "Descriptions": "BACHELOR OF ARTS IN ANTHROPOLOGY"
+    },
+    {
+        "Codes": "00276",
+        "Descriptions": "BUILDING WIRING ELECTRICIAN"
+    },
+    {
+        "Codes": "00277",
+        "Descriptions": "ELECTRICIAN"
+    },
+    {
+        "Codes": "00279",
+        "Descriptions": "DIPLOMA IN COMPUTER AND ELECTRONICS TECHNOLOGY"
+    },
+    {
+        "Codes": "00280",
+        "Descriptions": "ASSOCIATE IN POLICE SCIENCE"
+    },
+    {
+        "Codes": "00281",
+        "Descriptions": "BACHELOR IN AGRICULTURAL TECHNOLOGY"
+    },
+    {
+        "Codes": "00282",
+        "Descriptions": "PROGRAMMING"
+    },
+    {
+        "Codes": "00283",
+        "Descriptions": "MASTER OF EDUCATION - FILIPINO"
+    },
+    {
+        "Codes": "00284",
+        "Descriptions": "E-COMMERCE PROGRAMMING"
+    },
+    {
+        "Codes": "00285",
+        "Descriptions": "3 YR NATURAL THERAPY\/PHYSICAL THERAPY AID"
+    },
+    {
+        "Codes": "00287",
+        "Descriptions": "WELDING & ELECTRONICS"
+    },
+    {
+        "Codes": "00288",
+        "Descriptions": "SEAMAN"
+    },
+    {
+        "Codes": "00289",
+        "Descriptions": "AB INTERNATIONAL STUDIES"
+    },
+    {
+        "Codes": "00290",
+        "Descriptions": "BACHELOR OF SCIENCE IN MARINE BIOLOGY"
+    },
+    {
+        "Codes": "00291",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN FINANCIAL MANAGEMENT ACCOUNTING"
+    },
+    {
+        "Codes": "00292",
+        "Descriptions": "HOTEL & RESTAURANT MANAGEMENT"
+    },
+    {
+        "Codes": "00293",
+        "Descriptions": "BACHELOR OF ARTS - MASS COMMUNICATION"
+    },
+    {
+        "Codes": "00294",
+        "Descriptions": "MASTER OF SCIENCE IN MARINE BIODIVERSITY"
+    },
+    {
+        "Codes": "00296",
+        "Descriptions": "MASTER OF ARTS IN EDUCATION"
+    },
+    {
+        "Codes": "00297",
+        "Descriptions": "TESDA - NC II (FORKLIFT OPERATOR)"
+    },
+    {
+        "Codes": "00298",
+        "Descriptions": "PERSONAL COMPUTER OPERATIONS NC II"
+    },
+    {
+        "Codes": "00299",
+        "Descriptions": "2-YRS. BUSINESS & OFFICE MANAGEMENT"
+    },
+    {
+        "Codes": "00300",
+        "Descriptions": "CAO-SPES"
+    },
+    {
+        "Codes": "00301",
+        "Descriptions": "BACHELOR OF SCIENCE IN EDUCATION MAJOR IN LIBRARY SCIENCE"
+    },
+    {
+        "Codes": "00302",
+        "Descriptions": "BACHELOR OF SCIENCE IN HOSPITALITY MANAGEMENT"
+    },
+    {
+        "Codes": "00303",
+        "Descriptions": "BACHELOR OF SCIENCE IN BEHAVIORAL SCIENCE"
+    },
+    {
+        "Codes": "00305",
+        "Descriptions": "MASTER OF ART IN ECONOMICS"
+    },
+    {
+        "Codes": "00307",
+        "Descriptions": "CIVIL TECHNOLOGY"
+    },
+    {
+        "Codes": "00309",
+        "Descriptions": "JUNIOR SECRETARIAL"
+    },
+    {
+        "Codes": "00310",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN FINANCE"
+    },
+    {
+        "Codes": "00230",
+        "Descriptions": "BACHELOR OF SCIENCE IN SECONDARY EDUCATION - MAJOR IN ENGLISH"
+    },
+    {
+        "Codes": "00234",
+        "Descriptions": "MASTER IN PASTORAL THEOLOGY"
+    },
+    {
+        "Codes": "00236",
+        "Descriptions": "INDUSTRIAL ELECTRICITY TECHNOLOGY"
+    },
+    {
+        "Codes": "00238",
+        "Descriptions": "MASTER OF ARTS IN THEOLOGY"
+    },
+    {
+        "Codes": "00241",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN FINANCE"
+    },
+    {
+        "Codes": "00248",
+        "Descriptions": "CERTIFIED WEB PAGE DESIGNER"
+    },
+    {
+        "Codes": "00250",
+        "Descriptions": "LICENTIATE IN THEOLOGY"
+    },
+    {
+        "Codes": "00264",
+        "Descriptions": "MASTER IN MANAGEMENT"
+    },
+    {
+        "Codes": "00278",
+        "Descriptions": "PHYSICAL THERAPHY AIDE"
+    },
+    {
+        "Codes": "00286",
+        "Descriptions": "BACHELOR OF INDUSTRIAL TECHNOLOGY"
+    },
+    {
+        "Codes": "00295",
+        "Descriptions": "OFFICE MANAGEMENT"
+    },
+    {
+        "Codes": "00304",
+        "Descriptions": "AB ANTROPOLOGY"
+    },
+    {
+        "Codes": "00306",
+        "Descriptions": "DENTAL MEDICINE"
+    },
+    {
+        "Codes": "00311",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN HUMAN RESOURCE MANAGEMENT"
+    },
+    {
+        "Codes": "00312",
+        "Descriptions": "BUILDING WIRING INT."
+    },
+    {
+        "Codes": "00313",
+        "Descriptions": "MOTORCYCLE TECHNICIAN"
+    },
+    {
+        "Codes": "00314",
+        "Descriptions": "AIRCON TECHNICIAN"
+    },
+    {
+        "Codes": "00315",
+        "Descriptions": "DRESSMAKING"
+    },
+    {
+        "Codes": "00316",
+        "Descriptions": "BACHELOR OF ANIMAL SCIENCE"
+    },
+    {
+        "Codes": "00317",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN MANAGEMENT ACCOUNTING"
+    },
+    {
+        "Codes": "00318",
+        "Descriptions": "COMPUTER HARDWARE SERVICING NCII"
+    },
+    {
+        "Codes": "00319",
+        "Descriptions": "BACHELOR OF SCIENCE IN HUMAN RESOURCE MANAGEMENT"
+    },
+    {
+        "Codes": "00320",
+        "Descriptions": "MA THEOLOGY"
+    },
+    {
+        "Codes": "00321",
+        "Descriptions": "RA 1080 - CRIMINOLOGIST"
+    },
+    {
+        "Codes": "00322",
+        "Descriptions": "AB THEOLOGY"
+    },
+    {
+        "Codes": "00323",
+        "Descriptions": "BOOKKEEPING NC III"
+    },
+    {
+        "Codes": "00324",
+        "Descriptions": "AB POLITICAL SCIENCE"
+    },
+    {
+        "Codes": "00325",
+        "Descriptions": "3 YRS NATURAL THERAPY"
+    },
+    {
+        "Codes": "00326",
+        "Descriptions": "BACHELOR OF SCIENCE IN ACCOUNTING TECHNOLOGY"
+    },
+    {
+        "Codes": "00327",
+        "Descriptions": "ENGLISH PROFICIENCY"
+    },
+    {
+        "Codes": "00328",
+        "Descriptions": "NATURAL THERAPEUTIC SPECIALIST"
+    },
+    {
+        "Codes": "00329",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRIBUSINESS MANAGEMENT"
+    },
+    {
+        "Codes": "00330",
+        "Descriptions": "MASTER`S DEGREE IN LAW"
+    },
+    {
+        "Codes": "00331",
+        "Descriptions": "DOCTOR OF PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00332",
+        "Descriptions": "BACHELOR OF SCIENCE MAJOR IN RELIGIOUS EDUCATION"
+    },
+    {
+        "Codes": "00333",
+        "Descriptions": "MASTER IN INFORMATION TECHNOLOGY"
+    },
+    {
+        "Codes": "00334",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN ECONOMICS"
+    },
+    {
+        "Codes": "00335",
+        "Descriptions": "MASTER OF SCIENCE IN AGRICULTURAL"
+    },
+    {
+        "Codes": "00336",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN HUMAN RESOURCE MANAGEMENT"
+    },
+    {
+        "Codes": "00337",
+        "Descriptions": "MASTER IN ENGINEERING - CIVIL ENGINEERING"
+    },
+    {
+        "Codes": "00338",
+        "Descriptions": "MASTER OF SCIENCE IN ECONOMICS"
+    },
+    {
+        "Codes": "00339",
+        "Descriptions": "AUTOMOTIVE MECHANIC NC II"
+    },
+    {
+        "Codes": "00340",
+        "Descriptions": "MASTER OF ENGLISH IN APPLIED LINGUISTICS"
+    },
+    {
+        "Codes": "00341",
+        "Descriptions": "DOCTOR OF AGRICULTURE"
+    },
+    {
+        "Codes": "00342",
+        "Descriptions": "BACHELOR OF SCIENCE IN GEODETIC ENGINEERING"
+    },
+    {
+        "Codes": "00343",
+        "Descriptions": "BACHELOR OF SCIENCE IN NAUTICAL ENGINEERING"
+    },
+    {
+        "Codes": "00344",
+        "Descriptions": "BACHELOR OF SCIENCE IN AERONAUTICS ENGINEERING"
+    },
+    {
+        "Codes": "00345",
+        "Descriptions": "T-SHIRT PRINTING"
+    },
+    {
+        "Codes": "00346",
+        "Descriptions": "BACHELOR OF SCIENCE IN MARINE FISHERIES TECHNOLOGY"
+    },
+    {
+        "Codes": "00347",
+        "Descriptions": "BACHELOR OF AGRICULTURAL TECHNOLOGY"
+    },
+    {
+        "Codes": "00348",
+        "Descriptions": "MASTER IN NURSING"
+    },
+    {
+        "Codes": "00349",
+        "Descriptions": ""
+    },
+    {
+        "Codes": "00350",
+        "Descriptions": "FINE ARTS IN DECORATIVE PAINTING"
+    },
+    {
+        "Codes": "00351",
+        "Descriptions": "BACHELOR OF ARTS - RELIGION EDUCATION"
+    },
+    {
+        "Codes": "00352",
+        "Descriptions": "BASIC MARINE COURSE"
+    },
+    {
+        "Codes": "00353",
+        "Descriptions": "FOOD BEVERAGE SERVICES (FBS) NCII"
+    },
+    {
+        "Codes": "00354",
+        "Descriptions": "BACHELOR OF SCIENCE IN THEOLOGY"
+    },
+    {
+        "Codes": "00355",
+        "Descriptions": "BEAUTY CARE & HAIR DRESSING"
+    },
+    {
+        "Codes": "00356",
+        "Descriptions": "ELECTRICAL INSTALLATION & MAINTENANCE"
+    },
+    {
+        "Codes": "00357",
+        "Descriptions": "PILOT GROUND COURSE"
+    },
+    {
+        "Codes": "00358",
+        "Descriptions": "BACHELOR OF SCIENCE IN AERONAUTICAL ENGINEERING"
+    },
+    {
+        "Codes": "00359",
+        "Descriptions": "AGRICULTURAL MACHINERY MAINTENANCE & REPAIR"
+    },
+    {
+        "Codes": "00360",
+        "Descriptions": "DIPLOMA IN INFORMATION TECHNOLOGY"
+    },
+    {
+        "Codes": "00361",
+        "Descriptions": "BACHELOR OF SCIENCE IN MATHEMATICS"
+    },
+    {
+        "Codes": "00362",
+        "Descriptions": "ASSOCIATE IN CRIMINOLOGY"
+    },
+    {
+        "Codes": "00363",
+        "Descriptions": "BACHELOR OF SCIENCE IN INTERNATIONAL STUDIES"
+    },
+    {
+        "Codes": "00364",
+        "Descriptions": "BACHELOR OF SCIENCE IN OFFICE ADMINISTRATION"
+    },
+    {
+        "Codes": "00365",
+        "Descriptions": "BACHELOR OF SCIENCE IN STATISTICS"
+    },
+    {
+        "Codes": "00366",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMUNITY DEVELOPMENT"
+    },
+    {
+        "Codes": "00367",
+        "Descriptions": "HEALTH CARE SERVICING"
+    },
+    {
+        "Codes": "00368",
+        "Descriptions": "COMPUTER AND CONSUMER ELECTRONICS PROGRAM"
+    },
+    {
+        "Codes": "00369",
+        "Descriptions": "GRADUATE DIPLOMA IN ECONOMICS"
+    },
+    {
+        "Codes": "00370",
+        "Descriptions": "SMAW"
+    },
+    {
+        "Codes": "00371",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION"
+    },
+    {
+        "Codes": "00372",
+        "Descriptions": "THEOLOGY"
+    },
+    {
+        "Codes": "00373",
+        "Descriptions": "ASSOCIATE IN COMPUTER SCIENCE"
+    },
+    {
+        "Codes": "00374",
+        "Descriptions": "AUTOMOTIVE SERVICING NC II"
+    },
+    {
+        "Codes": "00375",
+        "Descriptions": "MASTER IN DEVELOPMENTAL MANAGEMENT AND GOVERNANCE"
+    },
+    {
+        "Codes": "00376",
+        "Descriptions": "BACHELOR OF SCIENCE IN CULINARY ARTS"
+    },
+    {
+        "Codes": "00377",
+        "Descriptions": "AB HISTORY"
+    },
+    {
+        "Codes": "00378",
+        "Descriptions": "BACHELOR OF SCIENCE IN MARINE TRANSPORTATION"
+    },
+    {
+        "Codes": "00379",
+        "Descriptions": "MASTER OF SCIENCE IN APPLIED MATHEMATICS"
+    },
+    {
+        "Codes": "00380",
+        "Descriptions": "THERAPEUTIC MASSAGE"
+    },
+    {
+        "Codes": "00381",
+        "Descriptions": "INFORMATION PROCESSING"
+    },
+    {
+        "Codes": "00382",
+        "Descriptions": "MEDICAL TRANSCRIPTION"
+    },
+    {
+        "Codes": "00383",
+        "Descriptions": "BACHELOR OF TECHNICAL TEACHER IN EDUCATION"
+    },
+    {
+        "Codes": "00386",
+        "Descriptions": "CONSUMER ELECTRONICS"
+    },
+    {
+        "Codes": "00387",
+        "Descriptions": "COMPUTER SCIENCE"
+    },
+    {
+        "Codes": "00388",
+        "Descriptions": "MASTER OF SCIENCE IN PUBLIC MANAGEMENT"
+    },
+    {
+        "Codes": "00389",
+        "Descriptions": "BACHELOR OF MEDICAL LABORATORY SCIENCE"
+    },
+    {
+        "Codes": "00390",
+        "Descriptions": "BACHELOR OF SCIENCE"
+    },
+    {
+        "Codes": "00393",
+        "Descriptions": "GENERAL ENGINEERING"
+    },
+    {
+        "Codes": "00394",
+        "Descriptions": "BACHELOR OF SCIENCE IN TOURISM MANAGEMENT"
+    },
+    {
+        "Codes": "00395",
+        "Descriptions": "BAKING\/PASTRY PRODUCTION"
+    },
+    {
+        "Codes": "00397",
+        "Descriptions": "BACHELOR OF SCIENCE IN FOOD TECHNOLOGY"
+    },
+    {
+        "Codes": "00398",
+        "Descriptions": "FRONT OFFICE SERVICES(NCII)"
+    },
+    {
+        "Codes": "00384",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRICULTURE"
+    },
+    {
+        "Codes": "00385",
+        "Descriptions": "AB FILIPINO"
+    },
+    {
+        "Codes": "00391",
+        "Descriptions": "MASTER OF MANAGEMENT(MAJOR IN PUBLIC MANAGEMENT)"
+    },
+    {
+        "Codes": "00392",
+        "Descriptions": "COMPUTER SYSTEM DESIGN & PROGRAMMING"
+    },
+    {
+        "Codes": "00396",
+        "Descriptions": "EMERGENCY MEDICAL TECHNOLOGY"
+    },
+    {
+        "Codes": "00399",
+        "Descriptions": "FOOD PROCESSING NC II"
+    },
+    {
+        "Codes": "00400",
+        "Descriptions": "COMPUTER MAINTENANCE TECHNOLOGIST I"
+    },
+    {
+        "Codes": "00401",
+        "Descriptions": "BREAD AND PASTRY PRODUCTION NC II"
+    },
+    {
+        "Codes": "00402",
+        "Descriptions": "DECORATIVE PAINTING ARTS"
+    },
+    {
+        "Codes": "00403",
+        "Descriptions": "DIPLOMA IN DEVELOPMENT MANAGEMENT AND GOVERNANCE"
+    },
+    {
+        "Codes": "00404",
+        "Descriptions": "SECURITY SERVICES NC II"
+    },
+    {
+        "Codes": "00405",
+        "Descriptions": "BACHELOR OF ARTS MAJOR IN THEOLOGY"
+    },
+    {
+        "Codes": "00406",
+        "Descriptions": "BACHELOR OF PHYSICAL EDUCATION (BPE)"
+    },
+    {
+        "Codes": "00407",
+        "Descriptions": "MASTER IN ENVIRONMENTAL PLANNING"
+    },
+    {
+        "Codes": "00408",
+        "Descriptions": "SLAUGHTERING NCII"
+    },
+    {
+        "Codes": "00409",
+        "Descriptions": "PAINTER NC II"
+    },
+    {
+        "Codes": "00410",
+        "Descriptions": "COSMETOLOGY"
+    },
+    {
+        "Codes": "00411",
+        "Descriptions": "HOUSEKEEPING NC II"
+    },
+    {
+        "Codes": "00412",
+        "Descriptions": "RAC SERVICING (PACU\/CRE) NC III"
+    },
+    {
+        "Codes": "00413",
+        "Descriptions": "HEAVY EQUIPMENT OPERATION (WHEEL LOADER) NC II"
+    },
+    {
+        "Codes": "00414",
+        "Descriptions": "AB - LIBERAL ARTS"
+    },
+    {
+        "Codes": "00415",
+        "Descriptions": "ORGANIC AGRICULTURE PRODUCTION NCII"
+    },
+    {
+        "Codes": "00416",
+        "Descriptions": "DOCTOR OF MANAGEMENT IN HUMAN RESOURCE MANAGEMENT"
+    },
+    {
+        "Codes": "00417",
+        "Descriptions": "BACHELOR OF THEOLOGY"
+    },
+    {
+        "Codes": "00418",
+        "Descriptions": "BACHELOR OF TECHNICAL IN EDUCATION"
+    },
+    {
+        "Codes": "00419",
+        "Descriptions": "AB IN SOCIOLOGY"
+    },
+    {
+        "Codes": "00420",
+        "Descriptions": "COMPUTER SYSTEM SERVICING"
+    },
+    {
+        "Codes": "00421",
+        "Descriptions": "MASTER OF SCIENCE IN RADIOLOGIC TECHNOLOGY"
+    },
+    {
+        "Codes": "00422",
+        "Descriptions": "BACHELOR OF SCIENCE IN RADIOLOGIC TECHNOLOGY"
+    },
+    {
+        "Codes": "00423",
+        "Descriptions": "CERTIFICATE IN PHILOSOPHY"
+    },
+    {
+        "Codes": "00424",
+        "Descriptions": "BACHELOR IN SACRED THEOLOGY"
+    },
+    {
+        "Codes": "00425",
+        "Descriptions": "BACHELOR OF MEDICAL LABORATORY SCIENCE"
+    },
+    {
+        "Codes": "00426",
+        "Descriptions": "BACHELOR OF SCIENCE IN MARKETING"
+    },
+    {
+        "Codes": "00427",
+        "Descriptions": "BACHELOR OF SCIENCE IN REAL STATE MANAGEMENT"
+    },
+    {
+        "Codes": "00428",
+        "Descriptions": "ANIMAL PRODUCTION"
+    },
+    {
+        "Codes": "00429",
+        "Descriptions": "COMPUTER AND ELECTRONICS TECHNOLOGY"
+    },
+    {
+        "Codes": "00430",
+        "Descriptions": "HOME ECONOMICS (SENIOR HIGH)"
+    },
+    {
+        "Codes": "00431",
+        "Descriptions": "BACHELOR OF SCIENCE IN CUSTOM"
+    },
+    {
+        "Codes": "00432",
+        "Descriptions": "2YR. CERTIFICATE OF TECH.-AUTOMOTIVE TECHNOLOGY"
+    },
+    {
+        "Codes": "00433",
+        "Descriptions": "AIRCRAFT MECHANIC"
+    },
+    {
+        "Codes": "00434",
+        "Descriptions": "MASTER OF PSYCHOLOGY"
+    },
+    {
+        "Codes": "00435",
+        "Descriptions": "BREAD AND PASTRY"
+    },
+    {
+        "Codes": "00436",
+        "Descriptions": "MASSAGE THERAPY"
+    },
+    {
+        "Codes": "00437",
+        "Descriptions": "COMMERCIAL PILOT"
+    },
+    {
+        "Codes": "00438",
+        "Descriptions": "MASTER OF EDUCATION - MATHEMATICS"
+    },
+    {
+        "Codes": "00439",
+        "Descriptions": "BACHELOR OF FINE ARTS MAJOR IN PAINTING"
+    },
+    {
+        "Codes": "00440",
+        "Descriptions": "MASTER IN FINE ARTS AND DESIGN"
+    },
+    {
+        "Codes": "00441",
+        "Descriptions": "BACHELOR OF SECONDARY EDUCATION MAJOR IN SOCIAL STUDIES"
+    },
+    {
+        "Codes": "00444",
+        "Descriptions": "JUNIOR RADIO COMMUNICATION OPERATOR"
+    },
+    {
+        "Codes": "00445",
+        "Descriptions": "BACHELOR OF MUSIC MAJOR IN MUSIC EDUCATION"
+    },
+    {
+        "Codes": "00446",
+        "Descriptions": "BACHELOR OF ARTS IN LITERATURE & CULTURAL STUDIES"
+    },
+    {
+        "Codes": "00448",
+        "Descriptions": "MASTER OF ARTS IN INSTRUCTIONAL DEVT & TECHNOLOGY"
+    },
+    {
+        "Codes": "00449",
+        "Descriptions": "BACHELOR IN ELEMENTARY EDUCATION"
+    },
+    {
+        "Codes": "00451",
+        "Descriptions": "MASTER IN CRIMINOLOGY IN LAW ENFORCEMENT ADMIN."
+    },
+    {
+        "Codes": "00452",
+        "Descriptions": "BACHELOR OF SCIENCE IN BANKING AND FINANCE"
+    },
+    {
+        "Codes": "00453",
+        "Descriptions": "BA ENGLISH (CREATIVE WRITING)"
+    },
+    {
+        "Codes": "00455",
+        "Descriptions": "BACHELOR OF SCIENCE IN ECONOMICS"
+    },
+    {
+        "Codes": "00457",
+        "Descriptions": "SENIOR HIGH SCHOOL LEVEL"
+    },
+    {
+        "Codes": "00458",
+        "Descriptions": "MARINE FISHERIES"
+    },
+    {
+        "Codes": "00459",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE MAJOR IN AGRICULTURAL BUSINESS MANAGEMENT"
+    },
+    {
+        "Codes": "00460",
+        "Descriptions": "BACHELOR OF SCIENCE IN PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00462",
+        "Descriptions": "BACHELOR OF ARTS IN SOCIAL SCIENCE"
+    },
+    {
+        "Codes": "00463",
+        "Descriptions": "VOCATIONAL"
+    },
+    {
+        "Codes": "00466",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN MANAGEMENT ACCOUNTING"
+    },
+    {
+        "Codes": "00467",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN MARKETING MANAGEMENT"
+    },
+    {
+        "Codes": "00469",
+        "Descriptions": "BACHELOR OF SCIENCE IN MINING ENGINEERING"
+    },
+    {
+        "Codes": "00470",
+        "Descriptions": "VISUAL GRAPHIC DESIGN NCII"
+    },
+    {
+        "Codes": "00471",
+        "Descriptions": "BACHELOR OF SCIENCE IN ENTREPRENEURIAL MANAGEMENT"
+    },
+    {
+        "Codes": "00472",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN FINANCIAL MANAGEMENT"
+    },
+    {
+        "Codes": "00475",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ACCOUNTANCY"
+    },
+    {
+        "Codes": "00477",
+        "Descriptions": "BACHELOR OF SCIENCE IN ENTREPRENEURSHIP"
+    },
+    {
+        "Codes": "00479",
+        "Descriptions": "BACHELOR OF SCIENCE IN AIRLINE MANAGEMENT AND ACCOUNTANCY"
+    },
+    {
+        "Codes": "00482",
+        "Descriptions": "MASTER OF ARTS IN PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00484",
+        "Descriptions": "MASTER IN MANAGEMENT - PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00486",
+        "Descriptions": "BACHELOR OF SCIENCE IN MIDWIFERY"
+    },
+    {
+        "Codes": "00491",
+        "Descriptions": "HOTEL AND RESTAURANT TECHNOLOGY"
+    },
+    {
+        "Codes": "00493",
+        "Descriptions": "BACHELOR OF SCIENCE IN DISASTER RESILIENCY AND MANAGEMENT"
+    },
+    {
+        "Codes": "00495",
+        "Descriptions": "BACHELOR OF EARLY CHILDHOOD EDUCATION"
+    },
+    {
+        "Codes": "00496",
+        "Descriptions": "MASTER IN ENGINEERING MAJOR IN ELECTRONICS ENGINEERING"
+    },
+    {
+        "Codes": "00497",
+        "Descriptions": "BACHELOR OF SECONDARY EDUCATION MAJOR IN BIOLOGY"
+    },
+    {
+        "Codes": "00499",
+        "Descriptions": "DOCTOR OF PHILOSOPHY IN EDUCATION MAJOR IN APPLIED LINGUISTICS"
+    },
+    {
+        "Codes": "00500",
+        "Descriptions": "CERTIFICATE COURSE OF THE PARALEGAL TRAINING PROGRAM"
+    },
+    {
+        "Codes": "00501",
+        "Descriptions": "BACHELOR OF SECONDARY EDUCATION MAJOR IN MATHEMATICS"
+    },
+    {
+        "Codes": "00442",
+        "Descriptions": "ASSOCIATE IN PULMONARY THERAPY"
+    },
+    {
+        "Codes": "00443",
+        "Descriptions": "DOCTOR OF PHILOSOPHY IN MANAGEMENT"
+    },
+    {
+        "Codes": "00447",
+        "Descriptions": "BACHELOR OF SPECIAL NEEDS EDUCATION"
+    },
+    {
+        "Codes": "00450",
+        "Descriptions": "JURIS DOCTOR"
+    },
+    {
+        "Codes": "00464",
+        "Descriptions": "BASIC TRAINING (BT) IN SEAFARING"
+    },
+    {
+        "Codes": "00473",
+        "Descriptions": "LATHE OPERATION"
+    },
+    {
+        "Codes": "00488",
+        "Descriptions": "BACHELOR OF LIBRARY AND INFORMATION SCIENCE"
+    },
+    {
+        "Codes": "00489",
+        "Descriptions": "MASTER OF SCIENCE IN LIBRARY AND INFORMATION SCIEN"
+    },
+    {
+        "Codes": "00492",
+        "Descriptions": "BACHELOR OF SCIENCE IN INFORMATION TECHONOLOGY"
+    },
+    {
+        "Codes": "00504",
+        "Descriptions": "MASTER OF SCIENCE IN DEVELOPMENT ADMINISTRATION"
+    },
+    {
+        "Codes": "00506",
+        "Descriptions": "BACHELOR OF SCIENCE IN REAL ESTATE MANAGEMENT"
+    },
+    {
+        "Codes": "00507",
+        "Descriptions": "MASTER IN MANAGEMENT MAJOR IN PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00508",
+        "Descriptions": "BACHELOR OF SECONDARY EDUCATION MAJOR IN SOCIAL STUDIES"
+    },
+    {
+        "Codes": "00509",
+        "Descriptions": "Certificate in Accounting Technology"
+    },
+    {
+        "Codes": "00510",
+        "Descriptions": "BACHELOR OF PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00513",
+        "Descriptions": "ACCOUNTANCY AND BUSINESS MANAGEMENT"
+    },
+    {
+        "Codes": "00514",
+        "Descriptions": "MASTER OF SCIENCE IN ENVIRONMENTAL SCIENCE"
+    },
+    {
+        "Codes": "00516",
+        "Descriptions": "MASTER OF SCIENCE IN AGRICULTURE"
+    },
+    {
+        "Codes": "00517",
+        "Descriptions": "BACHELOR IN PUBLIC ADMINISTRATION"
+    },
+    {
+        "Codes": "00520",
+        "Descriptions": "SCIENCE, TECHNOLOGY, ENGINEERING AND MATHEMATICS"
+    },
+    {
+        "Codes": "00521",
+        "Descriptions": "BS IN AGRICULTURE MAJOR IN ENTOMOLOGY"
+    },
+    {
+        "Codes": "00522",
+        "Descriptions": "BACHELOR OF ARTS MAJOR IN POLITICAL SCIENCE"
+    },
+    {
+        "Codes": "00524",
+        "Descriptions": "COLLEGE OF LAW"
+    },
+    {
+        "Codes": "00528",
+        "Descriptions": "MASTER IN INTERNATIONAL HOSPITALITY MANAGEMENT"
+    },
+    {
+        "Codes": "00530",
+        "Descriptions": "BACHELOR IN SECONDARY EDUCATION MAJOR IN ENGLISH"
+    },
+    {
+        "Codes": "00532",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS MANAGEMENT"
+    },
+    {
+        "Codes": "00534",
+        "Descriptions": "MASTER IN CRISIS AND DISASTER RISK MANAGEMENT"
+    },
+    {
+        "Codes": "00535",
+        "Descriptions": "MASTER IN CRISIS MANAGEMENT AND DISASTER RESILIENCE"
+    },
+    {
+        "Codes": "00536",
+        "Descriptions": "BACHELOR OF SCIENCE IN SECONDARY EDUCATION"
+    },
+    {
+        "Codes": "00537",
+        "Descriptions": "CAREGIVING NC II"
+    },
+    {
+        "Codes": "00542",
+        "Descriptions": "2 YEAR CIVIL ENGINEERING COURSE"
+    },
+    {
+        "Codes": "00544",
+        "Descriptions": "BACHELOR OF SCIENCE IN ELEMENTARY EDUCATION MAJOR IN MAPEH"
+    },
+    {
+        "Codes": "00545",
+        "Descriptions": "BACHELOR OF SECONDARY EDUCATION - FILIPINO"
+    },
+    {
+        "Codes": "00551",
+        "Descriptions": "BACHELOR OF SCIENCE MAJOR IN AGRICULTURAL BIOSYSTEMS ENGINEERING"
+    },
+    {
+        "Codes": "00553",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRICULTURAL AND BIOSYSTEMS ENGINEERING"
+    },
+    {
+        "Codes": "00465",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE -MARKETING"
+    },
+    {
+        "Codes": "00476",
+        "Descriptions": "COOKERY"
+    },
+    {
+        "Codes": "00481",
+        "Descriptions": "BACHELOR OF SCIENCE IN GUIDANCE AND COUNSELING"
+    },
+    {
+        "Codes": "00487",
+        "Descriptions": "MASTER IN THEOLOGICAL STUDIES"
+    },
+    {
+        "Codes": "00502",
+        "Descriptions": "BACHELOR OF SCIENCE IN INFORMATION OF COMPUTER SCIENCE"
+    },
+    {
+        "Codes": "00515",
+        "Descriptions": "MASTER OF SCIENCE IN AGRICULTURE MAJOR IN AGRONOMY"
+    },
+    {
+        "Codes": "00533",
+        "Descriptions": "MASTER IN TROPICAL RISK MANAGEMENT"
+    },
+    {
+        "Codes": "00539",
+        "Descriptions": "DOCTOR OF PHILOSOPHY IN PSYCHOLOGY"
+    },
+    {
+        "Codes": "00456",
+        "Descriptions": "BACHELOR OF SECONDARY EDUCATION MAJOR IN BIOLOGICAL SCIENCE"
+    },
+    {
+        "Codes": "00485",
+        "Descriptions": "BACHELOR OF SCIENCE IN DISASTER RESILIENCY AND MAN"
+    },
+    {
+        "Codes": "00494",
+        "Descriptions": "DISASTER RESILIENCE MANAGEMENT"
+    },
+    {
+        "Codes": "00498",
+        "Descriptions": "MASTER OF SCIENCE IN URBAN MANAGEMENT AND DEVELOPMENT"
+    },
+    {
+        "Codes": "00518",
+        "Descriptions": "BACHELOR OF SECONDARY EDUCATION - TECHNOLOGY AND LIVELIHOOD EDUCATION"
+    },
+    {
+        "Codes": "00538",
+        "Descriptions": "AVIONTION ELECTRONICS (AVIONICS) TECHNOLOGY"
+    },
+    {
+        "Codes": "00540",
+        "Descriptions": "BACHELOR OF SCIENCE IN PUBLIC GOVERNANCE"
+    },
+    {
+        "Codes": "00541",
+        "Descriptions": "MASTER OF SCIENCE IN PSYCHOLOGY"
+    },
+    {
+        "Codes": "00525",
+        "Descriptions": "HIGH SCHOOL"
+    },
+    {
+        "Codes": "00531",
+        "Descriptions": "BACHELOR OF SCIENCE IN MANAGEMENT ACCOUNTING"
+    },
+    {
+        "Codes": "00543",
+        "Descriptions": "BACHELOR OF TECHNOLOGY AND LIVELIHOOD EDUCATION MAJOR IN HOME ECONOMICS"
+    },
+    {
+        "Codes": "00552",
+        "Descriptions": "BACHELOR OF SCIENCE IN INFORMATION SYSTEM"
+    },
+    {
+        "Codes": "00554",
+        "Descriptions": "BACHELOR OF SCIENCE IN ACCOUNTING INFORMATION SYSTEM"
+    },
+    {
+        "Codes": "00546",
+        "Descriptions": "BACHELOR OF TECHNICAL TEACHER EDUCATION MAJOR IN FOOD AND SERVICE MANAGEMENT"
+    },
+    {
+        "Codes": "00547",
+        "Descriptions": "BACHELOR OF ELEMENTARY EDUCATION - GENERALIST"
+    },
+    {
+        "Codes": "00548",
+        "Descriptions": "BACHELOR OF SCIENCE IN BUSINESS ADMINISTRATION MAJOR IN BANKING AND FINANCE"
+    },
+    {
+        "Codes": "00550",
+        "Descriptions": "BACHELOR OF SCIENCE IN INFORMATION TECHNOLOGY - BUSINESS SOFTWARE DEVELOPMENT"
+    },
+    {
+        "Codes": "00549",
+        "Descriptions": "BACHELOR OF SCIENCE IN AGRICULTURE MAJOR IN HORTICULTURE"
+    },
+    {
+        "Codes": "00454",
+        "Descriptions": "BACHELOR OF SCIENCE IN FINANCIAL MANAGEMENT ACCOUNTING"
+    },
+    {
+        "Codes": "00461",
+        "Descriptions": "JUNIOR HIGH SCHOOL"
+    },
+    {
+        "Codes": "00468",
+        "Descriptions": "BACHELOR OF SCIENCE IN COMMERCE"
+    },
+    {
+        "Codes": "00480",
+        "Descriptions": "BACHELOR OF ARTS IN ENGLISH PHILOSOPHY"
+    },
+    {
+        "Codes": "00526",
+        "Descriptions": "CERTIFICATE IN PROFESSIONAL EDUCATION"
+    },
+    {
+        "Codes": "00474",
+        "Descriptions": "POLICE ADMINISTRATION"
+    },
+    {
+        "Codes": "00478",
+        "Descriptions": "BACHELOR OF SCIENCE BUSINESS ADMINISTRATION MAJOR IN MANAGEMENT INFORMATION SYSTEM"
+    },
+    {
+        "Codes": "00483",
+        "Descriptions": "BACHELOR OF ARTS IN ISLAMIC STUDIES"
+    },
+    {
+        "Codes": "00503",
+        "Descriptions": "GRADUATE DIPLOMA IN ENVIRONMENTAL PLANNING"
+    },
+    {
+        "Codes": "00511",
+        "Descriptions": "MASTER IN DEVELOPMENT COMMUNICATION"
+    },
+    {
+        "Codes": "00490",
+        "Descriptions": "NURSING ATTENDANT"
+    },
+    {
+        "Codes": "00523",
+        "Descriptions": "SENIOR HIGH SCHOOL"
+    },
+    {
+        "Codes": "00527",
+        "Descriptions": "TERTIARY EDUCATION"
+    },
+    {
+        "Codes": "00505",
+        "Descriptions": "MASTER OF ARTS IN ELEMENTARY EDUCATION"
+    },
+    {
+        "Codes": "00512",
+        "Descriptions": "ASSOCIATE IN COMPUTER TECHNOLOGY"
+    },
+    {
+        "Codes": "00519",
+        "Descriptions": "BACHELOR OF SCIENCE IN LEGAL MANAGEMENT"
+    },
+    {
+        "Codes": "00529",
+        "Descriptions": "MEDICAL TRANSCRIPTIONIST"
+    }
+]

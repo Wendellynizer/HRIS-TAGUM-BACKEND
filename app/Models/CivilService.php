@@ -2,25 +2,21 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class CivilService extends Model
 {
-    protected $table = 'xCivilService';
+    use HasFactory;
+
+    protected $table = 'yCivilService';
 
     protected $primaryKey = 'PMID';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'ControlNo',
         'Codes',
-        'CivilServe',
-        'Dates',
-        'Rates',
-        'Place',
-        'PMID',
-        'LNumber',
-        'LDate',
+        'Descriptions',
     ];
 }

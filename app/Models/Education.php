@@ -2,27 +2,21 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Education extends Model
 {
-    protected $table = 'xEducation';
+    use HasFactory;
+
+    protected $table = 'yEducation';
 
     protected $primaryKey = 'PMID';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'ControlNo',
-        'Education',
-        'School',
         'Codes',
-        'Degree',
-        'NumUnits',
-        'YearLevel',
-        'DateAttend',
-        'Honors',
-        'Graduated',
-        'Orders',
+        'Descriptions',
     ];
 }

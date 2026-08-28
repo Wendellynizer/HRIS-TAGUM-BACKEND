@@ -1,0 +1,978 @@
+[
+    {
+        "Codes": "00001",
+        "Descriptions": "CIVIL SERVICE PROFESSIONAL"
+    },
+    {
+        "Codes": "00002",
+        "Descriptions": "CSC SUB-PROFESSIONAL"
+    },
+    {
+        "Codes": "00003",
+        "Descriptions": "CS POLICE OFFICER I"
+    },
+    {
+        "Codes": "00004",
+        "Descriptions": "RA 1080"
+    },
+    {
+        "Codes": "00006",
+        "Descriptions": "BARANGAY OFFICIALS UNDER BP 337"
+    },
+    {
+        "Codes": "00008",
+        "Descriptions": "REAL PROPERTY ASSESSING OFFICER"
+    },
+    {
+        "Codes": "00009",
+        "Descriptions": "NONE"
+    },
+    {
+        "Codes": "00010",
+        "Descriptions": "TESTIMONIAL"
+    },
+    {
+        "Codes": "00012",
+        "Descriptions": "REGISTERED ELECTRICAL ENGINEER"
+    },
+    {
+        "Codes": "00013",
+        "Descriptions": "DENTAL LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00015",
+        "Descriptions": "LICENSURE EXAMINATION FOR TEACHERS (LET)"
+    },
+    {
+        "Codes": "00016",
+        "Descriptions": "RADIO TELEPHONE OPERATOR"
+    },
+    {
+        "Codes": "00017",
+        "Descriptions": "MASTER ELECTRICIAN"
+    },
+    {
+        "Codes": "00019",
+        "Descriptions": "AGRICULTURE EXTENSION OFFICER"
+    },
+    {
+        "Codes": "00021",
+        "Descriptions": "MC 10 PD 807"
+    },
+    {
+        "Codes": "00023",
+        "Descriptions": "CIVIL SERVICE SANITARIAN"
+    },
+    {
+        "Codes": "00024",
+        "Descriptions": "PRESIDENTIAL DECREE # 907 (HONOR GRADUATE)"
+    },
+    {
+        "Codes": "00026",
+        "Descriptions": "AGRARIAN REFORM TECHNOLOGIST"
+    },
+    {
+        "Codes": "00027",
+        "Descriptions": "UNASSEMBLED EXAMINATION"
+    },
+    {
+        "Codes": "00028",
+        "Descriptions": "CIVIL SERVICE SUB-PROFRSSIONAL - LOCAL GOV`T"
+    },
+    {
+        "Codes": "00029",
+        "Descriptions": "GENERAL CLERICAL ENTRANCE"
+    },
+    {
+        "Codes": "00031",
+        "Descriptions": "CERTIFICATE OF CIVIL SERVICE ELIG. - DRAFTSMAN"
+    },
+    {
+        "Codes": "00032",
+        "Descriptions": "SANITARIAN EXAMINATION"
+    },
+    {
+        "Codes": "00034",
+        "Descriptions": "MUNICIPAL CLERK"
+    },
+    {
+        "Codes": "00036",
+        "Descriptions": "LOCAL TREASURY OFFICER"
+    },
+    {
+        "Codes": "00038",
+        "Descriptions": "MEAT INSPECTOR EXAMINATION"
+    },
+    {
+        "Codes": "00039",
+        "Descriptions": "CSC MC 11 - (CATEGORY I) HEAVY EQUIPMENT OPERATOR"
+    },
+    {
+        "Codes": "00040",
+        "Descriptions": "VETERINARY LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00042",
+        "Descriptions": "MC - II CAT. I"
+    },
+    {
+        "Codes": "00044",
+        "Descriptions": "CERTIFIED PUBLIC ACCOUNTANT"
+    },
+    {
+        "Codes": "00045",
+        "Descriptions": "CIVIL ENGINEER LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00046",
+        "Descriptions": "CRIMINOLOGIST LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00048",
+        "Descriptions": "CSC MC 11 - DRAFTSMAN"
+    },
+    {
+        "Codes": "00049",
+        "Descriptions": "TESDA - GENERAL MASONRY"
+    },
+    {
+        "Codes": "00050",
+        "Descriptions": "ARCHITECT`S LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00051",
+        "Descriptions": "CSC MC 11 - MASON"
+    },
+    {
+        "Codes": "00052",
+        "Descriptions": "BUILDING WIRING ELECTRICIAN(THIRD CLASS)"
+    },
+    {
+        "Codes": "00053",
+        "Descriptions": "BAR EXAMINATION"
+    },
+    {
+        "Codes": "00054",
+        "Descriptions": "NURSING LICENSURE EXAM"
+    },
+    {
+        "Codes": "00055",
+        "Descriptions": "PHYSICIAN LICENSURE  EXAMINATION"
+    },
+    {
+        "Codes": "00057",
+        "Descriptions": "BOARD FOR DECK OFFICERS"
+    },
+    {
+        "Codes": "00058",
+        "Descriptions": "MASTER PLUMBER LICENSURE  EXAMINATION"
+    },
+    {
+        "Codes": "00059",
+        "Descriptions": "CIVIL SERVICE  HOME MANAGEMENT TECHNICIAN"
+    },
+    {
+        "Codes": "00060",
+        "Descriptions": "CERTIFIED PUBLIC ACCOUNTANTS LIC. EXAM."
+    },
+    {
+        "Codes": "00061",
+        "Descriptions": "PLANT MECHANIC(SPECIAL WRITTEN) LIC."
+    },
+    {
+        "Codes": "00062",
+        "Descriptions": "CSC MC 11 - GENERAL CARPENTRY"
+    },
+    {
+        "Codes": "00063",
+        "Descriptions": "CSC MC 11 - MECHANIC (DIESEL ENGINE)"
+    },
+    {
+        "Codes": "00065",
+        "Descriptions": "CERTIFICATE OF ELIGIBILITY - DAY CARE WORKER MC#42"
+    },
+    {
+        "Codes": "00066",
+        "Descriptions": "CSC MC 11 - (CATEGORY I) DATA ENCODER"
+    },
+    {
+        "Codes": "00067",
+        "Descriptions": "PHARMACIST LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00069",
+        "Descriptions": "CIVIL SERVICE PROFESSIONAL - NATIONAL"
+    },
+    {
+        "Codes": "00070",
+        "Descriptions": "FORESTERS LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00071",
+        "Descriptions": "FISHERY BIOLOGIST"
+    },
+    {
+        "Codes": "00072",
+        "Descriptions": "RA 1080 - AGRICULTURIST"
+    },
+    {
+        "Codes": "00074",
+        "Descriptions": "NUTRITIONIST-DIETITIANS LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00075",
+        "Descriptions": "SOIL TECHNOLOGIST"
+    },
+    {
+        "Codes": "00077",
+        "Descriptions": "AGRICULTURAL EXTENSION OFFICER"
+    },
+    {
+        "Codes": "00078",
+        "Descriptions": "NONE"
+    },
+    {
+        "Codes": "00079",
+        "Descriptions": "MC. 11, MECHANIC (CATEGORY 1)"
+    },
+    {
+        "Codes": "00080",
+        "Descriptions": "FARM MANAGEMENT TECHNICIAN EXAMINATION"
+    },
+    {
+        "Codes": "00081",
+        "Descriptions": "CSC MC 11 - PAINTER"
+    },
+    {
+        "Codes": "00082",
+        "Descriptions": "ELECTRICAL ENGINEER LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00083",
+        "Descriptions": "AGRICULTURAL ENGINEER BOARD EXAMINATION"
+    },
+    {
+        "Codes": "00084",
+        "Descriptions": "CS - PROFESSIONAL- EO#132\/790"
+    },
+    {
+        "Codes": "00085",
+        "Descriptions": "ACCREDITED SAFETY DISPESE OF FRTLZR & PSTCIDE"
+    },
+    {
+        "Codes": "00086",
+        "Descriptions": "PROFESSIONAL BOARD EXAMINATION FOR TEACHERS"
+    },
+    {
+        "Codes": "00088",
+        "Descriptions": "MECHANICAL ENGINEERS LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00089",
+        "Descriptions": "WELDER ELEC. ARCH"
+    },
+    {
+        "Codes": "00090",
+        "Descriptions": "TESDA - CONSUMER ELECTRONICS MECHANIC"
+    },
+    {
+        "Codes": "00092",
+        "Descriptions": "REFRIGERATION AND AIRCON TECHNICIAN"
+    },
+    {
+        "Codes": "00093",
+        "Descriptions": "CSC - MEAT INSPECTOR EXAMINATION"
+    },
+    {
+        "Codes": "00095",
+        "Descriptions": "PHYSICIANS BOARD EXAM"
+    },
+    {
+        "Codes": "00096",
+        "Descriptions": "PD 907 - CS PROFESSIONAL"
+    },
+    {
+        "Codes": "00098",
+        "Descriptions": "CIVIL SERVICE SUB-PROFESSIONAL - RA 6850"
+    },
+    {
+        "Codes": "00099",
+        "Descriptions": "CSC MC 11 - CARPENTER"
+    },
+    {
+        "Codes": "00100",
+        "Descriptions": "CSC MC 11 - PLUMBER"
+    },
+    {
+        "Codes": "00101",
+        "Descriptions": "RESOLUTION #435 - DRAFTSMAN"
+    },
+    {
+        "Codes": "00103",
+        "Descriptions": "CSC MC 11 - DRIVER MECHANIC"
+    },
+    {
+        "Codes": "00104",
+        "Descriptions": "MC 11 HEAVY EQUIPMENT OPERATOR"
+    },
+    {
+        "Codes": "00106",
+        "Descriptions": "RESOLUTION #435 - COMMUNICATION EQUIPMENT OPERATOR"
+    },
+    {
+        "Codes": "00107",
+        "Descriptions": "THIRD MATE LICENSURE BOARD EXAMINATION"
+    },
+    {
+        "Codes": "00108",
+        "Descriptions": "MC #42 S.1993 1 YEAR SERVICE"
+    },
+    {
+        "Codes": "00109",
+        "Descriptions": "NAPOLCOM"
+    },
+    {
+        "Codes": "00110",
+        "Descriptions": "MC 11 - AUTOMOTIVE MECHANIC - LIGHT DUTY"
+    },
+    {
+        "Codes": "00111",
+        "Descriptions": "CSC MC 11 - ELECTRIC ARC WELDER 1"
+    },
+    {
+        "Codes": "00112",
+        "Descriptions": "PD 807 , MC#10- ELECTRICIAN"
+    },
+    {
+        "Codes": "00113",
+        "Descriptions": "MIDWIFE LICENSURE EXAM"
+    },
+    {
+        "Codes": "00114",
+        "Descriptions": "CSC - REAL PROPERTY ASSESSING OFFICER"
+    },
+    {
+        "Codes": "00116",
+        "Descriptions": "BAX - HOME MANAGEMENT TECHNICIAN"
+    },
+    {
+        "Codes": "00005",
+        "Descriptions": "MC 11- AUTOMOTIVE MECHANIC (HD)"
+    },
+    {
+        "Codes": "00007",
+        "Descriptions": "MC 11 - DATA ENCODER"
+    },
+    {
+        "Codes": "00011",
+        "Descriptions": "MC 11 - BUILDING & WIRING ELECTRICIAN"
+    },
+    {
+        "Codes": "00014",
+        "Descriptions": "TESDA"
+    },
+    {
+        "Codes": "00018",
+        "Descriptions": "LICENSURE EXAMINATION FOR LIBRARIANSHIP"
+    },
+    {
+        "Codes": "00020",
+        "Descriptions": "CIVIL SERVICE AGRICULTURAL OFFICER"
+    },
+    {
+        "Codes": "00022",
+        "Descriptions": "MC 11 -  DIESEL ENGINE MECHANIC"
+    },
+    {
+        "Codes": "00025",
+        "Descriptions": "MEDICAL TECHNOLOGY BOARD EXAMINATION"
+    },
+    {
+        "Codes": "00030",
+        "Descriptions": "FOREST GUARD EXAMINATION"
+    },
+    {
+        "Codes": "00033",
+        "Descriptions": "MIDWIFERY BOARD EXAMINATION"
+    },
+    {
+        "Codes": "00035",
+        "Descriptions": "GENERAL CLERICAL"
+    },
+    {
+        "Codes": "00037",
+        "Descriptions": "AFP GEN. CLASSIFICATION TEST FOR COMMISSIONSHIP"
+    },
+    {
+        "Codes": "00041",
+        "Descriptions": "CSC RESOLUTION # 93-3666"
+    },
+    {
+        "Codes": "00043",
+        "Descriptions": "CS POI"
+    },
+    {
+        "Codes": "00047",
+        "Descriptions": "CSC MC 11 - ARCHITECTURAL DRAFTSMAN"
+    },
+    {
+        "Codes": "00056",
+        "Descriptions": "CIVIL SERVICE STENO EXAM"
+    },
+    {
+        "Codes": "00064",
+        "Descriptions": "CSC MC 11 - AUTOMOTIVE MECHANIC - HD"
+    },
+    {
+        "Codes": "00068",
+        "Descriptions": "CIVIL SERVICE PROFESSIONAL - LOCAL"
+    },
+    {
+        "Codes": "00073",
+        "Descriptions": "SOCIAL WORKER EXAMINATION"
+    },
+    {
+        "Codes": "00076",
+        "Descriptions": "AGRICULTURAL OFFICER"
+    },
+    {
+        "Codes": "00087",
+        "Descriptions": "LICENSURE EXAMINATION FOR AGRICULTURIST"
+    },
+    {
+        "Codes": "00091",
+        "Descriptions": "MC 11 DIESEL-ENGINE MECHANIC"
+    },
+    {
+        "Codes": "00094",
+        "Descriptions": "MONEY COUNTER"
+    },
+    {
+        "Codes": "00097",
+        "Descriptions": "RA 1080 - SOCIAL WORKER BOARD"
+    },
+    {
+        "Codes": "00102",
+        "Descriptions": "CSC FISHERY BIOLOGIST"
+    },
+    {
+        "Codes": "00105",
+        "Descriptions": "RA 6850"
+    },
+    {
+        "Codes": "00115",
+        "Descriptions": "CSC - LOCAL TREASURY OFFICER"
+    },
+    {
+        "Codes": "00117",
+        "Descriptions": "RA 1080 - ELECTRICAL ENGINEER"
+    },
+    {
+        "Codes": "00125",
+        "Descriptions": "RA 1080 - NURSE"
+    },
+    {
+        "Codes": "00127",
+        "Descriptions": "RA 1080 - CERTIFIED PUBLIC ACCOUNTANT"
+    },
+    {
+        "Codes": "00129",
+        "Descriptions": "RES. #435 AUTOMOTIVE MECHANIC HD"
+    },
+    {
+        "Codes": "00131",
+        "Descriptions": "RA 1080 - PBET"
+    },
+    {
+        "Codes": "00133",
+        "Descriptions": "(TESTIMONIAL) RES. # 435 - CARPENTER"
+    },
+    {
+        "Codes": "00135",
+        "Descriptions": "POLICE OFFICER 3RD CLASS"
+    },
+    {
+        "Codes": "00137",
+        "Descriptions": "RA 1080 - LIBRARIANSHIP"
+    },
+    {
+        "Codes": "00139",
+        "Descriptions": "RA 1080 - PHARMACIST"
+    },
+    {
+        "Codes": "00141",
+        "Descriptions": "(TESTIMONIAL) AUTOMOTIVE MECHANIC"
+    },
+    {
+        "Codes": "00143",
+        "Descriptions": "BAEX - AGRI. EXTENSION OFFICER"
+    },
+    {
+        "Codes": "00145",
+        "Descriptions": "DAR AGRARIAN REFORM TECHNOLOGIST"
+    },
+    {
+        "Codes": "00147",
+        "Descriptions": "CSC AGRI. EXTENSION OFFICER"
+    },
+    {
+        "Codes": "00149",
+        "Descriptions": "BS SOIL TECHNOLOGIST"
+    },
+    {
+        "Codes": "00151",
+        "Descriptions": "BAEX  - FARM MANAGEMENT TECH."
+    },
+    {
+        "Codes": "00153",
+        "Descriptions": "RA 1080 - ATTY."
+    },
+    {
+        "Codes": "00154",
+        "Descriptions": "MC #11 - CSC (MASON)"
+    },
+    {
+        "Codes": "00156",
+        "Descriptions": "RA 1080 FISHERY BIOLOGIST"
+    },
+    {
+        "Codes": "00158",
+        "Descriptions": "CRAWLER TRACTOR (BULLDOZER) OPERATOR"
+    },
+    {
+        "Codes": "00159",
+        "Descriptions": "FIRE OFFICER 2"
+    },
+    {
+        "Codes": "00160",
+        "Descriptions": "CSC MC 11 - AUTOMOTIVE MECHANIC"
+    },
+    {
+        "Codes": "00161",
+        "Descriptions": "CSC MC 11 - DIESEL ENGINE MECHANIC"
+    },
+    {
+        "Codes": "00163",
+        "Descriptions": "RA 1080 - MASTER PLUMBERS"
+    },
+    {
+        "Codes": "00164",
+        "Descriptions": "MC 11 - ELECTRIC POWER LINEMAN"
+    },
+    {
+        "Codes": "00165",
+        "Descriptions": "CSC MC 11 - (CAT.1) AUTOMOTIVE MECHANIC - LD"
+    },
+    {
+        "Codes": "00166",
+        "Descriptions": "RA 1080 - ARCHITECTURE"
+    },
+    {
+        "Codes": "00167",
+        "Descriptions": "RA 1080 - NUTRITIONIST-DIETITIANS"
+    },
+    {
+        "Codes": "00168",
+        "Descriptions": "CSC MC # 11 - AUTOMOTIVE MECHANIC"
+    },
+    {
+        "Codes": "00169",
+        "Descriptions": "CIVIL SERVICE SUB-PROFESSIONAL"
+    },
+    {
+        "Codes": "00170",
+        "Descriptions": "CERTIFIED PESTICIDE APPLICATION"
+    },
+    {
+        "Codes": "00171",
+        "Descriptions": "PNP ENTRANCE EXAMINATION"
+    },
+    {
+        "Codes": "00172",
+        "Descriptions": "CSC MC # 11 - DRAFTSMAN\/ ARCHITECTURAL"
+    },
+    {
+        "Codes": "00173",
+        "Descriptions": "PLUMBER - I"
+    },
+    {
+        "Codes": "00174",
+        "Descriptions": "MASTER PLUMBER LIC."
+    },
+    {
+        "Codes": "00175",
+        "Descriptions": "SENIOR POLICE OFFICER"
+    },
+    {
+        "Codes": "00176",
+        "Descriptions": "CSC PD # 907 - HONOR GRADUATE"
+    },
+    {
+        "Codes": "00177",
+        "Descriptions": "POLICE OFFICER 1ST CLASS"
+    },
+    {
+        "Codes": "00179",
+        "Descriptions": "RA 1080 - LET(ELEMENTARY LEVEL)"
+    },
+    {
+        "Codes": "00180",
+        "Descriptions": "RA 1080 - LET(SECONDARY LEVEL)"
+    },
+    {
+        "Codes": "00181",
+        "Descriptions": "TESDA - NCII - MASONRY"
+    },
+    {
+        "Codes": "00182",
+        "Descriptions": "CSC MC 11 - GENERAL MASON"
+    },
+    {
+        "Codes": "00183",
+        "Descriptions": "TESDA - NC II - PC OPERATIONS"
+    },
+    {
+        "Codes": "00184",
+        "Descriptions": "TESDA - NC II - CARPENTRY"
+    },
+    {
+        "Codes": "00185",
+        "Descriptions": "TESDA - NC II - SHIELDED METAL ARC WELDER I"
+    },
+    {
+        "Codes": "00186",
+        "Descriptions": "RA 1080 - MECHANICAL ENGINEER"
+    },
+    {
+        "Codes": "00187",
+        "Descriptions": "CSC MC 11 - BUILDING WIRING ELECTRICIAN"
+    },
+    {
+        "Codes": "00188",
+        "Descriptions": "RA 1080 - PLANT MECHANIC"
+    },
+    {
+        "Codes": "00189",
+        "Descriptions": "TESDA - NC II - FORKLIFT OPERATOR"
+    },
+    {
+        "Codes": "00190",
+        "Descriptions": "REGISTRATION W\/OUT EXAMINATION AS AGRICULTURIST"
+    },
+    {
+        "Codes": "00191",
+        "Descriptions": "RA 1080 - FORESTER"
+    },
+    {
+        "Codes": "00192",
+        "Descriptions": "RA 1080 - AGRICULTURAL ENGINEER"
+    },
+    {
+        "Codes": "00193",
+        "Descriptions": "RA 1080 - LIBRARIAN"
+    },
+    {
+        "Codes": "00194",
+        "Descriptions": "CSC RESOLUTION # 435"
+    },
+    {
+        "Codes": "00195",
+        "Descriptions": "RA 1080 - MASTER ELECTRICIAN"
+    },
+    {
+        "Codes": "00196",
+        "Descriptions": "RA 1080 - FISHERIES TECHNOLOGIST"
+    },
+    {
+        "Codes": "00197",
+        "Descriptions": "CSC MC 11 - WELDER"
+    },
+    {
+        "Codes": "00198",
+        "Descriptions": "RA 1080 - ELECTRONICS ENGINEER"
+    },
+    {
+        "Codes": "00118",
+        "Descriptions": "RA 1080 - DENTIST"
+    },
+    {
+        "Codes": "00119",
+        "Descriptions": "RA 1080 - MIDWIFE"
+    },
+    {
+        "Codes": "00120",
+        "Descriptions": "FPA - ACCREDITED RESPONSIBLE CARE OFFICER"
+    },
+    {
+        "Codes": "00121",
+        "Descriptions": "(TESTIMONIAL) RES. 435 - UTILITY WORKER"
+    },
+    {
+        "Codes": "00122",
+        "Descriptions": "RA 1080 - MEDICAL TECHNOLOGIST"
+    },
+    {
+        "Codes": "00123",
+        "Descriptions": "MC #10 - UTILITY WORKER"
+    },
+    {
+        "Codes": "00124",
+        "Descriptions": "MC # 10 ELECTRICIAN"
+    },
+    {
+        "Codes": "00126",
+        "Descriptions": "CSC SANITARIAN"
+    },
+    {
+        "Codes": "00128",
+        "Descriptions": "RA 1080 - LET"
+    },
+    {
+        "Codes": "00130",
+        "Descriptions": "RA 1080 - CIVIL ENGINEER"
+    },
+    {
+        "Codes": "00132",
+        "Descriptions": "BAEX - HOME MGT. TECHNICIAN"
+    },
+    {
+        "Codes": "00134",
+        "Descriptions": "RA 6850 - CSC SUB PROFESSIONAL"
+    },
+    {
+        "Codes": "00136",
+        "Descriptions": "UNASSEMBLED - SUB - PROF."
+    },
+    {
+        "Codes": "00138",
+        "Descriptions": "RA 1080 - VETERINARIAN"
+    },
+    {
+        "Codes": "00140",
+        "Descriptions": "RA 1080 - PHYSICIAN"
+    },
+    {
+        "Codes": "00142",
+        "Descriptions": "(TESTIMONIAL) CEM. PUBLIC SERVICE"
+    },
+    {
+        "Codes": "00144",
+        "Descriptions": "RA 1080 - SOCIAL WORKER"
+    },
+    {
+        "Codes": "00146",
+        "Descriptions": "UNASSEMBLED - 2ND LEVEL PROF."
+    },
+    {
+        "Codes": "00148",
+        "Descriptions": "CSC AGRICULTURAL OFFICER"
+    },
+    {
+        "Codes": "00150",
+        "Descriptions": "RES. # 435 DRIVER"
+    },
+    {
+        "Codes": "00152",
+        "Descriptions": "CSC REAL PROPERTY ASSESSING OFFICER"
+    },
+    {
+        "Codes": "00155",
+        "Descriptions": "RES. #435 SECURITY GUARD"
+    },
+    {
+        "Codes": "00157",
+        "Descriptions": "MC #10 DRIVER"
+    },
+    {
+        "Codes": "00162",
+        "Descriptions": "RA 1080 - LAWYER"
+    },
+    {
+        "Codes": "00178",
+        "Descriptions": "POLICE OFFICE 2ND CLASS"
+    },
+    {
+        "Codes": "00199",
+        "Descriptions": "MC II, S. 96, CAT. III"
+    },
+    {
+        "Codes": "00200",
+        "Descriptions": "ELECTRONICS COMMUNICATION ENGINEER"
+    },
+    {
+        "Codes": "00201",
+        "Descriptions": "NPC POLICE OFFICER EXAMINATION"
+    },
+    {
+        "Codes": "00202",
+        "Descriptions": "RA 1080 - CRIMINOLOGIST"
+    },
+    {
+        "Codes": "00203",
+        "Descriptions": "CSC MC 11 - MECHANIC (CATEGORY I)"
+    },
+    {
+        "Codes": "00204",
+        "Descriptions": "RA 1080 - REAL ESTATE APPRAISERS"
+    },
+    {
+        "Codes": "00205",
+        "Descriptions": "RA 1080 - REAL ESTATE BROKERS"
+    },
+    {
+        "Codes": "00206",
+        "Descriptions": "ENVIRONMENTAL PLANNER"
+    },
+    {
+        "Codes": "00207",
+        "Descriptions": "PHYSICAL THERAPIST LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00208",
+        "Descriptions": "RA 1080 - PSYCHOMETRICIAN"
+    },
+    {
+        "Codes": "00209",
+        "Descriptions": "GOVERNMENT RADIO OPERATOR CERTIFICATE (GROC)"
+    },
+    {
+        "Codes": "00210",
+        "Descriptions": "RA 1080 - GEODETIC ENGINEER"
+    },
+    {
+        "Codes": "00211",
+        "Descriptions": "PROFESSIONAL ELECTRONICS ENGINEER"
+    },
+    {
+        "Codes": "00212",
+        "Descriptions": "ELECTRONICS TECHNICIAN"
+    },
+    {
+        "Codes": "00213",
+        "Descriptions": "RA 1080 - RADIOLOGIC TECHNOLOGIST"
+    },
+    {
+        "Codes": "00214",
+        "Descriptions": "CERTIFIED TAX BOOKKEEPER"
+    },
+    {
+        "Codes": "00215",
+        "Descriptions": "POLICE OFFICER EXAMINATION"
+    },
+    {
+        "Codes": "00216",
+        "Descriptions": "POLICE INSPECTOR"
+    },
+    {
+        "Codes": "00217",
+        "Descriptions": "PSYCHOMETRICIAN LICENSURE EXAM"
+    },
+    {
+        "Codes": "00218",
+        "Descriptions": "HONOR GRADUATES ELIGIBILITY (PD 907)"
+    },
+    {
+        "Codes": "00219",
+        "Descriptions": "POLICE INSPECTOR EXAMINATION (NAPOLCOM)"
+    },
+    {
+        "Codes": "00220",
+        "Descriptions": "INP ENTRANCE EXAMINATION"
+    },
+    {
+        "Codes": "00222",
+        "Descriptions": "POLICE OFFICER"
+    },
+    {
+        "Codes": "00223",
+        "Descriptions": "POLICE OFFICER II"
+    },
+    {
+        "Codes": "00224",
+        "Descriptions": "POLICE OFFICER III"
+    },
+    {
+        "Codes": "00225",
+        "Descriptions": "DRIVER`S LICENSE"
+    },
+    {
+        "Codes": "00226",
+        "Descriptions": "SPECIAL EXAMINATION FOR SENIOR POLICE OFFICER"
+    },
+    {
+        "Codes": "00227",
+        "Descriptions": "MECHANICAL EQUIPMENT OPERATOR"
+    },
+    {
+        "Codes": "00228",
+        "Descriptions": "AUDIO-VISUAL EQUIPMENT OPERATOR III\/TECHNICIAN"
+    },
+    {
+        "Codes": "00229",
+        "Descriptions": "NC 11 (TESDA) - BOOKKEEPING"
+    },
+    {
+        "Codes": "00231",
+        "Descriptions": "MC #10 COMMUNICATIONS EQUIPMENT OPERATOR"
+    },
+    {
+        "Codes": "00232",
+        "Descriptions": "RA 10029 - REGISTERED PSYCHOLOGIST"
+    },
+    {
+        "Codes": "00233",
+        "Descriptions": "MINING ENGINEER LICENSURE EXAMINATION"
+    },
+    {
+        "Codes": "00234",
+        "Descriptions": "RA 1080 - CHEMICAL ENGINEER"
+    },
+    {
+        "Codes": "00236",
+        "Descriptions": "TESDA- PUBLIC EMPLOYMENT SERVICE NC IV"
+    },
+    {
+        "Codes": "00239",
+        "Descriptions": "CONSULTANTS&#39; AND CONTRACTORS&#39; MATERIALS ENGINEER"
+    },
+    {
+        "Codes": "00240",
+        "Descriptions": "RA 1080 - ENVIRONMENTAL PLANNER"
+    },
+    {
+        "Codes": "00241",
+        "Descriptions": "RA 1080 - CPA"
+    },
+    {
+        "Codes": "00243",
+        "Descriptions": "CS - PROFESSIONAL"
+    },
+    {
+        "Codes": "00221",
+        "Descriptions": "SENIOR POLICE OFFICER EXAMINATION"
+    },
+    {
+        "Codes": "00237",
+        "Descriptions": "CSC MC 11 - (CATEGORY II) MACHINIST"
+    },
+    {
+        "Codes": "00244",
+        "Descriptions": "FIRE OFFICER EXAMINATION"
+    },
+    {
+        "Codes": "00230",
+        "Descriptions": "RA 1080 - LPT"
+    },
+    {
+        "Codes": "00235",
+        "Descriptions": "LICENSURE EXAMINATION MASSAGE THERAPIST"
+    },
+    {
+        "Codes": "00242",
+        "Descriptions": "CS - SUB-PROFESSIONAL"
+    },
+    {
+        "Codes": "00238",
+        "Descriptions": "CSC MC 10 - CATEGORY II (PHOTOGRAPHER)"
+    }
+]

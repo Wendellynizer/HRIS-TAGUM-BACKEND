@@ -1,0 +1,302 @@
+[
+    {
+        "Codes": "00001",
+        "Descriptions": "LGU-TAGUM"
+    },
+    {
+        "Codes": "00002",
+        "Descriptions": "PRIVATE"
+    },
+    {
+        "Codes": "00003",
+        "Descriptions": "NONE"
+    },
+    {
+        "Codes": "00004",
+        "Descriptions": "LGU-DAVAO CITY"
+    },
+    {
+        "Codes": "00005",
+        "Descriptions": "PGO-TAGUM"
+    },
+    {
+        "Codes": "00006",
+        "Descriptions": "PGO - COMVAL"
+    },
+    {
+        "Codes": "00008",
+        "Descriptions": "PGO - DAVAO DEL NORTE"
+    },
+    {
+        "Codes": "00009",
+        "Descriptions": "M.O - KAPALONG"
+    },
+    {
+        "Codes": "00010",
+        "Descriptions": "NATIONAL"
+    },
+    {
+        "Codes": "00011",
+        "Descriptions": "MHU II"
+    },
+    {
+        "Codes": "00013",
+        "Descriptions": "PROVINCIAL"
+    },
+    {
+        "Codes": "00014",
+        "Descriptions": "LUPON"
+    },
+    {
+        "Codes": "00016",
+        "Descriptions": "PRIVATE"
+    },
+    {
+        "Codes": "00018",
+        "Descriptions": "LGU - NEW CORELLA"
+    },
+    {
+        "Codes": "00020",
+        "Descriptions": "MONTEVISTA"
+    },
+    {
+        "Codes": "00021",
+        "Descriptions": "LGU - PANABO"
+    },
+    {
+        "Codes": "00022",
+        "Descriptions": "LGU-MONKAYO"
+    },
+    {
+        "Codes": "00024",
+        "Descriptions": "PRIVATE"
+    },
+    {
+        "Codes": "00025",
+        "Descriptions": "TAGUM"
+    },
+    {
+        "Codes": "00026",
+        "Descriptions": "DAVAO PROVINCE"
+    },
+    {
+        "Codes": "00027",
+        "Descriptions": "LGU - KAPALONG"
+    },
+    {
+        "Codes": "00028",
+        "Descriptions": "M.O"
+    },
+    {
+        "Codes": "00029",
+        "Descriptions": "MUN."
+    },
+    {
+        "Codes": "00030",
+        "Descriptions": "MUNICIPAL"
+    },
+    {
+        "Codes": "00031",
+        "Descriptions": "LGU - CARMEN"
+    },
+    {
+        "Codes": "00032",
+        "Descriptions": "TAGUM BRANCH"
+    },
+    {
+        "Codes": "00033",
+        "Descriptions": "LEYTE"
+    },
+    {
+        "Codes": "00034",
+        "Descriptions": "CATBALOGAN REGION VIII"
+    },
+    {
+        "Codes": "00035",
+        "Descriptions": "ACC REGION 8"
+    },
+    {
+        "Codes": "00036",
+        "Descriptions": "SB OFFICE KAPALONG"
+    },
+    {
+        "Codes": "00037",
+        "Descriptions": "KAPALONG"
+    },
+    {
+        "Codes": "00038",
+        "Descriptions": "CITY GOVERNMENT OF DAVAO"
+    },
+    {
+        "Codes": "00039",
+        "Descriptions": "FSDC, DAVAO CITY"
+    },
+    {
+        "Codes": "00041",
+        "Descriptions": "LGU, ROXAS, ZN"
+    },
+    {
+        "Codes": "00042",
+        "Descriptions": "MPWH, ZN ENG,NG DIST."
+    },
+    {
+        "Codes": "00043",
+        "Descriptions": "OPPDC, MATI"
+    },
+    {
+        "Codes": "00044",
+        "Descriptions": "PGO, MATI"
+    },
+    {
+        "Codes": "00045",
+        "Descriptions": "PGO, DAVAO DEL NORTE"
+    },
+    {
+        "Codes": "00046",
+        "Descriptions": "RHU-MABINI"
+    },
+    {
+        "Codes": "00047",
+        "Descriptions": "LOCAL"
+    },
+    {
+        "Codes": "00007",
+        "Descriptions": "DAVAO DEL NORTE"
+    },
+    {
+        "Codes": "00012",
+        "Descriptions": "CHU II"
+    },
+    {
+        "Codes": "00015",
+        "Descriptions": "NEW BATAAN"
+    },
+    {
+        "Codes": "00017",
+        "Descriptions": "N\/M"
+    },
+    {
+        "Codes": "00019",
+        "Descriptions": "LGU - STO. TOMAS"
+    },
+    {
+        "Codes": "00023",
+        "Descriptions": "DANAO, BOHOL"
+    },
+    {
+        "Codes": "00040",
+        "Descriptions": "FSDC, PANABO"
+    },
+    {
+        "Codes": "00048",
+        "Descriptions": "SBO, MACO, DAVAO DEL NORTE"
+    },
+    {
+        "Codes": "00049",
+        "Descriptions": "LGU-COMPOSTELA"
+    },
+    {
+        "Codes": "00050",
+        "Descriptions": "LGU - ASUNCION"
+    },
+    {
+        "Codes": "00051",
+        "Descriptions": "QUEZON CITY"
+    },
+    {
+        "Codes": "00052",
+        "Descriptions": "MUNICIPALITY OF PANTUKAN"
+    },
+    {
+        "Codes": "00053",
+        "Descriptions": "PASSO"
+    },
+    {
+        "Codes": "00054",
+        "Descriptions": "PNP, UNIF"
+    },
+    {
+        "Codes": "00055",
+        "Descriptions": "BARANGAY"
+    },
+    {
+        "Codes": "00056",
+        "Descriptions": "DTI - DDN"
+    },
+    {
+        "Codes": "00057",
+        "Descriptions": "DNPH"
+    },
+    {
+        "Codes": "00058",
+        "Descriptions": "DRH - TAGUM"
+    },
+    {
+        "Codes": "00059",
+        "Descriptions": "DAVAO CITY"
+    },
+    {
+        "Codes": "00060",
+        "Descriptions": "DAVAO DE ORO"
+    },
+    {
+        "Codes": "00061",
+        "Descriptions": "JAPAN"
+    },
+    {
+        "Codes": "00064",
+        "Descriptions": "ARMED FORCES OF THE PHILIPPINES"
+    },
+    {
+        "Codes": "00065",
+        "Descriptions": "LGU TAGUM"
+    },
+    {
+        "Codes": "00066",
+        "Descriptions": "SP LEGISTATIVE"
+    },
+    {
+        "Codes": "00067",
+        "Descriptions": "PGO - DAVAO DE ORO"
+    },
+    {
+        "Codes": "00070",
+        "Descriptions": "INTEGRATED NATIONAL POLICE"
+    },
+    {
+        "Codes": "00073",
+        "Descriptions": "MUNICIPALITY OF CARMEN"
+    },
+    {
+        "Codes": "00074",
+        "Descriptions": "RHU-KAPALONG"
+    },
+    {
+        "Codes": "00075",
+        "Descriptions": "LGU-SAN ISIDRO"
+    },
+    {
+        "Codes": "00062",
+        "Descriptions": "DUBAI, UAE"
+    },
+    {
+        "Codes": "00063",
+        "Descriptions": "BAHRAIN"
+    },
+    {
+        "Codes": "00071",
+        "Descriptions": "DEPARTMENT OF EDUCATION"
+    },
+    {
+        "Codes": "00068",
+        "Descriptions": "PHILIPPINE ARMY"
+    },
+    {
+        "Codes": "00072",
+        "Descriptions": "DEPARTMENT OF NATIONAL DEFENSE"
+    },
+    {
+        "Codes": "00069",
+        "Descriptions": "PHILIPPINE NATIONAL POLICE"
+    }
+]

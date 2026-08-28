@@ -97,12 +97,12 @@ class PersonalInfo extends Model
 
     public function educations(): HasMany
     {
-        return $this->hasMany(Education::class, 'ControlNo', 'ControlNo');
+        return $this->hasMany(EmployeeEducation::class, 'ControlNo', 'ControlNo');
     }
 
     public function civilServices(): HasMany
     {
-        return $this->hasMany(CivilService::class, 'ControlNo', 'ControlNo');
+        return $this->hasMany(EmployeeCivilService::class, 'ControlNo', 'ControlNo');
     }
 
     public function workExperiences(): HasMany

@@ -49,8 +49,8 @@ class UpdatePersonalInfoRequest extends FormRequest
             'sex' => ['sometimes', 'required', 'string', 'max:20'],
             'civil_status' => ['sometimes', 'required', 'string', 'max:50'],
             'maidenname' => ['sometimes', 'nullable', 'string', 'max:150'],
-            'spouse_name' => ['sometimes', 'nullable', 'string', 'max:150'],
-            'occupation' => ['sometimes', 'nullable', 'string', 'max:150'],
+            'spouse_surname' => ['sometimes', 'nullable', 'string', 'max:150'],
+            'spouse_occupation' => ['sometimes', 'nullable', 'string', 'max:150'],
 
             'tin_no' => ['sometimes', 'nullable', 'string', 'max:50'],
             'gsis_no' => ['sometimes', 'nullable', 'string', 'max:50'],
@@ -97,9 +97,9 @@ class UpdatePersonalInfoRequest extends FormRequest
             'r7' => ['sometimes', 'nullable', 'string', 'max:100'],
 
             'tax' => ['sometimes', 'nullable', 'string', 'max:255'],
-            'issued_at' => ['sometimes', 'nullable', 'string', 'max:255'],
-            'issued_on' => ['sometimes', 'nullable', 'date'],
-            'date_accomplished' => ['sometimes', 'nullable', 'date'],
+            // 'issued_at' => ['sometimes', 'nullable', 'string', 'max:255'],
+            // 'issued_on' => ['sometimes', 'nullable', 'date'],
+            // 'date_accomplished' => ['sometimes', 'nullable', 'date'],
             'profile_pic' => ['sometimes', 'nullable', 'string', 'max:255'],
         ];
     }
@@ -137,6 +137,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'personal_addt.rbarangay' => ['sometimes', 'required', 'string', 'max:150'],
             'personal_addt.rcity' => ['sometimes', 'required', 'string', 'max:150'],
             'personal_addt.rprovince' => ['sometimes', 'required', 'string', 'max:150'],
+            'personal_addt.rregion' => ['sometimes', 'required', 'string', 'max:150'],
             'personal_addt.rzip' => ['sometimes', 'required', 'string', 'max:20'],
 
             'personal_addt.phouse' => ['sometimes', 'nullable', 'string', 'max:100'],

@@ -13,11 +13,25 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
+    // ! REMOVE ALL SEEDERS IN PRODUCTION!!!
+
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
+        $this->call([
+            BranchSeeder::class,
+            BarangaySeeder::class,
+            CivilServiceSeeder::class,
+            EducationSeeder::class,
+            MunicipalitySeeder::class,
+            OfficeSeeder::class,
+            ProvinceSeeder::class,
+            RegionSeeder::class,
+            SalarySeeder::class,
+        ]);
+
         PersonalInfo::factory()->count(50)->withRelations()->create();
 
         HrisUser::factory()->create([

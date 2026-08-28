@@ -6,7 +6,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StorePersonalInfoRequest extends FormRequest
+class   StorePersonalInfoRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -26,8 +26,8 @@ class StorePersonalInfoRequest extends FormRequest
             'sex' => ['required', 'string', 'max:20'],
             'civil_status' => ['required', 'string', 'max:50'],
             'maidenname' => ['nullable', 'string', 'max:150'],
-            'spouse_name' => ['nullable', 'string', 'max:150'],
-            'occupation' => ['nullable', 'string', 'max:150'],
+            'spouse_surname' => ['nullable', 'string', 'max:150'],
+            'spouse_occupation' => ['nullable', 'string', 'max:150'],
 
             'tin_no' => ['nullable', 'string', 'max:50'],
             'gsis_no' => ['nullable', 'string', 'max:50'],
@@ -43,7 +43,7 @@ class StorePersonalInfoRequest extends FormRequest
             'weights' => ['nullable', 'numeric', 'between:0,999.99'],
             'blood_type' => ['nullable', 'string', 'max:10'],
 
-            // 'address' => ['nullable', 'string', 'max:500'],
+            // 'address' => ['nullable', 'string', 'max:500'], handled in the backend by concatenating street/house, barangay, etc.
             'tel_no' => ['nullable', 'string', 'max:50'],
 
             'father_name' => ['nullable', 'string', 'max:150'],
@@ -51,8 +51,8 @@ class StorePersonalInfoRequest extends FormRequest
             'mother_name' => ['nullable', 'string', 'max:150'],
             'mother_birth' => ['nullable', 'date'],
 
-            // 'skills' => ['nullable', 'string'],
-            // 'qualifications' => ['nullable', 'string'],
+            // 'skills' => ['nullable', 'string'], leave blank
+            // 'qualifications' => ['nullable', 'string'], leave blank
 
             'q1' => ['required', Rule::in(['YES', 'NO'])],
             'q11' => ['required', Rule::in(['YES', 'NO'])],
@@ -74,9 +74,9 @@ class StorePersonalInfoRequest extends FormRequest
             'r7' => ['nullable', 'string', 'max:100'],
 
             'tax' => ['nullable', 'string', 'max:255'],
-            'issued_at' => ['nullable', 'string', 'max:255'],
-            'issued_on' => ['nullable', 'date'],
-            'date_accomplished' => ['nullable', 'date'],
+            // 'issued_at' => ['nullable', 'string', 'max:255'], // leave blank
+            // 'issued_on' => ['nullable', 'date'], // leave blank
+            // 'date_accomplished' => ['nullable', 'date'], // leave blank
             'profile_pic' => ['nullable', 'string', 'max:255'],
 
             // * xPersonalAddt
@@ -109,6 +109,7 @@ class StorePersonalInfoRequest extends FormRequest
             'personal_addt.rbarangay' => ['required', 'string', 'max:150'],
             'personal_addt.rcity' => ['required', 'string', 'max:150'],
             'personal_addt.rprovince' => ['required', 'string', 'max:150'],
+            'personal_addt.rregion' => ['required', 'string', 'max:150'],
             'personal_addt.rzip' => ['required', 'string', 'max:20'],
 
             'personal_addt.phouse' => ['nullable', 'string', 'max:100'],
@@ -197,7 +198,7 @@ class StorePersonalInfoRequest extends FormRequest
             // * xTrainings
             'trainings' => ['nullable', 'array'],
             'trainings.*.training_name' => ['required', 'string', 'max:255'],
-            'trainings.*.dates' => ['required', 'string', 'max:100'],
+            // 'trainings.*.dates' => ['required', 'string', 'max:100'],
             'trainings.*.num_hours' => ['required', 'numeric'],
             'trainings.*.conductor' => ['required', 'string', 'max:255'],
             'trainings.*.date_from' => ['required', 'date'],

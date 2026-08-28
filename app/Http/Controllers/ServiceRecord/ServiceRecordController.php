@@ -14,7 +14,7 @@ class ServiceRecordController extends Controller
         $employees = PersonalInfo::query()
             ->paginate(
                 Constants::RECORDS_PER_PAGE,
-                ['ControlNo', 'Surname', 'Firstname', 'Middlename']
+                ['ControlNo as control_no', 'Surname as surname', 'Firstname as firstname', 'Middlename as middlename']
             );
 
         return response()->json($employees);
@@ -33,7 +33,7 @@ class ServiceRecordController extends Controller
                 'control_no' => $employeeProfile->ControlNo,
                 'surname' => $employeeProfile->Surname,
                 'firstname' => $employeeProfile->Firstname,
-                'Middlename' => $employeeProfile->Middlename,
+                'middlename' => $employeeProfile->Middlename,
             ],
             'services' => ServiceResource::collection($services),
         ]);

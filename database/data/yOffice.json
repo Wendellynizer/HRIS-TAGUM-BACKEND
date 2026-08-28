@@ -1,0 +1,2473 @@
+[
+    {
+        "Codes": "00199",
+        "Descriptions": "MO - COMELEC",
+        "Abbr": "MO - COMELEC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00200",
+        "Descriptions": "MEO",
+        "Abbr": "MEO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00201",
+        "Descriptions": "COMELEC",
+        "Abbr": "COMELEC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00203",
+        "Descriptions": "MA",
+        "Abbr": "MA",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00204",
+        "Descriptions": "MAGRO",
+        "Abbr": "MAGRO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00208",
+        "Descriptions": "MUN.TRIAL COURT",
+        "Abbr": "MUN.TRIAL COURT",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00213",
+        "Descriptions": "MO-ISDO",
+        "Abbr": "MO-ISDO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00216",
+        "Descriptions": "CMO-ADMIN.",
+        "Abbr": "CMO-ADMIN.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00217",
+        "Descriptions": "CMO-TOURISM",
+        "Abbr": "CMO-TOURISM",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00223",
+        "Descriptions": "TAGUM WATER DIST.",
+        "Abbr": "TAGUM WATER DIST.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00225",
+        "Descriptions": "CVMO",
+        "Abbr": "CVMO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00226",
+        "Descriptions": "SB OFFICE",
+        "Abbr": "SB OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00230",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (RADIO ROOM)",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (RADIO ROOM)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00232",
+        "Descriptions": "CEEO - MARKET",
+        "Abbr": "CEEO - MARKET",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00233",
+        "Descriptions": "CEEO - TERMINAL",
+        "Abbr": "CEEO - TERMINAL",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00234",
+        "Descriptions": "CEEO - SLAUGHTERHOUSE",
+        "Abbr": "CEEO - SLAUGHTERHOUSE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00235",
+        "Descriptions": "CEEO - TLAC",
+        "Abbr": "CEEO - TLAC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00236",
+        "Descriptions": "CEEO - MAINTENANCE",
+        "Abbr": "CEEO - MAINTENANCE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00237",
+        "Descriptions": "CEEO - ADMIN.",
+        "Abbr": "CEEO - ADMIN.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00238",
+        "Descriptions": "MO - TRAFFIC",
+        "Abbr": "MO - TRAFFIC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00239",
+        "Descriptions": "CMO - CIPO",
+        "Abbr": "CMO - CIPO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00241",
+        "Descriptions": "CENRO",
+        "Abbr": "CENRO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00244",
+        "Descriptions": "PROV`L- SP LEG.",
+        "Abbr": "PROV`L- SP LEG.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00245",
+        "Descriptions": "PROV`L VICE GOV. OFFICE",
+        "Abbr": "PROV`L VICE GOV. OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00246",
+        "Descriptions": "CMO - BAC",
+        "Abbr": "CMO - BAC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00247",
+        "Descriptions": "CMO - ICS",
+        "Abbr": "CMO - ICS",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00248",
+        "Descriptions": "CMO - ISDO",
+        "Abbr": "CMO - ISDO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00250",
+        "Descriptions": "CMO - CAO",
+        "Abbr": "CMO - CAO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00256",
+        "Descriptions": "CVO",
+        "Abbr": "CVO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00257",
+        "Descriptions": "ECONOMIC ENTERPRISE",
+        "Abbr": "ECONOMIC ENTERPRISE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00260",
+        "Descriptions": "CEO",
+        "Abbr": "CEO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00261",
+        "Descriptions": "CPOC",
+        "Abbr": "CPOC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00262",
+        "Descriptions": "RHU II",
+        "Abbr": "RHU II",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00263",
+        "Descriptions": "MHO",
+        "Abbr": "MHO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00265",
+        "Descriptions": "CMO - COA",
+        "Abbr": "CMO - COA",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00267",
+        "Descriptions": "PNB",
+        "Abbr": "PNB",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00268",
+        "Descriptions": "CITY MAYOR`S OFFICE - TRAFFIC ENFORCEMENT - CPOC",
+        "Abbr": "CITY MAYOR`S OFFICE - TRAFFIC ENFORCEMENT - CPOC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00269",
+        "Descriptions": "CITY ECONOMIC ENTERPRISES OFFICE - CEMETERY",
+        "Abbr": "CITY ECONOMIC ENTERPRISES OFFICE - CEMETERY",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00270",
+        "Descriptions": "PGO - DAVAO DEL NORTE",
+        "Abbr": "PGO, DAVAO DEL NORTE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00271",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (COA)",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (COA)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00272",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (CSS)",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (CSS)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00273",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (CAS)",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (CAS)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00274",
+        "Descriptions": "CITY MAYOR`S OFFICE - CIPO",
+        "Abbr": "CITY MAYOR`S OFFICE - CIPO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00276",
+        "Descriptions": "CITY MAYOR`S OFFICE - BUSINESS PERMITS & LIC. DIV.",
+        "Abbr": "CMO - BPLD",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00277",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMIN. (SPORTS COUNCIL)",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMIN. (SPORTS COUNCIL)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00278",
+        "Descriptions": "SP LEGISLATIVE",
+        "Abbr": "SP LEGISLATIVE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00281",
+        "Descriptions": "GSO",
+        "Abbr": "GSO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00282",
+        "Descriptions": "CIPO",
+        "Abbr": "CIPO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00283",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (DEPED)",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (DEPED)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00285",
+        "Descriptions": "CEEO - TRADE CENTER",
+        "Abbr": "CEEO - TRADE CENTER",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08752",
+        "Descriptions": "CITY ENGINEER`S OFFICE - CONST`N & MAINT DIVISION",
+        "Abbr": "CEO-CMD",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08754",
+        "Descriptions": "CITY ENGINEER`S OFFICE - MOTORPOOL DIVISION",
+        "Abbr": "CITY ENGINEER`S OFFICE - MOTORPOOL DIVISION",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08756",
+        "Descriptions": "CITY ENGINEER`S OFFICE - BLDGINDST`L SAFETY DIV",
+        "Abbr": "CITY ENGINEER`S OFFICE - BLDGINDST`L SAFETY DIV",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08761",
+        "Descriptions": "CMO - SPECIAL COMMUNITY DEVELOPMENT PROGRAMS DIV.",
+        "Abbr": "CMO - SPECIAL COMMUNITY DEVELOPMENT PROGRAMS DIV.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08762",
+        "Descriptions": "CITY ENGINEER`S OFFICE - INDUSTRIAL PLANT DIVISION",
+        "Abbr": "CITY ENGINEER`S OFFICE - INDUSTRIAL PLANT DIVISION",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08763",
+        "Descriptions": "CMO - TRAFFIC ENFORCEMENT (CPOC)",
+        "Abbr": "CMO - TRAFFIC ENFORCEMENT (CPOC)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08764",
+        "Descriptions": "CITY ECONOMIC ENTERPRISES OFFICE - TRADE CENTER",
+        "Abbr": "CITY ECONOMIC ENTERPRISES OFFICE - TRADE CENTER",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08765",
+        "Descriptions": "DILG",
+        "Abbr": "DILG",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08766",
+        "Descriptions": "CEEO - SLAUGHTERHOUSE\/TLAC",
+        "Abbr": "CEEO - SLAUGHTERHOUSE\/TLAC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08767",
+        "Descriptions": "CITY ECONOMIC ENTERPRISES OFFICE - SH\/TLAC",
+        "Abbr": "CITY ECONOMIC ENTERPRISES OFFICE - SH\/TLAC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08768",
+        "Descriptions": "CMO - SPORTS",
+        "Abbr": "CMO - SPORTS",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08769",
+        "Descriptions": "CITY MAYOR`S OFFICE - PUBLIC INFORMATION DIVISION",
+        "Abbr": "CITY MAYOR`S OFFICE - PUBLIC INFORMATION DIVISION",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08772",
+        "Descriptions": "CITY MAYOR`S OFFICE - BAC SECRETARIAT",
+        "Abbr": "CITY MAYOR`S OFFICE - BAC SECRETARIAT",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08773",
+        "Descriptions": "CITY MAYOR`S OFFICE - CIVIL SECURITY UNIT",
+        "Abbr": "CITY MAYOR`S OFFICE - CIVIL SECURITY UNIT",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08776",
+        "Descriptions": "SPO, DAVAO DEL NORTE",
+        "Abbr": "SPO, DAVAO DEL NORTE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08781",
+        "Descriptions": "CITY MAYOR`S OFFICE - TRAFFIC MANAGEMENT UNIT",
+        "Abbr": "CITY MAYOR`S OFFICE - TRAFFIC MANAGEMENT UNIT",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08783",
+        "Descriptions": "CITY ENVIRONMENT & NATURAL RESOURCES OFFICE(PROJ.)",
+        "Abbr": "CITY ENVIRONMENT & NATURAL RESOURCES OFFICE(PROJ.)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08784",
+        "Descriptions": "CITY AGRICULTURIST`S OFFICE(PROJECT)",
+        "Abbr": "CITY AGRICULTURIST`S OFFICE(PROJECT)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08786",
+        "Descriptions": "HEALTH & SANITATION SERVICES",
+        "Abbr": "HEALTH & SANITATION SERVICES",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08787",
+        "Descriptions": "SANITATION & PUBLIC SERVICES",
+        "Abbr": "SANITATION & PUBLIC SERVICES",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08791",
+        "Descriptions": "CMO - CITY TOURISM, TRADE & INVESTMENT PROMT`N DIVISION",
+        "Abbr": "CMO - CTTIPD",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08796",
+        "Descriptions": "CITY ECONOMIC ENTERPRISES OFFICE - ADMINISTRATIVE",
+        "Abbr": "CITY ECONOMIC ENTERPRISES OFFICE - ADMINISTRATIVE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08797",
+        "Descriptions": "PLANNING",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08798",
+        "Descriptions": "CMO - CPO",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08799",
+        "Descriptions": "NATIONAL IRRIGATION ADMINISTRATION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08800",
+        "Descriptions": "SPAMAST, MALITA, DAVAO DEL SUR",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08801",
+        "Descriptions": "MMO - ASUNCION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08802",
+        "Descriptions": "OFFICE OF THE MAYOR, QUEZON CITY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08803",
+        "Descriptions": "CITY PUBLIC EDUCATION AND EMPLOYMENT SERVICES OFFICE",
+        "Abbr": "CPEESO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08804",
+        "Descriptions": "CITY HOUSING AND LAND MANAGEMENT OFFICE",
+        "Abbr": "CHLMO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08805",
+        "Descriptions": "CITY DISASTER RISK REDUCTION MANAGEMENT OFFICE",
+        "Abbr": "CDRRMO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08806",
+        "Descriptions": "PASSO",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08807",
+        "Descriptions": "DAR",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08808",
+        "Descriptions": "SBO-ASUNCION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08809",
+        "Descriptions": "PGO-IDS",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08810",
+        "Descriptions": "INFORMATION OFFICER II",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08812",
+        "Descriptions": "OSS, DAVAO DEL NORTE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08813",
+        "Descriptions": "RESEARCH AND DEVELOPMENT PROGRAM",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08815",
+        "Descriptions": "PHO, DAVAO PROVINCE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08816",
+        "Descriptions": "OFFICE OF THE SANGGUNIANG PANLUNGSOD",
+        "Abbr": "SP LEGISLATIVE",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08817",
+        "Descriptions": "OFFICE OF THE SECRETARY TO THE SANGGUNIAN",
+        "Abbr": "SP SECRETARIAT",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08818",
+        "Descriptions": "OFFICE OF THE CITY DISASTER RISK REDUCTION AND MANAGEMENT OFFICER",
+        "Abbr": "CDRRMO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08819",
+        "Descriptions": "OFFICE OF THE CITY PUBLIC EDUCATION AND EMPLOYMENT SERVICES OFFICER",
+        "Abbr": "CPEESO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08820",
+        "Descriptions": "OFFICE OF THE CITY HOUSING AND LAND MANAGEMENT OFFICER",
+        "Abbr": "CHLMO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08823",
+        "Descriptions": "OFFICE OF THE CITY ARCHITECT",
+        "Abbr": "CARCHO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08824",
+        "Descriptions": "OFFICE OF THE CITY SOCIAL WELFARE AND DEVELOPMENT OFFICER",
+        "Abbr": "CSWDO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08825",
+        "Descriptions": "OFFICE OF THE CITY AGRICULTURIST",
+        "Abbr": "CAGRO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08826",
+        "Descriptions": "OFFICE OF THE CITY ENVIRONMENT AND NATURAL RESOURCES OFFICER",
+        "Abbr": "CENRO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08827",
+        "Descriptions": "OFFICE OF THE CITY VETERINARIAN",
+        "Abbr": "CVO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08828",
+        "Descriptions": "OFFICE OF THE CITY CIVIL REGISTRAR",
+        "Abbr": "CCRO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08829",
+        "Descriptions": "OFFICE OF THE CITY MAYOR",
+        "Abbr": "CMO",
+        "NCode": "00001",
+        "Active": true
+    },
+    {
+        "Codes": "08830",
+        "Descriptions": "OFFICE OF THE CITY PLANNING AND DEVELOPMENT COORDINATOR",
+        "Abbr": "CPDO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08831",
+        "Descriptions": "OFFICE OF THE CITY BUDGET OFFICER",
+        "Abbr": "CBO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08832",
+        "Descriptions": "OFFICE OF THE CITY ACCOUNTANT",
+        "Abbr": "CACCO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08833",
+        "Descriptions": "OFFICE OF THE CITY GENERAL SERVICES OFFICER",
+        "Abbr": "CGSO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08834",
+        "Descriptions": "OFFICE OF THE CITY LEGAL OFFICER",
+        "Abbr": "CLO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "00001",
+        "Descriptions": "CITY ACCOUNTANT OFFICE",
+        "Abbr": "CITY ACCOUNTANT OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00002",
+        "Descriptions": "CITY AGRICULTURIST`S OFFICE",
+        "Abbr": "CITY AGRICULTURIST`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00003",
+        "Descriptions": "CITY ASSESSOR`S OFFICE",
+        "Abbr": "CITY ASSESSOR`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00004",
+        "Descriptions": "CITY BUDGET OFFICE",
+        "Abbr": "CITY BUDGET OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00005",
+        "Descriptions": "CITY CIVIL REGISTRAR`S OFFICE",
+        "Abbr": "CITY CIVIL REGISTRAR`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00006",
+        "Descriptions": "CITY ECONOMIC ENTERPRISES OFFICE",
+        "Abbr": "CITY ECONOMIC ENTERPRISES OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00007",
+        "Descriptions": "CITY ENVIRONMENT & NATURAL RESOURCES OFFICE",
+        "Abbr": "CITY ENVIRONMENT & NATURAL RESOURCES OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00008",
+        "Descriptions": "CITY ENGINEER`S OFFICE",
+        "Abbr": "CITY ENGINEER`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00009",
+        "Descriptions": "CITY HEALTH OFFICE",
+        "Abbr": "CITY HEALTH OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00010",
+        "Descriptions": "CITY ARCHITECT OFFICE",
+        "Abbr": "CITY ARCHITECT OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00011",
+        "Descriptions": "CITY LEGAL OFFICE",
+        "Abbr": "CITY LEGAL OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00012",
+        "Descriptions": "CITY VETERINARIAN OFFICE",
+        "Abbr": "CITY VETERINARIAN OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00013",
+        "Descriptions": "CITY MAYOR`S OFFICE (OFFICE OF THE CITY ADMINISTRATOR)",
+        "Abbr": "CITY MAYOR`S OFFICE (OFFICE OF THE CITY ADMINISTRATOR)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00014",
+        "Descriptions": "CITY HUMAN RESOURCE MANAGEMENT OFFICE",
+        "Abbr": "CITY HUMAN RESOURCE MANAGEMENT OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00015",
+        "Descriptions": "CITY PLANNING & DEVELOPMENT OFFICE",
+        "Abbr": "CITY PLANNING & DEVELOPMENT OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00016",
+        "Descriptions": "CITY SOCIAL WELFARE & DEVELOPMENT OFFICE",
+        "Abbr": "CITY SOCIAL WELFARE & DEVELOPMENT OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00017",
+        "Descriptions": "CITY TREASURER`S OFFICE",
+        "Abbr": "CITY TREASURER`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00018",
+        "Descriptions": "CITY GENERAL SERVICES OFFICE",
+        "Abbr": "CITY GENERAL SERVICES OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00019",
+        "Descriptions": "CITY VICE MAYOR`S OFFICE (SP LEGISLATIVE)",
+        "Abbr": "SP LEGISLATIVE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00020",
+        "Descriptions": "CITY VICE MAYOR`S OFFICE (SP SECRETARIAT OFFICE)",
+        "Abbr": "SP SECRETARIAT",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00022",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMINISTRATIVE",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMINISTRATIVE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00023",
+        "Descriptions": "CMO - HRM",
+        "Abbr": "CMO - HRM",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00024",
+        "Descriptions": "CITY MAYOR`S OFFICE - COMMUNITY AFFAIRS SERVICES",
+        "Abbr": "CITY MAYOR`S OFFICE - COMMUNITY AFFAIRS SERVICES",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00025",
+        "Descriptions": "CITY MAYOR`S OFFICE - SANITATION SECTION",
+        "Abbr": "CITY MAYOR`S OFFICE - SANITATION SECTION",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00026",
+        "Descriptions": "CITY MAYOR`S OFFICE - CIVIL SECURITY UNIT SERVICES",
+        "Abbr": "CITY MAYOR`S OFFICE - CIVIL SECURITY UNIT SERVICES",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00027",
+        "Descriptions": "CITY MAYOR`S OFFICE - TOURISM OFFICE",
+        "Abbr": "CITY MAYOR`S OFFICE - TOURISM OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00028",
+        "Descriptions": "CITY VICE MAYOR`S OFFICE",
+        "Abbr": "CITY VICE MAYOR`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00029",
+        "Descriptions": "CITY MAYOR`S OFFICE - EXECUTIVE",
+        "Abbr": "CITY MAYOR`S OFFICE - EXECUTIVE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00035",
+        "Descriptions": "CITY MAYOR`S OFFICE - PNP TRAFFIC ENFORCEMENT - CPOC",
+        "Abbr": "CITY MAYOR`S OFFICE - PNP TRAFFIC ENFORCEMENT - CPOC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00036",
+        "Descriptions": "CITY MAYOR`S OFFICE - HEALTH AND SANITATION SERVICES",
+        "Abbr": "CITY MAYOR`S OFFICE - HEALTH AND SANITATION SERVICES",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00037",
+        "Descriptions": "CITY TRIAL COURT",
+        "Abbr": "CITY TRIAL COURT",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00038",
+        "Descriptions": "CITY PROSECUTOR OFFICE",
+        "Abbr": "CITY PROSECUTOR OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00039",
+        "Descriptions": "CITY MAYOR`S OFFICE - PUBLIC INFORMATION SERVICES",
+        "Abbr": "CMO-PIS",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00040",
+        "Descriptions": "CITY TOURISM OFFICE",
+        "Abbr": "CITY TOURISM OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00042",
+        "Descriptions": "CITY HEALTH OFFICE - UNIT 1",
+        "Abbr": "CITY HEALTH OFFICE - UNIT 1",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00043",
+        "Descriptions": "CITY HEALTH OFFICE - UNIT 2",
+        "Abbr": "CITY HEALTH OFFICE - UNIT 2",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00044",
+        "Descriptions": "CITY MAYOR`S OFFICE - BUSINESS PERMIT & LIC. SEC.",
+        "Abbr": "CITY MAYOR`S OFFICE - BUSINESS PERMIT & LIC. SEC.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00045",
+        "Descriptions": "CITY MAYOR`S OFFICE",
+        "Abbr": "CITY MAYOR`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00046",
+        "Descriptions": "CITY INVESTMENT & PROMOTION OFFICE",
+        "Abbr": "CITY INVESTMENT & PROMOTION OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00047",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (BAC)",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (BAC)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00053",
+        "Descriptions": "MAYOR`S OFFICE",
+        "Abbr": "MAYOR`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00054",
+        "Descriptions": "CITY ECONOMIC ENTERPRISES OFFICE - TERMINAL",
+        "Abbr": "CITY ECONOMIC ENTERPRISES OFFICE - TERMINAL",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00055",
+        "Descriptions": "CITY ECONOMIC ENTERPRISES OFFICE - PUBLIC MARKET",
+        "Abbr": "CITY ECONOMIC ENTERPRISES OFFICE - PUBLIC MARKET",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00056",
+        "Descriptions": "CITY ECONOMIC ENTERPRISES OFFICE - TLAC",
+        "Abbr": "CITY ECONOMIC ENTERPRISES OFFICE - TLAC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00057",
+        "Descriptions": "CITY ECONOMIC ENTERPRISES OFFICE - SLAUGHTERHOUSE",
+        "Abbr": "CITY ECONOMIC ENTERPRISES OFFICE - SLAUGHTERHOUSE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00058",
+        "Descriptions": "CITY MAYOR`S OFFICE - CENRO",
+        "Abbr": "CITY MAYOR`S OFFICE - CENRO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00059",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (COMELEC)",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (COMELEC)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00060",
+        "Descriptions": "MO - HRMO",
+        "Abbr": "MO - HRMO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00062",
+        "Descriptions": "CHRMO",
+        "Abbr": "CHRMO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00065",
+        "Descriptions": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (IT)",
+        "Abbr": "CITY MAYOR`S OFFICE - ADMINISTRATIVE (IT)",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00066",
+        "Descriptions": "DEPARTMENT OF INTERIOR AND LOCAL GOVERNMENT",
+        "Abbr": "DEPARTMENT OF INTERIOR AND LOCAL GOVERNMENT",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00067",
+        "Descriptions": "SP SECRETARIAT",
+        "Abbr": "SP SECRETARIAT",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00068",
+        "Descriptions": "CMO - CAS",
+        "Abbr": "CMO - CAS",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00070",
+        "Descriptions": "RHU - TAGUM",
+        "Abbr": "RHU - TAGUM",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00072",
+        "Descriptions": "CHO I",
+        "Abbr": "CHO I",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00073",
+        "Descriptions": "SB LEG.",
+        "Abbr": "SB LEG.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00074",
+        "Descriptions": "SP LEG.",
+        "Abbr": "SP LEG.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00075",
+        "Descriptions": "MUNICIPAL TREASURER`S OFFICE",
+        "Abbr": "MUNICIPAL TREASURER`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00078",
+        "Descriptions": "MUNICIPAL ENGINEER OFFICE",
+        "Abbr": "MUNICIPAL ENGINEER OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00079",
+        "Descriptions": "MHU II",
+        "Abbr": "MHU II",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00084",
+        "Descriptions": "DSWD",
+        "Abbr": "DSWD",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00090",
+        "Descriptions": "RHO II",
+        "Abbr": "RHO II",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00091",
+        "Descriptions": "CHO II",
+        "Abbr": "CHO II",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00094",
+        "Descriptions": "SB - SECRETARIAT",
+        "Abbr": "SB - SECRETARIAT",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00101",
+        "Descriptions": "MO - CAO",
+        "Abbr": "MO - CAO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00102",
+        "Descriptions": "MUNICIPAL ATTORNEY`S OFFICE",
+        "Abbr": "MUNICIPAL ATTORNEY`S OFFICE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00103",
+        "Descriptions": "MO - LICENSE",
+        "Abbr": "MO - LICENSE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00104",
+        "Descriptions": "MO - SANITATION",
+        "Abbr": "MO - SANITATION",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00113",
+        "Descriptions": "RHU I - TAGUM",
+        "Abbr": "RHU I - TAGUM",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00116",
+        "Descriptions": "D A",
+        "Abbr": "D A",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00117",
+        "Descriptions": "MAO",
+        "Abbr": "MAO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00124",
+        "Descriptions": "MHO I",
+        "Abbr": "MHO I",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00126",
+        "Descriptions": "MPDO",
+        "Abbr": "MPDO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00127",
+        "Descriptions": "CTO - CASH SEC.",
+        "Abbr": "CTO - CASH SEC.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00131",
+        "Descriptions": "SBS",
+        "Abbr": "SBS",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00132",
+        "Descriptions": "MTO-PROP.",
+        "Abbr": "MTO-PROP.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00133",
+        "Descriptions": "MO - ECO. ENT.",
+        "Abbr": "MO - ECO. ENT.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00134",
+        "Descriptions": "MASSO",
+        "Abbr": "MASSO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00135",
+        "Descriptions": "CASSO",
+        "Abbr": "CASSO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00136",
+        "Descriptions": "CGSO",
+        "Abbr": "CGSO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00138",
+        "Descriptions": "CHO",
+        "Abbr": "CHO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00139",
+        "Descriptions": "MTO",
+        "Abbr": "MTO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00142",
+        "Descriptions": "PTO",
+        "Abbr": "PTO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00143",
+        "Descriptions": "CEEO",
+        "Abbr": "CEEO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00145",
+        "Descriptions": "CEO - TASK FORCE",
+        "Abbr": "CEO - TASK FORCE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00146",
+        "Descriptions": "CMO",
+        "Abbr": "CMO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00147",
+        "Descriptions": "LCRO",
+        "Abbr": "LCRO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00148",
+        "Descriptions": "CCRO",
+        "Abbr": "CCRO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00149",
+        "Descriptions": "CACCO",
+        "Abbr": "CACCO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00150",
+        "Descriptions": "M. E. O.",
+        "Abbr": "M. E. O.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00152",
+        "Descriptions": "MDS-MAYOR",
+        "Abbr": "MDS-MAYOR",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00154",
+        "Descriptions": "C. E. O.",
+        "Abbr": "C. E. O.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00155",
+        "Descriptions": "CSWDO",
+        "Abbr": "CSWDO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00157",
+        "Descriptions": "M. O.",
+        "Abbr": "M. O.",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00158",
+        "Descriptions": "CMO - CPOC",
+        "Abbr": "CMO - CPOC",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00159",
+        "Descriptions": "MO-MPDS",
+        "Abbr": "MO-MPDS",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00160",
+        "Descriptions": "C.R.O",
+        "Abbr": "C.R.O",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00161",
+        "Descriptions": "MHO II",
+        "Abbr": "MHO II",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00162",
+        "Descriptions": "PROJ. - QUIRT`E I",
+        "Abbr": "PROJ. - QUIRT`E I",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00163",
+        "Descriptions": "MUN. DEV`T. SERVICES",
+        "Abbr": "MUN. DEV`T. SERVICES",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00164",
+        "Descriptions": "MUN. SECRETARY & COUNCIL",
+        "Abbr": "MUN. SECRETARY & COUNCIL",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00165",
+        "Descriptions": "CMO - INFORMATION",
+        "Abbr": "CMO - PID",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00166",
+        "Descriptions": "CMO - SANITATION",
+        "Abbr": "CMO - SANITATION",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00169",
+        "Descriptions": "CMO - LICENSE",
+        "Abbr": "CMO - LICENSE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00174",
+        "Descriptions": "CAGRO",
+        "Abbr": "CAGRO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00175",
+        "Descriptions": "CMO - EXECUTIVE",
+        "Abbr": "CMO - EXECUTIVE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00185",
+        "Descriptions": "MVMO",
+        "Abbr": "MVMO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00186",
+        "Descriptions": "MACCO",
+        "Abbr": "MACCO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00187",
+        "Descriptions": "MBO",
+        "Abbr": "MBO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00188",
+        "Descriptions": "CBO",
+        "Abbr": "CBO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00189",
+        "Descriptions": "MO-CSU",
+        "Abbr": "MO-CSU",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00190",
+        "Descriptions": "CMO-CSU",
+        "Abbr": "CMO-CSU",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00194",
+        "Descriptions": "MLO",
+        "Abbr": "MLO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00196",
+        "Descriptions": "CTO",
+        "Abbr": "CTO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "00197",
+        "Descriptions": "CPDO",
+        "Abbr": "CPDO",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08811",
+        "Descriptions": "INFORMATION OFFICER III",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08814",
+        "Descriptions": "MARKET SECTION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08821",
+        "Descriptions": "OFFICE OF THE CITY ASSESSOR",
+        "Abbr": "CASSO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08822",
+        "Descriptions": "OFFICE OF THE CITY ENGINEER",
+        "Abbr": "CEO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08835",
+        "Descriptions": "OFFICE OF THE CITY HUMAN RESOURCE MANAGEMENT OFFICER",
+        "Abbr": "CHRMO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08836",
+        "Descriptions": "OFFICE OF THE CITY ECONOMIC ENTERPRISES MANAGER",
+        "Abbr": "CEEO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08837",
+        "Descriptions": "OFFICE OF THE CITY TREASURER",
+        "Abbr": "CTO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08838",
+        "Descriptions": "OFFICE OF THE CITY HEALTH OFFICER",
+        "Abbr": "CHO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08839",
+        "Descriptions": "OFFICE OF THE CITY ADMINISTRATOR",
+        "Abbr": "OFFICE OF THE CITY ADMINISTRATOR",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08840",
+        "Descriptions": "OFFICE OF THE CITY VICE MAYOR",
+        "Abbr": "CVMO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08841",
+        "Descriptions": "QUEDANCOR",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08842",
+        "Descriptions": "PNP",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08843",
+        "Descriptions": "BARANGAY VISAYAN VILLAGE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08844",
+        "Descriptions": "CITY ENGINEER`S OFFICE - EIMD",
+        "Abbr": "CEO - EIMD",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08845",
+        "Descriptions": "DTI - DDN",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08846",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - EXECUTIVE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08847",
+        "Descriptions": "OFFICE OF THE CITY VICE MAYOR (SP LEGISLATIVE)",
+        "Abbr": "SP LEGISLATIVE",
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08848",
+        "Descriptions": "OFFICE OF THE CITY ECONOMIC ENTERPRISES MANAGER - ADMINISTRATIVE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08852",
+        "Descriptions": "OFFICE OF THE CITY ECONOMIC ENTERPRISES MANAGER - TERMINAL",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08856",
+        "Descriptions": "OFFICE OF THE CITY ENGINEER - MOTORPOOL DIVISION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08865",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - DEPED",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08866",
+        "Descriptions": "DNPH",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08868",
+        "Descriptions": "PROVINCIAL DISTRICT HOSPITAL, COMPOSTELA VALLEY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08870",
+        "Descriptions": "PENRO, DAVAO DEL NORTE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08871",
+        "Descriptions": "OFFICE OF THE SOLICITOR GENERAL",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08872",
+        "Descriptions": "MAR",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08873",
+        "Descriptions": "USEP TAGUM - MABINI",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08874",
+        "Descriptions": "OFFICE OF THE CITY HISTORICAL AND CULTURAL CENTER MANAGER",
+        "Abbr": "CHCCO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08875",
+        "Descriptions": "DAVAO REGIONAL HOSPITAL",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08876",
+        "Descriptions": "OFFICE OF THE SECRETARY (DTTB) - DOH",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08877",
+        "Descriptions": "TAGOLOAN, LDN",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08878",
+        "Descriptions": "O.P - DAVAO CITY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08880",
+        "Descriptions": "PHILIPPINE SPORTS COMMISSION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08881",
+        "Descriptions": "RHU - SAN VICENTE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08882",
+        "Descriptions": "DEPARTMENT OF HEALTH",
+        "Abbr": "DOH",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08883",
+        "Descriptions": "PHILIPPINE ARMY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08884",
+        "Descriptions": "RIZAL MEMORIAL COLLEGE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08885",
+        "Descriptions": "THE RESOURCE ROOM CLINIC",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08886",
+        "Descriptions": "FLORDELIZ MEDICAL CLINIC AND HOSPITAL",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08887",
+        "Descriptions": "PGO - DAVAO DE ORO",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08892",
+        "Descriptions": "HIJO PLANTATION INC",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08895",
+        "Descriptions": "MERCURY DRUG CORPORATION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08897",
+        "Descriptions": "BARANGAY MAGUGPO NORTH",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08901",
+        "Descriptions": "CMO - DETAILED AT NATIONAL LINE AGENCIES",
+        "Abbr": "CMO - DETAILED AT NATIONAL LINE AGENCIES",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08902",
+        "Descriptions": "OFFICE OF THE CITY MAYOR (DETAILED AT NATIONAL LINE AGENCY)",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08903",
+        "Descriptions": "OFFICE OF THE CITY MAYOR (DETAILED AT NATIONAL LINE AGENCIES)",
+        "Abbr": "National Line Agencies",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08904",
+        "Descriptions": "NATIONAL COMMISSION FOR CULTURE AND ARTS",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08905",
+        "Descriptions": "OFFICE OF THE MUNICIPAL MAYOR - LGU CARMEN",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08906",
+        "Descriptions": "FEDERATION OF ASSOCIATION OF BRGY. CAPTAINS (FABC)",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08912",
+        "Descriptions": "VICE GOVERNOR`S OFFICE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08914",
+        "Descriptions": "REGIONAL MOBILE GROUP XI",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08915",
+        "Descriptions": "INTEGRATED NATIONAL POLICE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08917",
+        "Descriptions": "ARMED FORCES OF THE PHILIPPINES",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08920",
+        "Descriptions": "DEPARTMENT OF NATIONAL DEFENSE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08921",
+        "Descriptions": "PNP MABINI\/MACO - DAVAO DE ORO",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08922",
+        "Descriptions": "CAMP QUINTIN MERICIDO, DAVAO CITY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08925",
+        "Descriptions": "MUNICIPALITY OF MONKAYO",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08926",
+        "Descriptions": "PROVINCIAL LEGAL OFFICE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08927",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - CITY TOURISM AND INVESTMENT PROMOTIONS DIVISION",
+        "Abbr": "CMO - CITY TOURISM AND INVESTMENT PROMOTIONS DIVISION",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08934",
+        "Descriptions": "OFFICE OF THE SECRETARY TO THE SANGGUNIANG PANLUNGSOD 2024",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08935",
+        "Descriptions": "ADMINISTRATIVE AND FISCAL MANAGEMENT GROUP",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08936",
+        "Descriptions": "BUSINESS AND TAX MANAGEMENT GROUP",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08937",
+        "Descriptions": "INFORMATION AND EDUCATION DEVELOPMENT GROUP",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08938",
+        "Descriptions": "PUBLIC SAFETY AND SECURITY MANAGEMENT GROUP",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08939",
+        "Descriptions": "SPECIAL PROGRAM MANAGEMENT GROUP 1",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08940",
+        "Descriptions": "SPECIAL PROGRAM MANAGEMENT GROUP 2",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08941",
+        "Descriptions": "PROV`L GOV. OFFICE",
+        "Abbr": "PROV`L GOV. OFFICE",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08942",
+        "Descriptions": "PHILIPPINE CONSTABULARY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08943",
+        "Descriptions": "OFFICE OF THE SECRETARY TO THE SANGGUNIANG PANLUNGSOD",
+        "Abbr": "SP SECRETARIAT",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08944",
+        "Descriptions": "CEO-PROJECT",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08949",
+        "Descriptions": "CPESCDO",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08950",
+        "Descriptions": "CMO - PIS",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08956",
+        "Descriptions": "TNHS",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08960",
+        "Descriptions": "PASSO, DAVAO DEL NORTE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08961",
+        "Descriptions": "VGO, DAVAO DEL NORTE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08962",
+        "Descriptions": "PGO, DAVAO DEL NORTE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08849",
+        "Descriptions": "OFFICE OF THE CITY ECONOMIC ENTERPRISES MANAGER - CEMETERY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08850",
+        "Descriptions": "OFFICE OF THE CITY ECONOMIC ENTERPRISES MANAGER - PUBLIC MARKET",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08853",
+        "Descriptions": "OFFICE OF THE CITY ENGINEER - CONST`N AND MAINT DIVISION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08867",
+        "Descriptions": "DRH - TAGUM",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08869",
+        "Descriptions": "CVPH - MARAGUSAN, COMPOSTELA VALLEY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08879",
+        "Descriptions": "MUNICIPAL GOVERNMENT OF TAGUM",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08898",
+        "Descriptions": "ST. LORENZO RUIZ ACADEMY OF TAGUM",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08916",
+        "Descriptions": "DEPARTMENT OF EDUCATION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08945",
+        "Descriptions": "DEPARTMENT OF AGRICULTURE",
+        "Abbr": "DA-RFO XI",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08946",
+        "Descriptions": "CEO - CONSTRUCTION & MAINTENANCE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08952",
+        "Descriptions": "DEPED",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08957",
+        "Descriptions": "SBO, LGU - SAN ISIDRO, DDN",
+        "Abbr": "SBO, LGU - SAN ISIDRO, DDN",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08851",
+        "Descriptions": "OFFICE OF THE CITY ECONOMIC ENTERPRISES MANAGER - SH\/TLAC",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08854",
+        "Descriptions": "OFFICE OF THE CITY ENGINEER - EIMD",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08855",
+        "Descriptions": "OFFICE OF THE CITY ENGINEER - INDUSTRIAL PLANT DIVISION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08857",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - ADMINISTRATIVE (CAS)",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08858",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - ADMINISTRATIVE (CSS)",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08859",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - ADMINISTRATIVE (IT)",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08860",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - BUSINESS PERMITS AND LIC. DIV.",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08861",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - PUBLIC INFORMATION DIVISION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08862",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - TRAFFIC MANAGEMENT UNIT",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08863",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - ADMINISTRATIVE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08864",
+        "Descriptions": "OFFICE OF THE CITY MAYOR - ADMINISTRATIVE (DEPED)",
+        "Abbr": null,
+        "NCode": null,
+        "Active": false
+    },
+    {
+        "Codes": "08891",
+        "Descriptions": "MECHATRENDS CONTRACTOR CORP,",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08893",
+        "Descriptions": "BARANGAY MADAUM, TAGUM CITY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08894",
+        "Descriptions": "BUREAU OF FOREST AND DEVELOPMENT",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08899",
+        "Descriptions": "NATIONAL WATER RESOURCES BOARD",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08924",
+        "Descriptions": "BARANGAY PANDAPAN",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08958",
+        "Descriptions": "PEMPIO, DAVAO DEL NORTE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08959",
+        "Descriptions": "PEO, DAVAO DEL NORTE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08888",
+        "Descriptions": "N\/A",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08889",
+        "Descriptions": "TAGUM PLASTIC MADAUM",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08890",
+        "Descriptions": "BARANGAY MANKILAM, TAGUM CITY",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08896",
+        "Descriptions": "SAN ISIDRO TRUCKING",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08900",
+        "Descriptions": "BIR",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08907",
+        "Descriptions": "ABC",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08908",
+        "Descriptions": "PHILIPPINE COUNCILOR`S LEAGUE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08919",
+        "Descriptions": "BARANGAY MAGUGPO EAST",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08909",
+        "Descriptions": "SANGGUNIANG PANGLUNGSOD",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08911",
+        "Descriptions": "38IB 6TH INFANTRY DIVISION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08918",
+        "Descriptions": "BARANGAY PAGSABANGAN",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08930",
+        "Descriptions": "OFFICE OF THE CITY VICE MAYOR \/ SANGGUNIANG PANLUNGSOD",
+        "Abbr": "CVMO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08931",
+        "Descriptions": "OFFICE OF THE CITY PUBLIC EMPLOYMENT SERVICES AND CAPABILITY DEVELOPMENT OFFICER",
+        "Abbr": "CPESCDO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08932",
+        "Descriptions": "OFFICE OF THE CITY TOURISM, ARTS, CULTURE AND HERITAGE MANAGEMENT OFFICER",
+        "Abbr": "CTACHMO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08933",
+        "Descriptions": "OFFICE OF THE CITY INFORMATION AND COMMUNICATIONS TECHNOLOGY MANAGEMENT OFFICER",
+        "Abbr": "CICTMO",
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08948",
+        "Descriptions": "CPEESO",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08955",
+        "Descriptions": "CARCHO",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08910",
+        "Descriptions": "PROVINCIAL ADMINISTRATOR`S OFFICE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08913",
+        "Descriptions": "PHILIPPINE NATIONAL POLICE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08928",
+        "Descriptions": "OFFICE OF THE CITY MAYOR 2024",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08929",
+        "Descriptions": "OFFICE OF THE CITY ADMINISTRATOR 2024",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08951",
+        "Descriptions": "CEEO - SH\/TLAC",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08923",
+        "Descriptions": "CAMP CRAME",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08947",
+        "Descriptions": "CEO - MOTORPOOL DIVISION",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08953",
+        "Descriptions": "CMO - SCDPD",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    },
+    {
+        "Codes": "08954",
+        "Descriptions": "CMO - ADMINISTRATIVE",
+        "Abbr": null,
+        "NCode": null,
+        "Active": true
+    }
+]

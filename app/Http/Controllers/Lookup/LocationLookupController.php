@@ -25,9 +25,14 @@ class LocationLookupController extends Controller
     public function provinces(Request $request): JsonResponse
     {
         $regionId = $request->query('region_id');
+        $regionName = $request->query('region_name') ?? $request->query('region');
 
         $provinces = Province::query()
             ->when($regionId, fn ($query) => $query->where('region_id', $regionId))
+            ->when($regionName, fn ($query) => $query->whereHas(
+                'region',
+                fn ($q) => $q->whereRaw('LOWER(TRIM(region_name)) = ?', [mb_strtolower(trim($regionName))])
+            ))
             ->select(['province_id', 'region_id', 'province_name'])
             ->orderBy('province_name')
             ->get();
@@ -38,9 +43,19 @@ class LocationLookupController extends Controller
     public function municipalities(Request $request): JsonResponse
     {
         $provinceId = $request->query('province_id');
+        $provinceName = $request->query('province_name') ?? $request->query('province');
+        $regionName = $request->query('region_name') ?? $request->query('region');
 
         $municipalities = Municipality::query()
             ->when($provinceId, fn ($query) => $query->where('province_id', $provinceId))
+            ->when($provinceName, fn ($query) => $query->whereHas(
+                'province',
+                fn ($q) => $q->whereRaw('LOWER(TRIM(province_name)) = ?', [mb_strtolower(trim($provinceName))])
+            ))
+            ->when($regionName, fn ($query) => $query->whereHas(
+                'province.region',
+                fn ($q) => $q->whereRaw('LOWER(TRIM(region_name)) = ?', [mb_strtolower(trim($regionName))])
+            ))
             ->select(['municipality_id', 'province_id', 'municipality_name'])
             ->orderBy('municipality_name')
             ->get();
@@ -51,9 +66,19 @@ class LocationLookupController extends Controller
     public function barangays(Request $request): JsonResponse
     {
         $municipalityId = $request->query('municipality_id');
+        $municipalityName = $request->query('municipality_name') ?? $request->query('municipality');
+        $provinceName = $request->query('province_name') ?? $request->query('province');
 
         $barangays = Barangay::query()
             ->when($municipalityId, fn ($query) => $query->where('municipality_id', $municipalityId))
+            ->when($municipalityName, fn ($query) => $query->whereHas(
+                'municipality',
+                fn ($q) => $q->whereRaw('LOWER(TRIM(municipality_name)) = ?', [mb_strtolower(trim($municipalityName))])
+            ))
+            ->when($provinceName, fn ($query) => $query->whereHas(
+                'municipality.province',
+                fn ($q) => $q->whereRaw('LOWER(TRIM(province_name)) = ?', [mb_strtolower(trim($provinceName))])
+            ))
             ->select(['barangay_id', 'municipality_id', 'barangay_name'])
             ->orderBy('barangay_name')
             ->get();

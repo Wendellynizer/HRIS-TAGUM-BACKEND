@@ -74,7 +74,7 @@ class PersonalInfo extends Model
     protected function casts(): array
     {
         return [
-            'BirthDate' => 'date',
+            'BirthDate' => 'date:Y-m-d',
             'IssuedOn' => 'datetime',
             'DateAccom' => 'datetime',
         ];
@@ -148,5 +148,10 @@ class PersonalInfo extends Model
     public function remarks(): HasMany
     {
         return $this->hasMany(Remark::class, 'Controlno', 'ControlNo');
+    }
+
+    public function pwd(): HasOne
+    {
+        return $this->hasOne(PWD::class, 'Controlno', 'ControlNo');
     }
 }

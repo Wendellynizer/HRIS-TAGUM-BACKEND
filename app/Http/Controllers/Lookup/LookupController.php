@@ -45,7 +45,7 @@ class LookupController extends Controller
     public function offices(Request $request): JsonResponse
     {
         $offices = Office::query()
-            ->when($request->has('active'), fn($query) => $query->where('Active', $request->boolean('active')))
+            ->when($request->has('active'), fn ($query) => $query->where('Active', $request->boolean('active')))
             ->select(['PMID', 'Codes', 'Descriptions', 'Abbr', 'NCode', 'Active'])
             ->orderBy('Descriptions')
             ->get();

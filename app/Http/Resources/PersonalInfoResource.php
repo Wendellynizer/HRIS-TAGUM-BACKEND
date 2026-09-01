@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\CitizenshipStatus;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -16,12 +17,13 @@ class PersonalInfoResource extends JsonResource
             // xPersonal
             'pmid' => $this->PMID,
             'control_no' => $this->ControlNo,
-            'spouse_surname' => $this->Surname,
+            'surname' => $this->Surname,
             'firstname' => $this->Firstname,
             'middlename' => $this->Middlename,
             'sex' => $this->Sex,
             'civil_status' => $this->CivilStatus,
             'maidenname' => $this->MaidenName,
+            'spouse_surname' => $this->SpouseName,
             'spouse_name' => $this->SpouseName,
             'spouse_occupation' => $this->Occupation,
             'tin_no' => $this->TINNo,
@@ -31,7 +33,7 @@ class PersonalInfoResource extends JsonResource
             'phealth_no' => $this->PHEALTHNo,
             'citizenship' => $this->Citizenship,
             'religion' => $this->Religion,
-            'birthdate' => $this->BirthDate,
+            'birthdate' => $this->BirthDate->format('Y-m-d'),
             'birth_place' => $this->BirthPlace,
             'heights' => $this->Heights,
             'weights' => $this->Weights,
@@ -113,7 +115,7 @@ class PersonalInfoResource extends JsonResource
                         'countrydetails' => $this->personalInfoAdditional->countrydetails,
                         'date_filed' => $this->personalInfoAdditional->datefiled,
                         'gender' => $this->personalInfoAdditional->gender,
-                        'citizenship_status' => $this->personalInfoAdditional->citizenshipStatus,
+                        'citizenship_status' => CitizenshipStatus::tryFromValue($this->personalInfoAdditional->citizenshipStatus)?->value,
                         'birth_country' => $this->personalInfoAdditional->birthcountry,
                     ]
                     : null
@@ -136,7 +138,7 @@ class PersonalInfoResource extends JsonResource
                     'pmid' => $education->PMID,
                     'education' => $education->Education,
                     'school' => $education->School,
-                    'codes' => $education->Codes,
+                    'code' => $education->Codes,
                     'degree' => $education->Degree,
                     'num_units' => $education->NumUnits,
                     'year_level' => $education->YearLevel,
@@ -152,7 +154,7 @@ class PersonalInfoResource extends JsonResource
                 'civilServices',
                 fn() => $this->civilServices->map(fn($item) => [
                     'pmid' => $item->PMID,
-                    'codes' => $item->Codes,
+                    'code' => $item->Codes,
                     'service' => $item->CivilServe,
                     'dates' => $item->Dates,
                     'rates' => $item->Rates,
@@ -242,6 +244,23 @@ class PersonalInfoResource extends JsonResource
                     'date_to' => $item->DateTo,
                     'type' => $item->type,
                 ])->values()
+            ),
+
+            // xPWD
+            'pwd' => $this->whenLoaded(
+                'pwd',
+                fn() => $this->pwd
+                    ? [
+                        'id' => $this->pwd->ID,
+                        'chronic' => $this->pwd->chronic,
+                        'psychosocial' => $this->pwd->Psychosocial,
+                        'orthopedic' => $this->pwd->Orthopedic,
+                        'communication' => $this->pwd->Communication,
+                        'learning' => $this->pwd->Learning,
+                        'mental' => $this->pwd->Mental,
+                        'visual' => $this->pwd->Visual,
+                    ]
+                    : null
             ),
         ];
     }

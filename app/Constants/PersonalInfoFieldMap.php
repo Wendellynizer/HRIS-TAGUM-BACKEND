@@ -108,6 +108,19 @@ final class PersonalInfoFieldMap
     ];
 
     /**
+     * xPWD fields map (request key => DB column).
+     */
+    public const PWD_MAP = [
+        'chronic' => 'chronic',
+        'psychosocial' => 'Psychosocial',
+        'orthopedic' => 'Orthopedic',
+        'communication' => 'Communication',
+        'learning' => 'Learning',
+        'mental' => 'Mental',
+        'visual' => 'Visual',
+    ];
+
+    /**
      * HasMany relations configuration, mapping keys, primary keys, and relation method names.
      *
      * @var array<string, array{relation: string, pk: string, fields: array<string, string>}>

@@ -26,6 +26,7 @@ class UpdatePersonalInfoRequest extends FormRequest
         return [
             ...$this->personalRules(),
             ...$this->personalAdditionalRules(),
+            ...$this->pwdRules(),
             ...$this->childrenRules(),
             ...$this->educationRules(),
             ...$this->civilServiceRules(),
@@ -36,6 +37,21 @@ class UpdatePersonalInfoRequest extends FormRequest
             ...$this->referencesRules(),
             ...$this->skillsRules(),
             ...$this->trainingRules(),
+        ];
+    }
+
+    private function pwdRules(): array
+    {
+        return [
+            // * xPWD
+            'pwd' => ['sometimes', 'nullable'],
+            'pwd.chronic' => ['sometimes', 'required', 'in:0,1'],
+            'pwd.psychosocial' => ['sometimes', 'required', 'in:0,1'],
+            'pwd.orthopedic' => ['sometimes', 'required', 'in:0,1'],
+            'pwd.communication' => ['sometimes', 'required', 'in:0,1'],
+            'pwd.learning' => ['sometimes', 'required', 'in:0,1'],
+            'pwd.mental' => ['sometimes', 'required', 'in:0,1'],
+            'pwd.visual' => ['sometimes', 'required', 'in:0,1'],
         ];
     }
 

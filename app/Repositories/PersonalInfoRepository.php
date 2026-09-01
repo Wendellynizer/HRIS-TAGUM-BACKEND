@@ -135,6 +135,11 @@ class PersonalInfoRepository
         return (bool) $personalInfo->delete();
     }
 
+    public function updatePhoto(PersonalInfo $personalInfo, ?string $photo_path): bool
+    {
+        return (bool) $personalInfo->update(['Pics' => $photo_path]);
+    }
+
     /**
      * Sync HasMany relation: create new rows, update existing, delete removed.
      *

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/api/pds.php';
@@ -23,3 +24,13 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::get('/me', [AuthController::class, 'me'])
     ->middleware('auth:sanctum')
     ->name('me');
+
+Route::post('/test-file-upload', function (Request $request) {
+    $file = $request->file('file');
+    dd($file);
+    $file->store('uploads');
+
+    return response()->json([
+        'message' => 'File uploaded successfully',
+    ]);
+});

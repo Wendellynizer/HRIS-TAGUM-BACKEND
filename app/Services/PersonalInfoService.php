@@ -5,7 +5,9 @@ namespace App\Services;
 use App\Mappers\PersonalInfoMapper;
 use App\Models\PersonalInfo;
 use App\Repositories\PersonalInfoRepository;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class PersonalInfoService
 {
@@ -39,9 +41,17 @@ class PersonalInfoService
     public function update(PersonalInfo $personalInfo, array $data): PersonalInfo
     {
         return DB::transaction(function () use ($personalInfo, $data): PersonalInfo {
+            $personalData = $this->mapper->mapPersonalInfoForUpdate($data);
+
+            if (array_key_exists('Pics', $personalData) && $personalData['Pics'] === null) {
+                if ($personalInfo->Pics && Storage::disk('public')->exists($personalInfo->Pics)) {
+                    Storage::disk('public')->delete($personalInfo->Pics);
+                }
+            }
+
             return $this->repository->update(
                 $personalInfo,
-                $this->mapper->mapPersonalInfoForUpdate($data),
+                $personalData,
                 $this->mapper->mapRelatedDataForUpdate($data)
             );
         });
@@ -53,8 +63,37 @@ class PersonalInfoService
     public function delete(PersonalInfo $personalInfo): bool
     {
         return DB::transaction(function () use ($personalInfo): bool {
+            if ($personalInfo->Pics && Storage::disk('public')->exists($personalInfo->Pics)) {
+                Storage::disk('public')->delete($personalInfo->Pics);
+            }
+
             return $this->repository->delete($personalInfo);
         });
+    }
+
+    public function uploadPhoto(PersonalInfo $personalInfo, UploadedFile $file): PersonalInfo
+    {
+        // Delete old if exists
+        if ($personalInfo->Pics && Storage::disk('public')->exists($personalInfo->Pics)) {
+            Storage::disk('public')->delete($personalInfo->Pics);
+        }
+
+        $path = $file->store('pds-profile-photo', 'public');
+
+        $this->repository->updatePhoto($personalInfo, $path);
+
+        return $personalInfo->fresh();
+    }
+
+    public function deletePhoto(PersonalInfo $personalInfo): PersonalInfo
+    {
+        if ($personalInfo->Pics && Storage::disk('public')->exists($personalInfo->Pics)) {
+            Storage::disk('public')->delete($personalInfo->Pics);
+        }
+
+        $this->repository->updatePhoto($personalInfo, null);
+
+        return $personalInfo->fresh();
     }
 
     /**

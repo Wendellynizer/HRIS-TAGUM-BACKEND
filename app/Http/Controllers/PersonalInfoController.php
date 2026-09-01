@@ -48,6 +48,7 @@ class PersonalInfoController extends Controller
     {
         $data = $personalInfo->load([
             'personalInfoAdditional',
+            'pwd',
             'children',
             'educations',
             'civilServices',

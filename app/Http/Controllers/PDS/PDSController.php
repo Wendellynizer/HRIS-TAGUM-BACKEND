@@ -22,6 +22,7 @@ class PDSController extends Controller
                 'Firstname as firstname',
                 'Middlename as middlename',
             ])
+            ->orderBy('Surname', 'asc')
             ->paginate(Constants::RECORDS_PER_PAGE);
 
         return response()->json($personalInfo);

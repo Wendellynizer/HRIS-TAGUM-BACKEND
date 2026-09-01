@@ -23,6 +23,10 @@ class PersonalInfoRepository
             $personalInfo->personalInfoAdditional()->create($relatedData['personal_addt']);
         }
 
+        if (! empty($relatedData['pwd'])) {
+            $personalInfo->pwd()->create($relatedData['pwd']);
+        }
+
         foreach (PersonalInfoFieldMap::HAS_MANY_MAP as $key => $config) {
             if (! empty($relatedData[$key])) {
                 $personalInfo->{$config['relation']}()->createMany($relatedData[$key]);
@@ -31,6 +35,7 @@ class PersonalInfoRepository
 
         return $personalInfo->fresh([
             'personalInfoAdditional',
+            'pwd',
             'children',
             'educations',
             'civilServices',
@@ -67,6 +72,18 @@ class PersonalInfoRepository
             );
         }
 
+        $isPwdNo = isset($relatedData['personal_addt']['PWD'])
+            && strtoupper((string) $relatedData['personal_addt']['PWD']) === 'NO';
+
+        if ($isPwdNo || (array_key_exists('pwd', $relatedData) && empty($relatedData['pwd']))) {
+            $personalInfo->pwd()->delete();
+        } elseif (! empty($relatedData['pwd'])) {
+            $personalInfo->pwd()->updateOrCreate(
+                ['Controlno' => $personalInfo->ControlNo],
+                $relatedData['pwd']
+            );
+        }
+
         // if (! empty($relatedData['personal_addt'])) {
         //     $personalInfo->personalInfoAdditional()->update($relatedData['personal_addt']);
         // }
@@ -84,6 +101,7 @@ class PersonalInfoRepository
 
         return $personalInfo->fresh([
             'personalInfoAdditional',
+            'pwd',
             'children',
             'educations',
             'civilServices',
@@ -108,6 +126,7 @@ class PersonalInfoRepository
         // }
 
         $personalInfo->personalInfoAdditional()->delete();
+        $personalInfo->pwd()->delete();
 
         foreach (PersonalInfoFieldMap::HAS_MANY_MAP as $config) {
             $personalInfo->{$config['relation']}()->delete();

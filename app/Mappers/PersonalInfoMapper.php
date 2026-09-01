@@ -45,6 +45,9 @@ class PersonalInfoMapper
             'personal_addt' => ! empty($data['personal_addt'])
                 ? $this->mapFields($data['personal_addt'], PersonalInfoFieldMap::PERSONAL_ADDT_MAP)
                 : [],
+            'pwd' => ! empty($data['pwd']) && is_array($data['pwd'])
+                ? $this->mapFields($data['pwd'], PersonalInfoFieldMap::PWD_MAP)
+                : [],
             'children' => ! empty($data['children'])
                 ? $this->mapList($data['children'], $hasMany['children']['fields'])
                 : [],
@@ -92,6 +95,12 @@ class PersonalInfoMapper
             $result['personal_addt'] = $this->mapFieldsForUpdate($data['personal_addt'], PersonalInfoFieldMap::PERSONAL_ADDT_MAP);
         }
 
+        if (array_key_exists('pwd', $data)) {
+            $result['pwd'] = is_array($data['pwd']) && ! empty($data['pwd'])
+                ? $this->mapFieldsForUpdate($data['pwd'], PersonalInfoFieldMap::PWD_MAP)
+                : null;
+        }
+
         foreach (PersonalInfoFieldMap::HAS_MANY_MAP as $relationKey => $config) {
             $inputKey = $relationKey === 'skills' && array_key_exists('skills_list', $data) ? 'skills_list' : $relationKey;
 
@@ -135,7 +144,7 @@ class PersonalInfoMapper
     }
 
     /**
-     * Map a list of associative arrays for store.
+     * Map a list of ass    iative arrays for store.
      *
      * @param  array<int, array<string, mixed>>  $items
      * @param  array<string, string>  $fieldMap

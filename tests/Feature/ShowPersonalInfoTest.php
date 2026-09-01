@@ -78,9 +78,10 @@ test('show returns all relations except personalDiversity and runs efficiently',
     expect($data['surname'])->toBe('EfficiencySurname');
     expect($data['firstname'])->toBe('EfficiencyFirstname');
 
-    // 2. Verify all 11 relations are present
+    // 2. Verify all 12 relations are present
     expect($data)->toHaveKeys([
         'personal_addt',
+        'pwd',
         'children',
         'education',
         'civil_service',
@@ -110,9 +111,9 @@ test('show returns all relations except personalDiversity and runs efficiently',
     expect($data)->not->toHaveKey('personalDiversity');
 
     // 4. Query Efficiency Assertion:
-    // Exactly 12 queries: 1 (Route Model Binding xPersonal) + 11 (Eager loaded child tables)
+    // Exactly 13 queries: 1 (Route Model Binding xPersonal) + 12 (Eager loaded child tables)
     // No N+1 queries
-    expect($queries)->toHaveCount(12);
+    expect($queries)->toHaveCount(13);
 
     // 5. Verify duration is fast (< 200ms in testing environment)
     expect($durationMs)->toBeLessThan(200);

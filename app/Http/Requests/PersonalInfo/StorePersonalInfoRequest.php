@@ -6,7 +6,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class   StorePersonalInfoRequest extends FormRequest
+class StorePersonalInfoRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -54,7 +54,7 @@ class   StorePersonalInfoRequest extends FormRequest
             // 'skills' => ['nullable', 'string'], leave blank
             // 'qualifications' => ['nullable', 'string'], leave blank
 
-            'q1' => ['required', Rule::in(['YES', 'NO'])],
+            'q1' => ['required', Rule::in(['YES', 'NO']), 'in:YES,NO'],
             'q11' => ['required', Rule::in(['YES', 'NO'])],
             'q2' => ['required', Rule::in(['YES', 'NO'])],
             'q22' => ['required', Rule::in(['YES', 'NO'])],
@@ -204,6 +204,16 @@ class   StorePersonalInfoRequest extends FormRequest
             'trainings.*.date_from' => ['required', 'date'],
             'trainings.*.date_to' => ['required', 'date', 'after_or_equal:date_from'],
             'trainings.*.type' => ['nullable', 'string', 'max:100'],
+
+            // * xPWD
+            'pwd' => ['nullable'],
+            'pwd.chronic' => ['required', 'in:0,1'],
+            'pwd.psychosocial' => ['required', 'in:0,1'],
+            'pwd.orthopedic' => ['required', 'in:0,1'],
+            'pwd.communication' => ['required', 'in:0,1'],
+            'pwd.learning' => ['required', 'in:0,1'],
+            'pwd.mental' => ['required', 'in:0,1'],
+            'pwd.visual' => ['required', 'in:0,1'],
         ];
     }
 }

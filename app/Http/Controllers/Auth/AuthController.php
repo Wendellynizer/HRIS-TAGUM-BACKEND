@@ -22,6 +22,7 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request)
     {
+        // * use username/password
         $credentials = $request->validated();
         $remember = $request->boolean('remember');
 

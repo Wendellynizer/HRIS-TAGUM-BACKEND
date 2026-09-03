@@ -1,5 +1,9 @@
 <?php
 
+/**
+ * Handles invdividual service record 
+ */
+
 namespace App\Http\Controllers\ServiceRecord;
 
 use App\Http\Controllers\Controller;

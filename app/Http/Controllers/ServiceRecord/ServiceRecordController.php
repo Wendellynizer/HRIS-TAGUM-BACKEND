@@ -46,8 +46,6 @@ class ServiceRecordController extends Controller
                 return $item;
             });
 
-        dd($employees);
-
         return response()->json($employees);
     }
 

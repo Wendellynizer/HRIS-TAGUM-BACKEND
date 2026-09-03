@@ -37,6 +37,7 @@ class PersonalInfoAdditional extends Model
         'Rbarangay',
         'Rcity',
         'Rprovince',
+        'Rregion',
         'Rzip',
         'Pregion',
         'Phouse',

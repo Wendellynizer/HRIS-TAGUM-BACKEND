@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -153,5 +154,77 @@ class PersonalInfo extends Model
     public function pwd(): HasOne
     {
         return $this->hasOne(PWD::class, 'Controlno', 'ControlNo');
+    }
+
+    public function scopeSearch(Builder $query, ?string $search): Builder
+    {
+        $search = trim((string) $search);
+
+        if ($search === '') {
+            return $query;
+        }
+
+        $terms = array_filter(
+            array_map(
+                fn ($term) => trim($term, ",. \t\n\r\0\x0B"),
+                preg_split('/[\s,]+/', $search) ?: []
+            )
+        );
+
+        return $query->where(function (Builder $builder) use ($terms) {
+            foreach ($terms as $term) {
+                $builder->where(function (Builder $t) use ($term) {
+                    $t->where('ControlNo', 'like', "{$term}%")
+                        ->orWhere('Surname', 'like', "{$term}%")
+                        ->orWhere('Firstname', 'like', "{$term}%")
+                        ->orWhere('Middlename', 'like', "{$term}%");
+                });
+            }
+        });
+    }
+
+    public function scopeControlNo(Builder $query, ?string $controlNo): Builder
+    {
+        $controlNo = trim((string) $controlNo);
+
+        if ($controlNo === '') {
+            return $query;
+        }
+
+        return $query->where('ControlNo', 'like', "{$controlNo}%");
+    }
+
+    public function scopeSurname(Builder $query, ?string $surname): Builder
+    {
+        $surname = trim((string) $surname);
+
+        if ($surname === '') {
+            return $query;
+        }
+
+        return $query->where('Surname', 'like', "{$surname}%");
+    }
+
+    public function scopeFirstname(Builder $query, ?string $firstname): Builder
+    {
+        $firstname = trim((string) $firstname);
+
+        if ($firstname === '') {
+            return $query;
+        }
+
+        return $query->where('Firstname', 'like', "{$firstname}%");
+    }
+
+    /**
+     * @param  array{search?: ?string, control_no?: ?string, surname?: ?string, firstname?: ?string}  $filters
+     */
+    public function scopeFilter(Builder $query, array $filters): Builder
+    {
+        return $query
+            ->when($filters['search'] ?? null, fn (Builder $q, $search) => $q->search($search))
+            ->when($filters['control_no'] ?? null, fn (Builder $q, $controlNo) => $q->controlNo($controlNo))
+            ->when($filters['surname'] ?? null, fn (Builder $q, $surname) => $q->surname($surname))
+            ->when($filters['firstname'] ?? null, fn (Builder $q, $firstname) => $q->firstname($firstname));
     }
 }

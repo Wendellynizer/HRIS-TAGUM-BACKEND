@@ -1,15 +1,15 @@
 <?php
 
-use App\Http\Controllers\Lookup\LocationLookupController;
+use App\Http\Controllers\Lookup\AddressLookupController;
 use App\Http\Controllers\Lookup\LookupController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('lookups')->group(function () {
     // Geographic lookups
-    Route::get('/regions', [LocationLookupController::class, 'regions'])->name('lookups.regions');
-    Route::get('/provinces', [LocationLookupController::class, 'provinces'])->name('lookups.provinces');
-    Route::get('/municipalities', [LocationLookupController::class, 'municipalities'])->name('lookups.municipalities');
-    Route::get('/barangays', [LocationLookupController::class, 'barangays'])->name('lookups.barangays');
+    Route::get('/regions', [AddressLookupController::class, 'regions'])->name('lookups.regions');
+    Route::get('/provinces', [AddressLookupController::class, 'provinces'])->name('lookups.provinces');
+    Route::get('/municipalities', [AddressLookupController::class, 'municipalities'])->name('lookups.municipalities');
+    Route::get('/barangays', [AddressLookupController::class, 'barangays'])->name('lookups.barangays');
 
     // Reference table lookups
     Route::get('/branches', [LookupController::class, 'branches'])->name('lookups.branches');

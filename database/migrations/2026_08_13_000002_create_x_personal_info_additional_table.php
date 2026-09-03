@@ -34,6 +34,7 @@ return new class extends Migration
             $table->string('Rbarangay')->nullable();
             $table->string('Rcity')->nullable();
             $table->string('Rprovince')->nullable();
+            $table->string('Rregion')->nullable();
             $table->string('Rzip')->nullable();
             $table->string('Pregion')->nullable();
             $table->string('Phouse')->nullable();

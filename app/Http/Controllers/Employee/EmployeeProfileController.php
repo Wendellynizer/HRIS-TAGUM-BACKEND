@@ -5,26 +5,48 @@ namespace App\Http\Controllers\Employee;
 use App\Constants\Constants;
 use App\Http\Controllers\Controller;
 use App\Models\PersonalInfo;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class EmployeeProfileController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request): JsonResponse
     {
+        $perPage = $request->input('perPage', Constants::RECORDS_PER_PAGE);
+
+        $sortBy = $request->input('sortBy', 'Surname');
+        $sortColumn = match (strtolower((string) $sortBy)) {
+            'control_no', 'controlno' => 'ControlNo',
+            'firstname' => 'Firstname',
+            default => 'Surname',
+        };
+
+        $sortDirection = strtolower((string) $request->input('sortDirection', 'asc'));
+        $sortDirection = in_array($sortDirection, ['asc', 'desc'], true) ? $sortDirection : 'asc';
+
         $employeeProfiles = PersonalInfo::query()
-            ->paginate(
-                Constants::RECORDS_PER_PAGE,
-                [
-                    'PMID',
-                    'ControlNo',
-                    'Surname',
-                    'Firstname',
-                    'Middlename',
-                ]
-            );
+            ->select([
+                'PMID as id',
+                'ControlNo as control_no',
+                'Surname as surname',
+                'Firstname as firstname',
+                'Middlename as middlename',
+                'Pics as profile_picture',
+            ])
+            ->filter($request->only(['search', 'control_no', 'surname', 'firstname']))
+            ->orderBy($sortColumn, $sortDirection)
+            ->paginate($perPage)
+            ->through(function ($item) {
+                $item->profile_picture = $item->profile_picture
+                    ? Storage::disk('public')->url($item->profile_picture)
+                    : null;
+
+                return $item;
+            });
 
         return response()->json($employeeProfiles);
     }

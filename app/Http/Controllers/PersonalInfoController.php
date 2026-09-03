@@ -9,24 +9,32 @@ use App\Http\Resources\PersonalInfoResource;
 use App\Models\PersonalInfo;
 use App\Services\PersonalInfoService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class PersonalInfoController extends Controller
 {
-    public function index(): JsonResponse
-    {
-        $personalInfo = PersonalInfo::query()
-            ->select([
-                'PMID as id',
-                'ControlNo as control_no',
-                'Surname as surname',
-                'Firstname as firstname',
-                'Middlename as middlename',
-            ])
-            ->paginate(Constants::RECORDS_PER_PAGE);
+    // public function index(Request $request): JsonResponse
+    // {
 
-        return response()->json($personalInfo);
-    }
+    //     $search = $request->input('search', '');
+    //     // $page = $request->input('page', 1);
+    //     $perPage = $request->input('per_page', Constants::RECORDS_PER_PAGE);
+    //     // $sortBy = $request->input('sortBy', 'ControlNo');
+    //     // $descending = $request->input('descending', false);
+
+    //     $personalInfo = PersonalInfo::query()
+    //         ->select([
+    //             'PMID as id',
+    //             'ControlNo as control_no',
+    //             'Surname as surname',
+    //             'Firstname as firstname',
+    //             'Middlename as middlename',
+    //         ])
+    //         ->paginate($perPage);
+
+    //     return response()->json($personalInfo);
+    // }
 
     public function store(
         StorePersonalInfoRequest $request,

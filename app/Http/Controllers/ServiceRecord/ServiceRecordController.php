@@ -1,5 +1,9 @@
 <?php
 
+/**
+ * Handles employee who holds service records
+ */
+
 namespace App\Http\Controllers\ServiceRecord;
 
 use App\Constants\Constants;

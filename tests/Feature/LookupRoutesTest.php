@@ -119,7 +119,7 @@ test('can retrieve reference lookups', function () {
 
     $this->getJson(route('lookups.branches'))
         ->assertOk()
-        ->assertJsonStructure(['*' => ['PMID', 'Codes', 'Descriptions']]);
+        ->assertJsonStructure(['*' => ['id', 'code', 'description']]);
 
     $this->getJson(route('lookups.civil-services'))
         ->assertOk()
@@ -135,10 +135,10 @@ test('can retrieve reference lookups', function () {
 
     $this->getJson(route('lookups.offices'))
         ->assertOk()
-        ->assertJsonStructure(['*' => ['PMID', 'Codes', 'Descriptions', 'Abbr', 'NCode', 'Active']]);
+        ->assertJsonStructure(['*' => ['id', 'code', 'description', 'abbr', 'ncode', 'active', 'divisions']]);
 
     $activeOffices = $this->getJson(route('lookups.offices', ['active' => 1]))->assertOk();
     foreach ($activeOffices->json() as $office) {
-        expect($office['Active'])->toBe(true);
+        expect($office['active'])->toBe(true);
     }
 });

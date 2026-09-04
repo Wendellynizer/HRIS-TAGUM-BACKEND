@@ -4,9 +4,14 @@ namespace App\Http\Controllers\PDS;
 
 use App\Constants\Constants;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PersonalInfo\StorePersonalInfoRequest;
+use App\Http\Requests\PersonalInfo\UpdatePersonalInfoRequest;
+use App\Http\Resources\PersonalInfoResource;
 use App\Models\PersonalInfo;
+use App\Services\PersonalInfoService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 
 class PDSController extends Controller
@@ -52,35 +57,78 @@ class PDSController extends Controller
         return response()->json($personalInfo);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(
+        StorePersonalInfoRequest $request,
+        PersonalInfoService $service,
+    ): JsonResponse {
+
+        $personalInfo = $service->create(
+            $request->validated()
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Personal information created successfully.',
+            'data' => PersonalInfoResource::make($personalInfo),
+            'errors' => null,
+        ], Response::HTTP_CREATED);
+    }
+
+    public function show(PersonalInfo $personalInfo): PersonalInfoResource
     {
-        //
+        $data = $personalInfo->load([
+            'personalInfoAdditional',
+            'pwd',
+            'children',
+            'educations',
+            'civilServices',
+            'workExperiences',
+            'ngos',
+            'nonAcademics',
+            'organizations',
+            'trainings',
+            'skills',
+            'references',
+        ]);
+
+        return PersonalInfoResource::make($data);
     }
 
     /**
-     * Display the specified resource.
+     * @response array{success: bool, message: string, data: PersonalInfoResource, errors: null}
      */
-    public function show(string $id)
-    {
-        //
+    public function update(
+        UpdatePersonalInfoRequest $request,
+        PersonalInfo $personalInfo,
+        PersonalInfoService $service,
+    ): JsonResponse {
+        $personalInfo = $service->update(
+            $personalInfo,
+            $request->validated(),
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Personal information updated successfully.',
+            'data' => new PersonalInfoResource($personalInfo),
+            'errors' => null,
+        ], Response::HTTP_OK);
     }
 
     /**
-     * Update the specified resource in storage.
+     * @response array{success: bool, message: string, data: null, errors: null}
      */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+    public function destroy(
+        PersonalInfo $personalInfo,
+        PersonalInfoService $service,
+    ): JsonResponse {
+        $service->delete($personalInfo);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return response()->json([
+            'success' => true,
+            'message' => 'Personal information deleted successfully.',
+            'data' => null,
+            'errors' => null,
+        ], Response::HTTP_OK);
     }
 }

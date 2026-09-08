@@ -7,23 +7,25 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\User\HrisUserResource;
 use App\Models\HrisUser;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
-    public function me(Request $request)
+    public function me(Request $request): JsonResponse
     {
         return response()->json([
             'user' => HrisUserResource::make($request->user()),
         ]);
     }
 
-    public function login(LoginRequest $request)
+    public function login(LoginRequest $request): JsonResponse
     {
-        // * use username/password
-        $credentials = $request->validated();
+
+        $credentials = $request->safe()->only(['username', 'password']);
         $remember = $request->boolean('remember');
 
         if (! Auth::guard('web')->attempt($credentials, $remember)) {
@@ -33,22 +35,46 @@ class AuthController extends Controller
         }
 
         $user = Auth::guard('web')->user();
-        $token = $user->createToken('auth_token')->plainTextToken;
+
+        // do not proceed if inactive
+        if (! $user->isActive()) {
+            Auth::guard('web')->logout();
+
+            return response()->json([
+                'message' => "Account is {$user->status->value}",
+            ], 403);
+        }
+
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+        }
+
+        $user->forceFill(['last_login_at' => now()])->save();
+
+
+        // 1 device at a time. logsout other authenticated devices
+        if (config('session.driver') === 'database') {
+            $sessionQuery = DB::table(config('session.table', 'sessions'))
+                ->where('user_id', $user->id);
+
+            if ($request->hasSession()) {
+                $sessionQuery->where('id', '!=', $request->session()->getId());
+            }
+
+            $sessionQuery->delete();
+        }
 
         return response()->json([
-            'access_token' => $token,
-            'token_type' => 'Bearer',
             'user' => HrisUserResource::make($user),
         ]);
     }
 
-    public function register(RegisterRequest $request)
+    //! not used at the moment
+    public function register(RegisterRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
         $validatedData['password'] = bcrypt($validatedData['password']);
         $user = HrisUser::create($validatedData);
-
-        // $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
             'message' => 'User created successfully',
@@ -56,10 +82,15 @@ class AuthController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    public function logout(Request $request)
+    public function logout(Request $request): Response
     {
-        $request->user()->currentAccessToken()->delete();
+        Auth::guard('web')->logout();
 
-        return response()->json(['message' => 'Logged out successfully']);
+        if ($request->hasSession()) {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
+
+        return response()->noContent();
     }
 }

@@ -1,12 +1,20 @@
 <?php
 
+use App\Enums\User\UserType;
+use App\Models\HrisUser;
 use App\Models\PersonalInfo;
 use App\Models\Service;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Laravel\Sanctum\Sanctum;
 
 uses(DatabaseTransactions::class);
 
 beforeEach(function () {
+    $this->admin = HrisUser::factory()->create([
+        'role' => UserType::SuperAdmin,
+    ]);
+    Sanctum::actingAs($this->admin, ['*']);
+
     $this->person = PersonalInfo::factory()->create([
         'ControlNo' => 'SR-TEST-001',
         'Surname' => 'Dela Cruz',
@@ -228,44 +236,6 @@ test('update fails validation when payload has no valid mapped fields', function
         ->assertJsonValidationErrors(['fields']);
 });
 
-test('destroy deletes service record via DELETE method', function () {
-    $service = Service::create([
-        'ControlNo' => $this->person->ControlNo,
-        'FromDate' => '2023-01-01',
-        'ToDate' => '2023-12-31',
-        'DesigCode' => 'ENG',
-        'Designation' => 'Civil Engineer',
-        'StatCode' => 'REG',
-        'Status' => 'Regular',
-        'OffCode' => 'ENG-OFF',
-        'Office' => 'Engineering Office',
-        'BranCode' => 'BR-01',
-        'Branch' => 'Main Branch',
-        'RateDay' => 1200.00,
-        'RateMon' => 26400.00,
-        'RateYear' => 316800.00,
-        'AppCode' => 2,
-        'DivCode' => 'ENG-DIV',
-        'Divisions' => 'Engineering',
-        'SecCode' => 'ROAD-SEC',
-        'Sections' => 'Roads',
-        'Grades' => '15',
-        'Steps' => '2',
-    ]);
-
-    $response = $this->deleteJson(route('service-records.services.destroy', $service));
-
-    $response->assertOk()
-        ->assertJson([
-            'success' => true,
-            'message' => 'Service record deleted successfully.',
-        ]);
-
-    $this->assertDatabaseMissing('xService', [
-        'PMID' => $service->PMID,
-    ]);
-});
-
 test('destroy deletes service record via POST delete endpoint', function () {
     $service = Service::create([
         'ControlNo' => $this->person->ControlNo,
@@ -291,7 +261,7 @@ test('destroy deletes service record via POST delete endpoint', function () {
         'Steps' => '2',
     ]);
 
-    $response = $this->postJson(route('service-records.services.destroy.post', $service));
+    $response = $this->postJson(route('service-records.services.destroy', $service));
 
     $response->assertOk()
         ->assertJson([
@@ -302,4 +272,23 @@ test('destroy deletes service record via POST delete endpoint', function () {
     $this->assertDatabaseMissing('xService', [
         'PMID' => $service->PMID,
     ]);
+});
+
+test('store returns 401 when unauthenticated', function () {
+    app('auth')->forgetGuards();
+
+    $response = $this->postJson(route('service-records.services.store', $this->person), $this->validServiceData);
+
+    $response->assertUnauthorized();
+});
+
+test('store returns 403 when user is not superadmin', function () {
+    $regularAdmin = HrisUser::factory()->create([
+        'role' => UserType::Admin,
+    ]);
+    Sanctum::actingAs($regularAdmin, ['*']);
+
+    $response = $this->postJson(route('service-records.services.store', $this->person), $this->validServiceData);
+
+    $response->assertForbidden();
 });

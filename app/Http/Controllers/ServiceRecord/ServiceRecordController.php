@@ -14,8 +14,12 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
+// ! CONTROLLER NOT USED
 class ServiceRecordController extends Controller
 {
+    /**
+     * service.list
+     */
     public function index(Request $request): JsonResponse
     {
         $perPage = max(1, min(100, (int) $request->input('perPage', Constants::RECORDS_PER_PAGE)));
@@ -53,7 +57,10 @@ class ServiceRecordController extends Controller
         return response()->json($employees);
     }
 
-    public function show(PersonalInfo $employeeProfile)
+    /**
+     * shows all services of a specific employee
+     */
+    public function show(PersonalInfo $employeeProfile): JsonResponse
     {
 
         $services = $employeeProfile->services()

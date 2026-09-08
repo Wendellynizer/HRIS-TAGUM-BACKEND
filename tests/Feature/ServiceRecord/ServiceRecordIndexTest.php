@@ -1,12 +1,17 @@
 <?php
 
+use App\Models\HrisUser;
 use App\Models\PersonalInfo;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\Sanctum;
 
 uses(DatabaseTransactions::class);
 
 beforeEach(function () {
+    $this->user = HrisUser::factory()->create();
+    Sanctum::actingAs($this->user, ['*']);
+
     $this->person1 = PersonalInfo::factory()->create([
         'ControlNo' => 'SR-001',
         'Surname' => 'Dela Cruz',

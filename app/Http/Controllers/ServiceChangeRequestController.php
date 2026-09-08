@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Constants\Constants;
 use App\Enums\ApprovalStatus;
 use App\Enums\UpdateType;
 use App\Http\Requests\ServiceRecord\StoreServiceRequest;
@@ -25,19 +26,49 @@ class ServiceChangeRequestController extends Controller
     ) {}
 
     /**
-     * Display a listing of the resource.
+     * change-request.list
      */
-    public function index()
+    public function index(Request $request): JsonResponse
     {
-        //
+        $perPage = max(1, min(100, (int) $request->input('perPage', Constants::RECORDS_PER_PAGE)));
+
+        $sortBy = $request->input('sortBy', 'created_at');
+        $sortColumn = match (strtolower((string) $sortBy)) {
+            'control_no', 'controlno' => 'control_no',
+            'status' => 'status',
+            'type' => 'type',
+            'updated_at' => 'updated_at',
+            default => 'created_at',
+        };
+
+        $sortDirection = strtolower((string) $request->input('sortDirection', 'desc'));
+        $sortDirection = in_array($sortDirection, ['asc', 'desc'], true) ? $sortDirection : 'desc';
+
+        $requests = ServiceChangeRequest::query()
+            ->when($request->filled('status'), function ($q) use ($request) {
+                $statusInput = strtoupper((string) $request->input('status'));
+                $status = ApprovalStatus::tryFrom($statusInput)?->value ?? $request->input('status');
+                $q->where('status', $status);
+            })
+            ->when($request->filled('type'), function ($q) use ($request) {
+                $typeInput = ucfirst(strtolower((string) $request->input('type')));
+                $type = UpdateType::tryFrom($typeInput)?->value ?? $request->input('type');
+                $q->where('type', $type);
+            })
+            ->when($request->filled('control_no'), fn ($q) => $q->where('control_no', $request->input('control_no')))
+            ->orderBy($sortColumn, $sortDirection)
+            ->paginate($perPage)
+            ->through(fn ($item) => ServiceChangeRequestResource::make($item));
+
+        return response()->json($requests);
     }
 
     /**
      * change-request.request-add
      */
-    public function requestAdd(PersonalInfo $employeeProfile, StoreServiceRequest $request): JsonResponse
+    public function requestAdd(PersonalInfo $employee, StoreServiceRequest $request): JsonResponse
     {
-        $createdRequest = $this->service->createAddRequest($employeeProfile, $request->validatedMappedData());
+        $createdRequest = $this->service->createAddRequest($employee, $request->validatedMappedData());
 
         return response()->json([
             'success' => true,
@@ -135,7 +166,7 @@ class ServiceChangeRequestController extends Controller
                 default => throw new \InvalidArgumentException('Invalid request type.'),
             };
 
-            $serviceChangeRequest->status = ApprovalStatus::Approved;
+            $serviceChangeRequest->status = ApprovalStatus::Accepted;
             // $request->reviewed_by = auth()->id();
             // $request->reviewed_at = now();
 
@@ -161,7 +192,7 @@ class ServiceChangeRequestController extends Controller
         }
 
         $serviceChangeRequest->update([
-            'status' => ApprovalStatus::Reject,
+            'status' => ApprovalStatus::Rejected,
             'remarks' => $validated['remarks'] ?? null,
             // 'reviewed_by' => auth()->id(),
             // 'reviewed_at' => now(),

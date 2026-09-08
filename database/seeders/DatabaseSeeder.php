@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use App\Models\User;
 
+use App\Enums\User\UserType;
 use App\Models\HrisUser;
 use App\Models\PersonalInfo;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -21,6 +22,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            UserSeeder::class,
             BranchSeeder::class,
             BarangaySeeder::class,
             CivilServiceSeeder::class,
@@ -34,12 +36,12 @@ class DatabaseSeeder extends Seeder
 
         PersonalInfo::factory()->count(50)->withRelations()->create();
 
-        HrisUser::factory()->create([
-            'firstname' => 'Gagagam',
-            'lastname' => 'Boy',
-            'email' => 'boy@gmail.com',
-            'password' => 'password',
-            'designation' => 'ADMINISTRATOR',
-        ]);
+        // HrisUser::factory()->create([
+        //     'firstname' => 'Gagam',
+        //     'lastname' => 'Boy',
+        //     'username' => 'admin',
+        //     'password' => 'admin',
+        //     'role' => UserType::SuperAdmin,
+        // ]);
     }
 }

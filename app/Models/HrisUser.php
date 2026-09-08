@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserType;
 use Database\Factories\HrisUserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
 // use Illuminate\Database\Eloquent\Model;
@@ -12,16 +15,20 @@ use Laravel\Sanctum\HasApiTokens;
 class HrisUser extends Authenticatable
 {
     /** @use HasFactory<HrisUserFactory> */
-    use HasApiTokens, HasFactory;
+    use HasApiTokens, HasFactory, Notifiable;
 
     protected $table = 'tblHrisUser';
 
     protected $fillable = [
         'firstname',
         'lastname',
-        'email',
+        'username',
         'password',
-        'designation',
+        'role',
+        'status',
+        'profile_pic',
+        'user_position',
+        'last_login_at',
     ];
 
     protected $hidden = [
@@ -32,8 +39,15 @@ class HrisUser extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
+            'last_login_at' => 'datetime',
             'password' => 'hashed',
+            'role' => UserType::class,
+            'status' => UserStatus::class,
         ];
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status === UserStatus::Active;
     }
 }

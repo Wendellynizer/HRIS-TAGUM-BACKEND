@@ -19,6 +19,9 @@ Route::prefix('/service-change-requests')
         Route::post('/request-update/{service}', [ServiceChangeRequestController::class, 'requestUpdate'])->name('request-update');
         Route::post('/request-delete/{service}', [ServiceChangeRequestController::class, 'requestDelete'])->name('request-delete');
 
+        // View owned change requests
+        Route::get('/owned', [ServiceChangeRequestController::class, 'getOwnedRequests'])->name('owned');
+
         // View single change request
         Route::get('/{serviceChangeRequest}', [ServiceChangeRequestController::class, 'show'])->name('show');
     });

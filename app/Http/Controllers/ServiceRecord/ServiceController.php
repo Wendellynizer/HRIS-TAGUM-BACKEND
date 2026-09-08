@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Handles individual service records.
- */
-
 namespace App\Http\Controllers\ServiceRecord;
 
 use App\Constants\Constants;

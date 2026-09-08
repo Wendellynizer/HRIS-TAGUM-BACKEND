@@ -60,6 +60,15 @@ class ServiceChangeRequestResource extends JsonResource
             'old_values' => $mapKeys($this->old_values),
             'new_values' => $mapKeys($this->new_values),
             'remarks' => $this->remarks,
+            'requested_by' => $this->requested_by ? [
+                'id' => (int) $this->requested_by,
+                'name' => $this->requestedBy?->getFullName(),
+            ] : null,
+            'reviewed_by' => $this->reviewed_by ? [
+                'id' => (int) $this->reviewed_by,
+                'name' => $this->reviewedBy?->getFullName(),
+            ] : null,
+            'reviewed_at' => $this->reviewed_at?->format('Y-m-d H:i:s'),
             'created_at' => $this->created_at?->format('Y-m-d H:i:s'),
             'updated_at' => $this->updated_at?->format('Y-m-d H:i:s'),
         ];

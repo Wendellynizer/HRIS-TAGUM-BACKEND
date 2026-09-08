@@ -12,12 +12,9 @@ use App\Models\PersonalInfo;
 use App\Models\Service;
 use App\Models\ServiceChangeRequest;
 use App\Services\ServiceChangeRequestService;
-use App\Services\ServiceRecordService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
-use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 class ServiceChangeRequestController extends Controller
 {
@@ -45,6 +42,7 @@ class ServiceChangeRequestController extends Controller
         $sortDirection = in_array($sortDirection, ['asc', 'desc'], true) ? $sortDirection : 'desc';
 
         $requests = ServiceChangeRequest::query()
+            ->with(['requestedBy', 'reviewedBy'])
             ->when($request->filled('status'), function ($q) use ($request) {
                 $statusInput = strtoupper((string) $request->input('status'));
                 $status = ApprovalStatus::tryFrom($statusInput)?->value ?? $request->input('status');
@@ -69,6 +67,7 @@ class ServiceChangeRequestController extends Controller
     public function requestAdd(PersonalInfo $employee, StoreServiceRequest $request): JsonResponse
     {
         $createdRequest = $this->service->createAddRequest($employee, $request->validatedMappedData());
+        $createdRequest->loadMissing(['requestedBy', 'reviewedBy']);
 
         return response()->json([
             'success' => true,
@@ -82,7 +81,7 @@ class ServiceChangeRequestController extends Controller
      */
     public function show(ServiceChangeRequest $serviceChangeRequest): JsonResponse
     {
-        $serviceChangeRequest->loadMissing(['personalInfo', 'service']);
+        $serviceChangeRequest->loadMissing(['requestedBy', 'reviewedBy']);
 
         return response()->json([
             'success' => true,
@@ -96,6 +95,7 @@ class ServiceChangeRequestController extends Controller
     public function requestUpdate(Service $service, UpdateServiceRequest $request): JsonResponse
     {
         $createdRequest = $this->service->createUpdateRequest($service, $request->validatedMappedData());
+        $createdRequest->loadMissing(['requestedBy', 'reviewedBy']);
 
         return response()->json([
             'success' => true,
@@ -110,6 +110,7 @@ class ServiceChangeRequestController extends Controller
     public function requestDelete(Service $service): JsonResponse
     {
         $createdRequest = $this->service->createDeleteRequest($service);
+        $createdRequest->loadMissing(['requestedBy', 'reviewedBy']);
 
         return response()->json([
             'success' => true,
@@ -121,62 +122,15 @@ class ServiceChangeRequestController extends Controller
     /**
      * change-request.approve
      */
-    public function approve(
-        ServiceChangeRequest $serviceChangeRequest,
-        ServiceRecordService $serviceRecordService
-    ): JsonResponse {
-        if ($serviceChangeRequest->status !== ApprovalStatus::Pending && $serviceChangeRequest->status !== ApprovalStatus::Pending->value) {
-            throw new UnprocessableEntityHttpException('This request has already been processed.');
-        }
-
-        DB::transaction(function () use (&$serviceChangeRequest, $serviceRecordService) {
-            $serviceChangeRequest = ServiceChangeRequest::query()
-                ->whereKey($serviceChangeRequest->getKey())
-                ->lockForUpdate()
-                ->firstOrFail();
-
-            if ($serviceChangeRequest->status !== ApprovalStatus::Pending && $serviceChangeRequest->status !== ApprovalStatus::Pending->value) {
-                throw new UnprocessableEntityHttpException('This request has already been processed.');
-            }
-
-            $type = $serviceChangeRequest->type instanceof UpdateType
-                ? $serviceChangeRequest->type
-                : UpdateType::tryFrom((string) $serviceChangeRequest->type);
-
-            match ($type) {
-                UpdateType::Add => (function () use ($serviceChangeRequest, $serviceRecordService) {
-                    $service = $serviceRecordService->createServiceRecord(
-                        $serviceChangeRequest->control_no,
-                        $serviceChangeRequest->new_values
-                    );
-                    $serviceChangeRequest->service_id = $service->PMID;
-                })(),
-
-                UpdateType::Edit => (function () use ($serviceChangeRequest, $serviceRecordService) {
-                    $service = Service::findOrFail($serviceChangeRequest->service_id);
-                    $serviceRecordService->updateServiceRecord($service, $serviceChangeRequest->new_values);
-                })(),
-
-                UpdateType::Delete => (function () use ($serviceChangeRequest, $serviceRecordService) {
-                    $service = Service::findOrFail($serviceChangeRequest->service_id);
-                    $serviceChangeRequest->service_id = null;
-                    $serviceRecordService->deleteServiceRecord($service);
-                })(),
-
-                default => throw new \InvalidArgumentException('Invalid request type.'),
-            };
-
-            $serviceChangeRequest->status = ApprovalStatus::Accepted;
-            $serviceChangeRequest->reviewed_by = auth()->id();
-            $serviceChangeRequest->reviewed_at = now();
-
-            $serviceChangeRequest->save();
-        });
+    public function approve(ServiceChangeRequest $serviceChangeRequest): JsonResponse
+    {
+        $approvedRequest = $this->service->approve($serviceChangeRequest);
+        $approvedRequest->loadMissing(['requestedBy', 'reviewedBy']);
 
         return response()->json([
             'success' => true,
             'message' => 'Service Record change request approved successfully.',
-            'data' => ServiceChangeRequestResource::make($serviceChangeRequest),
+            'data' => ServiceChangeRequestResource::make($approvedRequest),
         ], Response::HTTP_OK);
     }
 
@@ -187,26 +141,73 @@ class ServiceChangeRequestController extends Controller
     {
         $validated = $request->validate(['remarks' => ['nullable', 'string', 'max:255']]);
 
-        if ($serviceChangeRequest->status !== ApprovalStatus::Pending && $serviceChangeRequest->status !== ApprovalStatus::Pending->value) {
-            throw new UnprocessableEntityHttpException('This request has already been processed.');
-        }
-
-        $serviceChangeRequest->update([
-            'status' => ApprovalStatus::Rejected,
-            'remarks' => $validated['remarks'] ?? null,
-            'reviewed_by' => auth()->id(),
-            'reviewed_at' => now(),
-        ]);
+        $rejectedRequest = $this->service->reject(
+            $serviceChangeRequest,
+            $validated['remarks'] ?? null
+        );
+        $rejectedRequest->loadMissing(['requestedBy', 'reviewedBy']);
 
         return response()->json([
             'success' => true,
             'message' => 'Service Record change request rejected successfully.',
-            'data' => ServiceChangeRequestResource::make($serviceChangeRequest),
+            'data' => ServiceChangeRequestResource::make($rejectedRequest),
         ], Response::HTTP_OK);
     }
 
-    public function getOwnedRequests()
+    /**
+     * change-request.owned
+     */
+    public function getOwnedRequests(Request $request): JsonResponse
     {
-        //
+        $perPage = max(1, min(100, (int) $request->input('perPage', Constants::RECORDS_PER_PAGE)));
+
+        $sortBy = $request->input('sortBy', 'created_at');
+        $sortColumn = match (strtolower((string) $sortBy)) {
+            'control_no', 'controlno' => 'control_no',
+            'status' => 'status',
+            'type' => 'type',
+            'updated_at' => 'updated_at',
+            default => 'created_at',
+        };
+
+        $sortDirection = strtolower((string) $request->input('sortDirection', 'desc'));
+        $sortDirection = in_array($sortDirection, ['asc', 'desc'], true) ? $sortDirection : 'desc';
+
+        $status = null;
+        if ($request->filled('status')) {
+            $statusInput = strtoupper((string) $request->input('status'));
+            $status = ApprovalStatus::tryFrom($statusInput)?->value ?? $request->input('status');
+        }
+
+        $type = null;
+        if ($request->filled('type')) {
+            $typeInput = ucfirst(strtolower((string) $request->input('type')));
+            $type = UpdateType::tryFrom($typeInput)?->value ?? $request->input('type');
+        }
+
+        $requests = $this->service->getOwnedRequests(
+            auth()->id(),
+            $perPage,
+            $status,
+            $type,
+            $sortColumn,
+            $sortDirection
+        );
+
+        return response()->json($requests->through(fn ($item) => ServiceChangeRequestResource::make($item)));
+    }
+
+    /**
+     * change-request.cancel (prepared - not yet routed)
+     */
+    public function cancel(ServiceChangeRequest $serviceChangeRequest): JsonResponse
+    {
+        $cancelledRequest = $this->service->cancelRequest($serviceChangeRequest);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Service Record change request cancelled successfully.',
+            'data' => ServiceChangeRequestResource::make($cancelledRequest),
+        ], Response::HTTP_OK);
     }
 }

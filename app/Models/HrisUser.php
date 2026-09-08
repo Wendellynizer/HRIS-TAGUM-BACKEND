@@ -55,4 +55,9 @@ class HrisUser extends Authenticatable
     {
         return $this->status === UserStatus::Active;
     }
+
+    public function getFullName(): string
+    {
+        return trim("{$this->firstname} {$this->lastname}");
+    }
 }

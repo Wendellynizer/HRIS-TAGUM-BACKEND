@@ -34,6 +34,21 @@ class ServiceChangeRequest extends Model
         return $this->belongsTo(Service::class, 'service_id', 'PMID');
     }
 
+    public function requestedBy(): BelongsTo
+    {
+        return $this->belongsTo(HrisUser::class, 'requested_by');
+    }
+
+    public function reviewedBy(): BelongsTo
+    {
+        return $this->belongsTo(HrisUser::class, 'reviewed_by');
+    }
+
+    public function isPending(): bool
+    {
+        return $this->status === ApprovalStatus::Pending;
+    }
+
     protected function casts(): array
     {
         return [
@@ -41,6 +56,7 @@ class ServiceChangeRequest extends Model
             'status' => ApprovalStatus::class,
             'old_values' => 'array',
             'new_values' => 'array',
+            'reviewed_at' => 'datetime',
         ];
     }
 }

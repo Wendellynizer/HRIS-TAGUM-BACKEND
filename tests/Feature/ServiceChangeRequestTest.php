@@ -7,6 +7,7 @@ use App\Models\HrisUser;
 use App\Models\PersonalInfo;
 use App\Models\Service;
 use App\Models\ServiceChangeRequest;
+use App\Services\ServiceChangeRequestService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Laravel\Sanctum\Sanctum;
 
@@ -277,4 +278,379 @@ test('reject sets reviewed_by and reviewed_at properly', function () {
     expect($changeRequest->remarks)->toBe('Incomplete documents');
     expect($changeRequest->reviewed_by)->toEqual($this->admin->id);
     expect($changeRequest->reviewed_at)->not->toBeNull();
+});
+
+test('approve with edit type updates existing service record', function () {
+    Sanctum::actingAs($this->admin, ['*']);
+
+    $service = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2023-01-01',
+        'ToDate' => '2023-12-31',
+        'DesigCode' => 'ENG',
+        'Designation' => 'Civil Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1200.00,
+        'RateMon' => 26400.00,
+        'RateYear' => 316800.00,
+        'AppCode' => 2,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '15',
+        'Steps' => '2',
+    ]);
+
+    $changeRequest = ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => $service->PMID,
+        'type' => UpdateType::Edit,
+        'old_values' => ['Designation' => 'Civil Engineer'],
+        'new_values' => ['Designation' => 'Senior Civil Engineer'],
+        'status' => ApprovalStatus::Pending,
+        'requested_by' => $this->user->id,
+        'reviewed_by' => null,
+        'reviewed_at' => null,
+    ]);
+
+    $response = $this->postJson(
+        route('service-change-requests.approve', $changeRequest)
+    );
+
+    $response->assertOk()
+        ->assertJson([
+            'success' => true,
+            'message' => 'Service Record change request approved successfully.',
+        ]);
+
+    $changeRequest->refresh();
+    expect($changeRequest->status)->toBe(ApprovalStatus::Accepted);
+    expect($changeRequest->reviewed_by)->toEqual($this->admin->id);
+
+    $service->refresh();
+    expect($service->Designation)->toBe('Senior Civil Engineer');
+});
+
+test('approve with delete type deletes existing service record and nulls service_id', function () {
+    Sanctum::actingAs($this->admin, ['*']);
+
+    $service = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2023-01-01',
+        'ToDate' => '2023-12-31',
+        'DesigCode' => 'ENG',
+        'Designation' => 'Civil Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1200.00,
+        'RateMon' => 26400.00,
+        'RateYear' => 316800.00,
+        'AppCode' => 2,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '15',
+        'Steps' => '2',
+    ]);
+
+    $changeRequest = ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => $service->PMID,
+        'type' => UpdateType::Delete,
+        'old_values' => $service->getAttributes(),
+        'new_values' => null,
+        'status' => ApprovalStatus::Pending,
+        'requested_by' => $this->user->id,
+        'reviewed_by' => null,
+        'reviewed_at' => null,
+    ]);
+
+    $response = $this->postJson(
+        route('service-change-requests.approve', $changeRequest)
+    );
+
+    $response->assertOk()
+        ->assertJson([
+            'success' => true,
+            'message' => 'Service Record change request approved successfully.',
+        ]);
+
+    $changeRequest->refresh();
+    expect($changeRequest->status)->toBe(ApprovalStatus::Accepted);
+    expect($changeRequest->service_id)->toBeNull();
+    expect($changeRequest->reviewed_by)->toEqual($this->admin->id);
+
+    $this->assertDatabaseMissing('xService', [
+        'PMID' => $service->PMID,
+    ]);
+});
+
+test('cannot approve or reject an already processed request', function () {
+    Sanctum::actingAs($this->admin, ['*']);
+
+    $changeRequest = ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => null,
+        'type' => UpdateType::Add,
+        'old_values' => null,
+        'new_values' => ['Designation' => 'Developer'],
+        'status' => ApprovalStatus::Accepted,
+        'requested_by' => $this->user->id,
+        'reviewed_by' => $this->admin->id,
+        'reviewed_at' => now(),
+    ]);
+
+    $this->postJson(route('service-change-requests.approve', $changeRequest))
+        ->assertStatus(422);
+
+    $this->postJson(route('service-change-requests.reject', $changeRequest), ['remarks' => 'test'])
+        ->assertStatus(422);
+});
+
+test('resource returns requested_by with user full name and reviewed_by with full name', function () {
+    $this->user->update([
+        'firstname' => 'Alice',
+        'lastname' => 'Requester',
+    ]);
+    $this->admin->update([
+        'firstname' => 'Bob',
+        'lastname' => 'Reviewer',
+    ]);
+
+    Sanctum::actingAs($this->admin, ['*']);
+
+    $changeRequest = ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => null,
+        'type' => UpdateType::Add,
+        'old_values' => null,
+        'new_values' => ['Designation' => 'Developer'],
+        'status' => ApprovalStatus::Accepted,
+        'requested_by' => $this->user->id,
+        'reviewed_by' => $this->admin->id,
+        'reviewed_at' => now(),
+    ]);
+
+    $response = $this->getJson(route('service-change-requests.show', $changeRequest));
+
+    $response->assertOk()
+        ->assertJson([
+            'success' => true,
+            'data' => [
+                'requested_by' => [
+                    'id' => $this->user->id,
+                    'name' => 'Alice Requester',
+                ],
+                'reviewed_by' => [
+                    'id' => $this->admin->id,
+                    'name' => 'Bob Reviewer',
+                ],
+            ],
+        ]);
+});
+
+test('direct service deletion is blocked if pending change request exists', function () {
+    Sanctum::actingAs($this->admin, ['*']);
+
+    $service = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2023-01-01',
+        'ToDate' => '2023-12-31',
+        'DesigCode' => 'ENG',
+        'Designation' => 'Civil Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1200.00,
+        'RateMon' => 26400.00,
+        'RateYear' => 316800.00,
+        'AppCode' => 2,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '15',
+        'Steps' => '2',
+    ]);
+
+    ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => $service->PMID,
+        'type' => UpdateType::Edit,
+        'old_values' => ['Designation' => 'Civil Engineer'],
+        'new_values' => ['Designation' => 'Senior Engineer'],
+        'status' => ApprovalStatus::Pending,
+        'requested_by' => $this->user->id,
+    ]);
+
+    $response = $this->postJson(route('service-records.services.destroy', $service));
+
+    $response->assertStatus(422);
+    $this->assertDatabaseHas('xService', ['PMID' => $service->PMID]);
+});
+
+test('direct service deletion nulls service_id on historical change requests without deleting them', function () {
+    Sanctum::actingAs($this->admin, ['*']);
+
+    $service = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2023-01-01',
+        'ToDate' => '2023-12-31',
+        'DesigCode' => 'ENG',
+        'Designation' => 'Civil Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1200.00,
+        'RateMon' => 26400.00,
+        'RateYear' => 316800.00,
+        'AppCode' => 2,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '15',
+        'Steps' => '2',
+    ]);
+
+    $changeRequest = ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => $service->PMID,
+        'type' => UpdateType::Edit,
+        'old_values' => ['Designation' => 'Civil Engineer'],
+        'new_values' => ['Designation' => 'Senior Engineer'],
+        'status' => ApprovalStatus::Accepted,
+        'requested_by' => $this->user->id,
+        'reviewed_by' => $this->admin->id,
+        'reviewed_at' => now(),
+    ]);
+
+    $response = $this->postJson(route('service-records.services.destroy', $service));
+
+    $response->assertOk();
+    $this->assertDatabaseMissing('xService', ['PMID' => $service->PMID]);
+
+    $changeRequest->refresh();
+    expect($changeRequest->service_id)->toBeNull();
+    expect($changeRequest->status)->toBe(ApprovalStatus::Accepted);
+});
+
+test('approving edit request when target service is missing throws 422', function () {
+    Sanctum::actingAs($this->admin, ['*']);
+
+    $changeRequest = ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => null,
+        'type' => UpdateType::Edit,
+        'old_values' => ['Designation' => 'Civil Engineer'],
+        'new_values' => ['Designation' => 'Senior Engineer'],
+        'status' => ApprovalStatus::Pending,
+        'requested_by' => $this->user->id,
+    ]);
+
+    $response = $this->postJson(route('service-change-requests.approve', $changeRequest));
+
+    $response->assertStatus(422)
+        ->assertJson([
+            'message' => 'Target service record no longer exists.',
+        ]);
+});
+
+test('user can list their owned change requests', function () {
+    Sanctum::actingAs($this->user, ['*']);
+
+    ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => null,
+        'type' => UpdateType::Add,
+        'old_values' => null,
+        'new_values' => ['Designation' => 'User Request 1'],
+        'status' => ApprovalStatus::Pending,
+        'requested_by' => $this->user->id,
+    ]);
+
+    ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => null,
+        'type' => UpdateType::Add,
+        'old_values' => null,
+        'new_values' => ['Designation' => 'Other Admin Request'],
+        'status' => ApprovalStatus::Pending,
+        'requested_by' => $this->admin->id,
+    ]);
+
+    $response = $this->getJson(route('service-change-requests.owned'));
+
+    $response->assertOk();
+    $data = $response->json('data');
+    expect(count($data))->toBe(1);
+    expect($data[0]['requested_by']['id'])->toEqual($this->user->id);
+});
+
+test('cancelRequest marks pending request as rejected with cancellation note', function () {
+    $changeRequest = ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => null,
+        'type' => UpdateType::Add,
+        'old_values' => null,
+        'new_values' => ['Designation' => 'User Request'],
+        'status' => ApprovalStatus::Pending,
+        'requested_by' => $this->user->id,
+    ]);
+
+    $service = app(ServiceChangeRequestService::class);
+    $cancelled = $service->cancelRequest($changeRequest, $this->user->id);
+
+    expect($cancelled->status)->toBe(ApprovalStatus::Rejected);
+    expect($cancelled->remarks)->toBe('Request cancelled by submitter.');
+    expect($cancelled->reviewed_by)->toEqual($this->user->id);
+});
+
+test('index eager loads requestedBy and reviewedBy relations', function () {
+    $this->user->update([
+        'firstname' => 'Alice',
+        'lastname' => 'Requester',
+    ]);
+    $this->admin->update([
+        'firstname' => 'Bob',
+        'lastname' => 'Reviewer',
+    ]);
+
+    Sanctum::actingAs($this->admin, ['*']);
+
+    ServiceChangeRequest::create([
+        'control_no' => $this->person->ControlNo,
+        'service_id' => null,
+        'type' => UpdateType::Add,
+        'old_values' => null,
+        'new_values' => ['Designation' => 'Dev 1'],
+        'status' => ApprovalStatus::Accepted,
+        'requested_by' => $this->user->id,
+        'reviewed_by' => $this->admin->id,
+        'reviewed_at' => now(),
+    ]);
+
+    $response = $this->getJson(route('service-change-requests.index'));
+
+    $response->assertOk();
+    $item = $response->json('data.0');
+    expect($item['requested_by']['name'])->toBe('Alice Requester');
+    expect($item['reviewed_by']['name'])->toBe('Bob Reviewer');
 });

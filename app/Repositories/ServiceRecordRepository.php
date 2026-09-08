@@ -24,4 +24,14 @@ class ServiceRecordRepository
     {
         return (bool) $service->delete();
     }
+
+    public function findOrFail(int|string $id): Service
+    {
+        return Service::findOrFail($id);
+    }
+
+    public function find(int|string $id): ?Service
+    {
+        return Service::find($id);
+    }
 }

@@ -33,9 +33,9 @@ class AddressLookupController extends Controller
             //     'region',
             //     fn($q) => $q->whereRaw('LOWER(TRIM(region_name)) = ?', [mb_strtolower(trim($regionName))])
             // ))
-            ->when($regionName, fn($query) => $query->whereHas(
+            ->when($regionName, fn ($query) => $query->whereHas(
                 'region',
-                fn($q) => $q->where('region_name', trim($regionName))
+                fn ($q) => $q->where('region_name', trim($regionName))
             ))
             ->select(['province_id', 'region_id', 'province_name'])
             ->orderBy('province_name')
@@ -51,7 +51,7 @@ class AddressLookupController extends Controller
         $regionName = $request->query('region_name') ?? $request->query('region');
 
         $municipalities = Municipality::query()
-            ->when($provinceId, fn($query) => $query->where('province_id', $provinceId))
+            ->when($provinceId, fn ($query) => $query->where('province_id', $provinceId))
             // ->when($provinceName, fn($query) => $query->whereHas(
             //     'province',
             //     fn($q) => $q->whereRaw('LOWER(TRIM(province_name)) = ?', [mb_strtolower(trim($provinceName))])
@@ -60,13 +60,13 @@ class AddressLookupController extends Controller
             //     'province.region',
             //     fn($q) => $q->whereRaw('LOWER(TRIM(region_name)) = ?', [mb_strtolower(trim($regionName))])
             // ))
-            ->when($provinceName, fn($query) => $query->whereHas(
+            ->when($provinceName, fn ($query) => $query->whereHas(
                 'province',
-                fn($q) => $q->where('province_name', trim($provinceName))
+                fn ($q) => $q->where('province_name', trim($provinceName))
             ))
-            ->when($regionName, fn($query) => $query->whereHas(
+            ->when($regionName, fn ($query) => $query->whereHas(
                 'province.region',
-                fn($q) => $q->where('region_name', trim($regionName))
+                fn ($q) => $q->where('region_name', trim($regionName))
             ))
             ->select(['municipality_id', 'province_id', 'municipality_name'])
             ->orderBy('municipality_name')
@@ -82,7 +82,7 @@ class AddressLookupController extends Controller
         $provinceName = $request->query('province_name') ?? $request->query('province');
 
         $barangays = Barangay::query()
-            ->when($municipalityId, fn($query) => $query->where('municipality_id', $municipalityId))
+            ->when($municipalityId, fn ($query) => $query->where('municipality_id', $municipalityId))
             // ->when($municipalityName, fn($query) => $query->whereHas(
             //     'municipality',
             //     fn($q) => $q->whereRaw('LOWER(TRIM(municipality_name)) = ?', [mb_strtolower(trim($municipalityName))])
@@ -91,13 +91,13 @@ class AddressLookupController extends Controller
             //     'municipality.province',
             //     fn($q) => $q->whereRaw('LOWER(TRIM(province_name)) = ?', [mb_strtolower(trim($provinceName))])
             // ))
-            ->when($municipalityName, fn($query) => $query->whereHas(
+            ->when($municipalityName, fn ($query) => $query->whereHas(
                 'municipality',
-                fn($q) => $q->where('municipality_name', trim($municipalityName))
+                fn ($q) => $q->where('municipality_name', trim($municipalityName))
             ))
-            ->when($provinceName, fn($query) => $query->whereHas(
+            ->when($provinceName, fn ($query) => $query->whereHas(
                 'municipality.province',
-                fn($q) => $q->where('province_name', trim($provinceName))
+                fn ($q) => $q->where('province_name', trim($provinceName))
             ))
             ->select(['barangay_id', 'municipality_id', 'barangay_name'])
             ->orderBy('barangay_name')

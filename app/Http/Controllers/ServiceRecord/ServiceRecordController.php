@@ -18,7 +18,7 @@ class ServiceRecordController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $perPage = $request->input('perPage', Constants::RECORDS_PER_PAGE);
+        $perPage = max(1, min(100, (int) $request->input('perPage', Constants::RECORDS_PER_PAGE)));
 
         $sortBy = $request->input('sortBy', 'Surname');
         $sortColumn = match (strtolower((string) $sortBy)) {

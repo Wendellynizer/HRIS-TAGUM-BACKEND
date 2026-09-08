@@ -24,33 +24,43 @@ class UpdateServiceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'from_date' => ['nullable', 'date'],
-            'to_date' => ['nullable', 'date'],
-            'desig_code' => ['nullable', 'string', 'max:50'],
-            'designation' => ['required', 'string', 'max:255'],
-            'stat_code' => ['nullable', 'string', 'max:50'],
-            'status' => ['nullable', 'string', 'max:100'],
-            'off_code' => ['nullable', 'string', 'max:50'],
-            'office' => ['nullable', 'string', 'max:255'],
-            'bran_code' => ['nullable', 'string', 'max:50'],
-            'branch' => ['nullable', 'string', 'max:100'],
-            'lv_remarks' => ['nullable', 'string', 'max:255'],
-            'rate_day' => ['nullable', 'string', 'max:50'],
-            'rate_mon' => ['nullable', 'string', 'max:50'],
-            'rate_year' => ['nullable', 'string', 'max:50'],
-            'sep_date' => ['nullable', 'date'],
-            'sep_cause' => ['nullable', 'string', 'max:255'],
-            'app_code' => ['nullable', 'string', 'max:50'],
-            'div_code' => ['nullable', 'string', 'max:50'],
-            'divisions' => ['nullable', 'string', 'max:255'],
-            'sec_code' => ['nullable', 'string', 'max:50'],
-            'sections' => ['nullable', 'string', 'max:255'],
-            'plant_code' => ['nullable', 'string', 'max:50'],
-            'renew' => ['nullable', 'string', 'max:50'],
-            'grades' => ['nullable', 'string', 'max:50'],
-            'steps' => ['nullable', 'string', 'max:50'],
-            'charges' => ['nullable', 'string', 'max:100'],
+            'from_date' => ['sometimes', 'required', 'date'],
+            'to_date' => ['sometimes', 'required', 'date', 'after_or_equal:from_date'],
+            'designation_code' => ['sometimes', 'required', 'string', 'max:50'],
+            'designation' => ['sometimes', 'required', 'string', 'max:255'],
+            'status_code' => ['sometimes', 'required', 'string', 'max:50'],
+            'status' => ['sometimes', 'required', 'string', 'max:100'],
+            'office_code' => ['sometimes', 'required', 'string', 'max:50'],
+            'office' => ['sometimes', 'required', 'string', 'max:255'],
+            'branch_code' => ['sometimes', 'required', 'string', 'max:50'],
+            'branch' => ['sometimes', 'required', 'string', 'max:100'],
+            'lv_remarks' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'rate_day' => ['sometimes', 'required', 'decimal:0,2'],
+            'rate_month' => ['sometimes', 'required', 'decimal:0,2'],
+            'rate_year' => ['sometimes', 'required', 'decimal:0,2'],
+            'separation_date' => ['sometimes', 'nullable', 'date'],
+            'separation_cause' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'app_code' => ['sometimes', 'required', 'integer'],
+            'division_code' => ['sometimes', 'required', 'string', 'max:50'],
+            'division' => ['sometimes', 'required', 'string', 'max:255'],
+            'section_code' => ['sometimes', 'required', 'string', 'max:50'],
+            'section' => ['sometimes', 'required', 'string', 'max:255'],
+            'plant_code' => ['sometimes', 'nullable', 'string', 'max:50'],
+            'renew' => ['sometimes', 'nullable', 'string', 'max:50'],
+            'grade' => ['sometimes', 'required', 'string', 'max:50'],
+            'step' => ['sometimes', 'required', 'string', 'max:50'],
+            'charges' => ['sometimes', 'nullable', 'string', 'max:100'],
         ];
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator) {
+            $validKeys = array_keys(ServiceFieldMap::SERVICE_MAP);
+            if (empty(array_intersect(array_keys($this->all()), $validKeys))) {
+                $validator->errors()->add('fields', 'At least one field must be provided for update.');
+            }
+        });
     }
 
     // maps data from lowercase to correct DB casing

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Handles invdividual service record 
+ * Handles individual service records.
  */
 
 namespace App\Http\Controllers\ServiceRecord;
@@ -12,16 +12,21 @@ use App\Http\Requests\ServiceRecord\UpdateServiceRequest;
 use App\Http\Resources\ServiceRecord\ServiceResource;
 use App\Models\PersonalInfo;
 use App\Models\Service;
+use App\Services\ServiceRecordService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 
 class ServiceController extends Controller
 {
     /**
-     * Store a newly created resource in storage.
+     * service-record.create
      */
-    public function store(PersonalInfo $employeeProfile, StoreServiceRequest $request)
-    {
-        $service = $employeeProfile->services()->create($request->validatedMappedData());
+    public function store(
+        PersonalInfo $employeeProfile,
+        ServiceRecordService $serviceRecordService,
+        StoreServiceRequest $request
+    ): JsonResponse {
+        $service = $serviceRecordService->createServiceRecord($employeeProfile->ControlNo, $request->validatedMappedData());
 
         return response()->json([
             'success' => true,
@@ -30,7 +35,7 @@ class ServiceController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    public function show(Service $service)
+    public function show(Service $service): ServiceResource
     {
         return ServiceResource::make($service);
     }
@@ -38,9 +43,12 @@ class ServiceController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateServiceRequest $request, Service $service)
-    {
-        $service->update($request->validatedMappedData());
+    public function update(
+        Service $service,
+        ServiceRecordService $serviceRecordService,
+        UpdateServiceRequest $request
+    ): JsonResponse {
+        $service = $serviceRecordService->updateServiceRecord($service, $request->validatedMappedData());
 
         return response()->json([
             'success' => true,
@@ -52,9 +60,9 @@ class ServiceController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Service $service)
+    public function destroy(Service $service, ServiceRecordService $serviceRecordService): JsonResponse
     {
-        $service->delete();
+        $serviceRecordService->deleteServiceRecord($service);
 
         return response()->json([
             'success' => true,

@@ -33,7 +33,7 @@ beforeEach(function () {
 });
 
 test('service record index returns paginated list with profile_picture', function () {
-    $response = $this->getJson('/api/service-record');
+    $response = $this->getJson('/api/service-records');
 
     $response->assertOk()
         ->assertJsonStructure([
@@ -47,7 +47,7 @@ test('service record index returns paginated list with profile_picture', functio
 });
 
 test('service record search matches surname', function () {
-    $response = $this->getJson('/api/service-record?search=Santos');
+    $response = $this->getJson('/api/service-records?search=Santos');
 
     $response->assertOk();
     $controlNos = collect($response->json('data'))->pluck('control_no')->all();
@@ -58,7 +58,7 @@ test('service record search matches surname', function () {
 });
 
 test('service record search matches control_no', function () {
-    $response = $this->getJson('/api/service-record?search=SR-003');
+    $response = $this->getJson('/api/service-records?search=SR-003');
 
     $response->assertOk();
     $controlNos = collect($response->json('data'))->pluck('control_no')->all();
@@ -68,7 +68,7 @@ test('service record search matches control_no', function () {
 });
 
 test('service record sorts by control_no and sortByDirection', function () {
-    $response = $this->getJson('/api/service-record?sortBy=control_no&sortDirection=desc');
+    $response = $this->getJson('/api/service-records?sortBy=control_no&sortDirection=desc');
 
     $response->assertOk();
     $controlNos = collect($response->json('data'))->pluck('control_no')->all();
@@ -80,7 +80,7 @@ test('service record sorts by control_no and sortByDirection', function () {
 });
 
 test('service record returns profile photo public url', function () {
-    $response = $this->getJson('/api/service-record?search=SR-001');
+    $response = $this->getJson('/api/service-records?search=SR-001');
 
     $response->assertOk();
     $data = $response->json('data');

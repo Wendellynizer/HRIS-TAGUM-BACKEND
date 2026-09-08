@@ -146,6 +146,11 @@ class PersonalInfo extends Model
         return $this->hasMany(Service::class, 'ControlNo', 'ControlNo');
     }
 
+    public function serviceChangeRequests(): HasMany
+    {
+        return $this->hasMany(ServiceChangeRequest::class, 'control_no', 'ControlNo');
+    }
+
     public function remarks(): HasMany
     {
         return $this->hasMany(Remark::class, 'Controlno', 'ControlNo');

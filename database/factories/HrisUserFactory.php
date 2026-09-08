@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserType;
 use App\Models\HrisUser;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +20,13 @@ class HrisUserFactory extends Factory
     public function definition(): array
     {
         return [
-
+            'firstname' => fake()->firstName(),
+            'lastname' => fake()->lastName(),
+            'username' => fake()->unique()->userName(),
+            'password' => 'password123',
+            'role' => UserType::Admin,
+            'status' => UserStatus::Active,
+            'user_position' => 'Staff',
         ];
     }
 }

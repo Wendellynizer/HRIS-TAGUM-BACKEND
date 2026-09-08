@@ -167,8 +167,8 @@ class ServiceChangeRequestController extends Controller
             };
 
             $serviceChangeRequest->status = ApprovalStatus::Accepted;
-            // $request->reviewed_by = auth()->id();
-            // $request->reviewed_at = now();
+            $serviceChangeRequest->reviewed_by = auth()->id();
+            $serviceChangeRequest->reviewed_at = now();
 
             $serviceChangeRequest->save();
         });
@@ -194,8 +194,8 @@ class ServiceChangeRequestController extends Controller
         $serviceChangeRequest->update([
             'status' => ApprovalStatus::Rejected,
             'remarks' => $validated['remarks'] ?? null,
-            // 'reviewed_by' => auth()->id(),
-            // 'reviewed_at' => now(),
+            'reviewed_by' => auth()->id(),
+            'reviewed_at' => now(),
         ]);
 
         return response()->json([

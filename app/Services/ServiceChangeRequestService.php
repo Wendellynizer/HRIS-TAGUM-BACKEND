@@ -30,9 +30,9 @@ class ServiceChangeRequestService
             'old_values' => null,
             'new_values' => [...$data, 'ControlNo' => $employee->ControlNo],
             'status' => ApprovalStatus::Pending,
-            // 'requested_by' => auth()->id(),
-            // 'reviewed_by' => null,
-            // 'reviewed_at' => null,
+            'requested_by' => auth()->id(),
+            'reviewed_by' => null,
+            'reviewed_at' => null,
         ]);
 
         // notify admin
@@ -51,9 +51,9 @@ class ServiceChangeRequestService
             'old_values' => array_intersect_key($service->getAttributes(), $data),
             'new_values' => [...$data],
             'status' => ApprovalStatus::Pending,
-            // 'requested_by' => auth()->id(),
-            // 'reviewed_by' => null,
-            // 'reviewed_at' => null,
+            'requested_by' => auth()->id(),
+            'reviewed_by' => null,
+            'reviewed_at' => null,
         ]);
 
         // notify admin
@@ -72,9 +72,9 @@ class ServiceChangeRequestService
             'old_values' => $service->getAttributes(),
             'new_values' => null,
             'status' => ApprovalStatus::Pending,
-            // 'requested_by' => auth()->id(),
-            // 'reviewed_by' => null,
-            // 'reviewed_at' => null,
+            'requested_by' => auth()->id(),
+            'reviewed_by' => null,
+            'reviewed_at' => null,
         ]);
 
         // notify admin

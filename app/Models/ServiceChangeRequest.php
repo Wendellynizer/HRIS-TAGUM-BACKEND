@@ -19,9 +19,9 @@ class ServiceChangeRequest extends Model
         'new_values',
         'status',
         'remarks',
-        // 'requested_by',
-        // 'reviewed_by',
-        // 'reviewed_at',
+        'requested_by',
+        'reviewed_by',
+        'reviewed_at',
     ];
 
     public function personalInfo(): BelongsTo

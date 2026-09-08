@@ -51,7 +51,6 @@ class AuthController extends Controller
 
         $user->forceFill(['last_login_at' => now()])->save();
 
-
         // 1 device at a time. logsout other authenticated devices
         if (config('session.driver') === 'database') {
             $sessionQuery = DB::table(config('session.table', 'sessions'))
@@ -69,7 +68,7 @@ class AuthController extends Controller
         ]);
     }
 
-    //! not used at the moment
+    // ! not used at the moment
     public function register(RegisterRequest $request): JsonResponse
     {
         $validatedData = $request->validated();

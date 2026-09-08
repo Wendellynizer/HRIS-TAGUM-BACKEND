@@ -605,29 +605,6 @@
                 }
             }
         },
-        "/lookups/salaries": {
-            "get": {
-                "operationId": "lookups.salaries",
-                "tags": [
-                    "Lookup"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/Salary"
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
         "/lookups/status": {
             "get": {
                 "operationId": "lookups.status",
@@ -682,50 +659,6 @@
                                         "description",
                                         "designations"
                                     ]
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/lookups/designations": {
-            "get": {
-                "operationId": "lookups.designations",
-                "summary": "lookups.designations",
-                "tags": [
-                    "Lookup"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "object",
-                                        "properties": {
-                                            "id": {
-                                                "type": "integer"
-                                            },
-                                            "code": {
-                                                "type": "string"
-                                            },
-                                            "description": {
-                                                "type": "string"
-                                            },
-                                            "grade": {
-                                                "type": "string"
-                                            }
-                                        },
-                                        "required": [
-                                            "id",
-                                            "code",
-                                            "description",
-                                            "grade"
-                                        ]
-                                    }
                                 }
                             }
                         }
@@ -803,54 +736,6 @@
                                         "active",
                                         "divisions"
                                     ]
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/lookups/divisions": {
-            "get": {
-                "operationId": "lookups.divisions",
-                "summary": "lookups.divisions",
-                "tags": [
-                    "Lookup"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "object",
-                                        "properties": {
-                                            "id": {
-                                                "type": "integer"
-                                            },
-                                            "office_code": {
-                                                "type": "string"
-                                            },
-                                            "code": {
-                                                "type": "string"
-                                            },
-                                            "description": {
-                                                "type": "string"
-                                            },
-                                            "abbr": {
-                                                "type": "string"
-                                            }
-                                        },
-                                        "required": [
-                                            "id",
-                                            "office_code",
-                                            "code",
-                                            "description",
-                                            "abbr"
-                                        ]
-                                    }
                                 }
                             }
                         }
@@ -1733,10 +1618,162 @@
                 }
             }
         },
-        "/service-record/{employeeProfile}/services": {
+        "/service-records/services/{service}": {
+            "get": {
+                "operationId": "service.show",
+                "tags": [
+                    "Service"
+                ],
+                "parameters": [
+                    {
+                        "name": "service",
+                        "in": "path",
+                        "required": true,
+                        "description": "The service pmid",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`ServiceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ServiceResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "service.update",
+                "summary": "Update the specified resource in storage",
+                "tags": [
+                    "Service"
+                ],
+                "parameters": [
+                    {
+                        "name": "service",
+                        "in": "path",
+                        "required": true,
+                        "description": "The service pmid",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateServiceRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Service record updated successfully."
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ServiceResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/service-records/services/{service}/delete": {
+            "post": {
+                "operationId": "service.destroy",
+                "summary": "Remove the specified resource from storage",
+                "tags": [
+                    "Service"
+                ],
+                "parameters": [
+                    {
+                        "name": "service",
+                        "in": "path",
+                        "required": true,
+                        "description": "The service pmid",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Service record deleted successfully."
+                                        }
+                                    },
+                                    "required": [
+                                        "success",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/service-records/{employeeProfile}/services": {
             "post": {
                 "operationId": "service.store",
-                "summary": "Store a newly created resource in storage",
+                "summary": "service-record.create",
                 "tags": [
                     "Service"
                 ],
@@ -1798,124 +1835,54 @@
                 }
             }
         },
-        "/service-record/services/{service}": {
+        "/service-records/change-requests/{serviceChangeRequest}": {
             "get": {
-                "operationId": "service.show",
+                "operationId": "service-change-request.show",
+                "summary": "Display the specified resource",
                 "tags": [
-                    "Service"
+                    "ServiceChangeRequest"
                 ],
                 "parameters": [
                     {
-                        "name": "service",
+                        "name": "serviceChangeRequest",
                         "in": "path",
                         "required": true,
-                        "description": "The service pmid",
+                        "description": "The service change request ID",
                         "schema": {
                             "type": "integer"
                         }
                     }
                 ],
-                "responses": {
-                    "200": {
-                        "description": "`ServiceResource`",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "$ref": "#/components/schemas/ServiceResource"
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    }
-                }
-            },
-            "post": {
-                "operationId": "service.update",
-                "summary": "Update the specified resource in storage",
-                "tags": [
-                    "Service"
-                ],
-                "parameters": [
-                    {
-                        "name": "service",
-                        "in": "path",
-                        "required": true,
-                        "description": "The service pmid",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/UpdateServiceRequest"
-                            }
-                        }
-                    }
-                },
                 "responses": {
                     "200": {
                         "description": "",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "success": {
-                                            "type": "boolean"
-                                        },
-                                        "message": {
-                                            "type": "string",
-                                            "const": "Service record updated successfully."
-                                        },
-                                        "data": {
-                                            "$ref": "#/components/schemas/ServiceResource"
-                                        }
-                                    },
-                                    "required": [
-                                        "success",
-                                        "message",
-                                        "data"
-                                    ]
+                                    "$ref": "#/components/schemas/ServiceChangeRequest"
                                 }
                             }
                         }
                     },
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
                     }
                 }
             }
         },
-        "/service-record/services/{service}/delete": {
+        "/service-records/change-requests/{serviceChangeRequest}/approve": {
             "post": {
-                "operationId": "service.destroy",
-                "summary": "Remove the specified resource from storage",
+                "operationId": "service-change-request.approve",
+                "summary": "Update the specified resource in storage",
                 "tags": [
-                    "Service"
+                    "ServiceChangeRequest"
                 ],
                 "parameters": [
                     {
-                        "name": "service",
+                        "name": "serviceChangeRequest",
                         "in": "path",
                         "required": true,
-                        "description": "The service pmid",
+                        "description": "The service change request ID",
                         "schema": {
                             "type": "integer"
                         }
@@ -1927,18 +1894,24 @@
                         "content": {
                             "application/json": {
                                 "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {
                                     "type": "object",
                                     "properties": {
-                                        "success": {
-                                            "type": "boolean"
-                                        },
                                         "message": {
                                             "type": "string",
-                                            "const": "Service record deleted successfully."
+                                            "description": "Error overview."
                                         }
                                     },
                                     "required": [
-                                        "success",
                                         "message"
                                     ]
                                 }
@@ -1951,7 +1924,60 @@
                 }
             }
         },
-        "/service-record": {
+        "/service-records/change-requests/{serviceChangeRequest}/reject": {
+            "post": {
+                "operationId": "service-change-request.reject",
+                "summary": "Reject the specified change request",
+                "tags": [
+                    "ServiceChangeRequest"
+                ],
+                "parameters": [
+                    {
+                        "name": "serviceChangeRequest",
+                        "in": "path",
+                        "required": true,
+                        "description": "The service change request ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "remarks": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/service-records": {
             "get": {
                 "operationId": "serviceRecord.index",
                 "tags": [
@@ -2101,7 +2127,7 @@
                 }
             }
         },
-        "/service-record/{employeeProfile}": {
+        "/service-records/{employeeProfile}": {
             "get": {
                 "operationId": "serviceRecord.show",
                 "tags": [
@@ -4058,38 +4084,75 @@
                 ],
                 "title": "RemarkResource"
             },
-            "Salary": {
+            "ServiceChangeRequest": {
                 "type": "object",
                 "properties": {
-                    "PMID": {
+                    "id": {
                         "type": "integer"
                     },
-                    "Grade": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
+                    "control_no": {
+                        "type": "string"
                     },
-                    "Step": {
+                    "service_id": {
                         "type": [
                             "integer",
                             "null"
                         ]
                     },
-                    "Rate": {
+                    "type": {
+                        "type": "string"
+                    },
+                    "old_values": {
                         "type": [
-                            "number",
+                            "array",
+                            "null"
+                        ],
+                        "items": {}
+                    },
+                    "new_values": {
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {}
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "remarks": {
+                        "type": [
+                            "string",
                             "null"
                         ]
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
                     }
                 },
                 "required": [
-                    "PMID",
-                    "Grade",
-                    "Step",
-                    "Rate"
+                    "id",
+                    "control_no",
+                    "service_id",
+                    "type",
+                    "old_values",
+                    "new_values",
+                    "status",
+                    "remarks",
+                    "created_at",
+                    "updated_at"
                 ],
-                "title": "Salary"
+                "title": "ServiceChangeRequest"
             },
             "ServiceResource": {
                 "type": "object",
@@ -4108,25 +4171,25 @@
                         "type": "string",
                         "format": "date-time"
                     },
-                    "desig_code": {
+                    "designation_code": {
                         "type": "string"
                     },
                     "designation": {
                         "type": "string"
                     },
-                    "stat_code": {
+                    "status_code": {
                         "type": "string"
                     },
                     "status": {
                         "type": "string"
                     },
-                    "off_code": {
+                    "office_code": {
                         "type": "string"
                     },
                     "office": {
                         "type": "string"
                     },
-                    "bran_code": {
+                    "branch_code": {
                         "type": "string"
                     },
                     "branch": {
@@ -4141,20 +4204,20 @@
                     "rate_day": {
                         "type": "string"
                     },
-                    "rate_mon": {
+                    "rate_month": {
                         "type": "string"
                     },
                     "rate_year": {
                         "type": "string"
                     },
-                    "sep_date": {
+                    "separation_date": {
                         "type": [
                             "string",
                             "null"
                         ],
                         "format": "date-time"
                     },
-                    "sep_cause": {
+                    "separation_cause": {
                         "type": [
                             "string",
                             "null"
@@ -4163,16 +4226,16 @@
                     "app_code": {
                         "type": "integer"
                     },
-                    "div_code": {
+                    "division_code": {
                         "type": "string"
                     },
-                    "divisions": {
+                    "division": {
                         "type": "string"
                     },
-                    "sec_code": {
+                    "section_code": {
                         "type": "string"
                     },
-                    "sections": {
+                    "section": {
                         "type": "string"
                     },
                     "plant_code": {
@@ -4187,10 +4250,10 @@
                             "null"
                         ]
                     },
-                    "grades": {
+                    "grade_code": {
                         "type": "string"
                     },
-                    "steps": {
+                    "step": {
                         "type": "string"
                     },
                     "charges": {
@@ -4205,29 +4268,29 @@
                     "control_no",
                     "from_date",
                     "to_date",
-                    "desig_code",
+                    "designation_code",
                     "designation",
-                    "stat_code",
+                    "status_code",
                     "status",
-                    "off_code",
+                    "office_code",
                     "office",
-                    "bran_code",
+                    "branch_code",
                     "branch",
                     "lv_remarks",
                     "rate_day",
-                    "rate_mon",
+                    "rate_month",
                     "rate_year",
-                    "sep_date",
-                    "sep_cause",
+                    "separation_date",
+                    "separation_cause",
                     "app_code",
-                    "div_code",
-                    "divisions",
-                    "sec_code",
-                    "sections",
+                    "division_code",
+                    "division",
+                    "section_code",
+                    "section",
                     "plant_code",
                     "renew",
-                    "grades",
-                    "steps",
+                    "grade_code",
+                    "step",
                     "charges"
                 ],
                 "title": "ServiceResource"
@@ -5313,7 +5376,7 @@
                         "type": "string",
                         "format": "date-time"
                     },
-                    "desig_code": {
+                    "designation_code": {
                         "type": "string",
                         "maxLength": 50
                     },
@@ -5321,7 +5384,7 @@
                         "type": "string",
                         "maxLength": 255
                     },
-                    "stat_code": {
+                    "status_code": {
                         "type": "string",
                         "maxLength": 50
                     },
@@ -5329,7 +5392,7 @@
                         "type": "string",
                         "maxLength": 100
                     },
-                    "off_code": {
+                    "office_code": {
                         "type": "string",
                         "maxLength": 50
                     },
@@ -5337,7 +5400,7 @@
                         "type": "string",
                         "maxLength": 255
                     },
-                    "bran_code": {
+                    "branch_code": {
                         "type": "string",
                         "maxLength": 50
                     },
@@ -5355,20 +5418,20 @@
                     "rate_day": {
                         "type": "number"
                     },
-                    "rate_mon": {
+                    "rate_month": {
                         "type": "number"
                     },
                     "rate_year": {
                         "type": "number"
                     },
-                    "sep_date": {
+                    "separation_date": {
                         "type": [
                             "string",
                             "null"
                         ],
                         "format": "date-time"
                     },
-                    "sep_cause": {
+                    "separation_cause": {
                         "type": [
                             "string",
                             "null"
@@ -5376,22 +5439,22 @@
                         "maxLength": 255
                     },
                     "app_code": {
+                        "type": "number",
+                        "maximum": 50
+                    },
+                    "division_code": {
                         "type": "string",
                         "maxLength": 50
                     },
-                    "div_code": {
-                        "type": "string",
-                        "maxLength": 50
-                    },
-                    "divisions": {
+                    "division": {
                         "type": "string",
                         "maxLength": 255
                     },
-                    "sec_code": {
+                    "section_code": {
                         "type": "string",
                         "maxLength": 50
                     },
-                    "sections": {
+                    "section": {
                         "type": "string",
                         "maxLength": 255
                     },
@@ -5409,11 +5472,11 @@
                         ],
                         "maxLength": 50
                     },
-                    "grades": {
+                    "grade_code": {
                         "type": "string",
                         "maxLength": 50
                     },
-                    "steps": {
+                    "step": {
                         "type": "string",
                         "maxLength": 50
                     },
@@ -5428,24 +5491,24 @@
                 "required": [
                     "from_date",
                     "to_date",
-                    "desig_code",
+                    "designation_code",
                     "designation",
-                    "stat_code",
+                    "status_code",
                     "status",
-                    "off_code",
+                    "office_code",
                     "office",
-                    "bran_code",
+                    "branch_code",
                     "branch",
                     "rate_day",
-                    "rate_mon",
+                    "rate_month",
                     "rate_year",
                     "app_code",
-                    "div_code",
-                    "divisions",
-                    "sec_code",
-                    "sections",
-                    "grades",
-                    "steps"
+                    "division_code",
+                    "division",
+                    "section_code",
+                    "section",
+                    "grade_code",
+                    "step"
                 ],
                 "title": "StoreServiceRequest"
             },
@@ -6941,7 +7004,7 @@
                         ],
                         "format": "date-time"
                     },
-                    "desig_code": {
+                    "designation_code": {
                         "type": [
                             "string",
                             "null"
@@ -6949,10 +7012,13 @@
                         "maxLength": 50
                     },
                     "designation": {
-                        "type": "string",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "maxLength": 255
                     },
-                    "stat_code": {
+                    "status_code": {
                         "type": [
                             "string",
                             "null"
@@ -6966,7 +7032,7 @@
                         ],
                         "maxLength": 100
                     },
-                    "off_code": {
+                    "office_code": {
                         "type": [
                             "string",
                             "null"
@@ -6980,7 +7046,7 @@
                         ],
                         "maxLength": 255
                     },
-                    "bran_code": {
+                    "branch_code": {
                         "type": [
                             "string",
                             "null"
@@ -7008,7 +7074,7 @@
                         ],
                         "maxLength": 50
                     },
-                    "rate_mon": {
+                    "rate_month": {
                         "type": [
                             "string",
                             "null"
@@ -7022,14 +7088,14 @@
                         ],
                         "maxLength": 50
                     },
-                    "sep_date": {
+                    "separation_date": {
                         "type": [
                             "string",
                             "null"
                         ],
                         "format": "date-time"
                     },
-                    "sep_cause": {
+                    "separation_cause": {
                         "type": [
                             "string",
                             "null"
@@ -7043,28 +7109,28 @@
                         ],
                         "maxLength": 50
                     },
-                    "div_code": {
+                    "division_code": {
                         "type": [
                             "string",
                             "null"
                         ],
                         "maxLength": 50
                     },
-                    "divisions": {
+                    "division": {
                         "type": [
                             "string",
                             "null"
                         ],
                         "maxLength": 255
                     },
-                    "sec_code": {
+                    "section_code": {
                         "type": [
                             "string",
                             "null"
                         ],
                         "maxLength": 50
                     },
-                    "sections": {
+                    "section": {
                         "type": [
                             "string",
                             "null"
@@ -7085,14 +7151,14 @@
                         ],
                         "maxLength": 50
                     },
-                    "grades": {
+                    "grade_code": {
                         "type": [
                             "string",
                             "null"
                         ],
                         "maxLength": 50
                     },
-                    "steps": {
+                    "step": {
                         "type": [
                             "string",
                             "null"
@@ -7107,9 +7173,6 @@
                         "maxLength": 100
                     }
                 },
-                "required": [
-                    "designation"
-                ],
                 "title": "UpdateServiceRequest"
             }
         },

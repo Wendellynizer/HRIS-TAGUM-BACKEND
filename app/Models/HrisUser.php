@@ -46,8 +46,18 @@ class HrisUser extends Authenticatable
         ];
     }
 
+    public function hasRole(UserType ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
     public function isActive(): bool
     {
         return $this->status === UserStatus::Active;
+    }
+
+    public function getFullName(): string
+    {
+        return trim("{$this->firstname} {$this->lastname}");
     }
 }

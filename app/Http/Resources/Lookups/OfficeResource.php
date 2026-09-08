@@ -21,7 +21,7 @@ class OfficeResource extends JsonResource
             'abbr' => $this->Abbr,
             'ncode' => $this->NCode,
             'active' => $this->Active,
-            'divisions' => $this->whenLoaded('divisions', fn() => $this->divisions->map(fn($division) => [
+            'divisions' => $this->whenLoaded('divisions', fn () => $this->divisions->map(fn ($division) => [
                 'id' => $division->PMID,
                 'division_code' => $division->Codes,
                 'description' => $division->Descriptions,

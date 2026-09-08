@@ -48,9 +48,9 @@ class Service extends Model
     public function casts(): array
     {
         return [
-            'FromDate' => 'date',
-            'ToDate' => 'date',
-            'SepData' => 'date',
+            'FromDate' => 'date:Y-m-d',
+            'ToDate' => 'date:Y-m-d',
+            'SepData' => 'date:Y-m-d',
             'RateDay' => 'decimal:2',
             'RateMon' => 'decimal:2',
             'RateYear' => 'decimal:2',

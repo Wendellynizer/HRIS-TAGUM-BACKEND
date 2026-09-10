@@ -30,7 +30,7 @@ class Service extends Model
         'RateDay',
         'RateMon',
         'RateYear',
-        'SepData',
+        'SepDate',
         'SepCause',
         'AppCode',
         'DivCode',
@@ -50,7 +50,7 @@ class Service extends Model
         return [
             'FromDate' => 'date:Y-m-d',
             'ToDate' => 'date:Y-m-d',
-            'SepData' => 'date:Y-m-d',
+            'SepDate' => 'date:Y-m-d',
             'RateDay' => 'decimal:2',
             'RateMon' => 'decimal:2',
             'RateYear' => 'decimal:2',

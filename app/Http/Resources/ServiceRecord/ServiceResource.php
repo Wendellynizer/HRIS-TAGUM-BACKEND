@@ -31,7 +31,7 @@ class ServiceResource extends JsonResource
             'rate_day' => $this->RateDay,
             'rate_month' => $this->RateMon,
             'rate_year' => $this->RateYear,
-            'separation_date' => $this->SepData?->format('Y-m-d') ?? $this->SepData,
+            'separation_date' => $this->SepDate?->format('Y-m-d') ?? $this->SepDate,
             'separation_cause' => $this->SepCause,
             'app_code' => $this->AppCode,
             'division_code' => $this->DivCode,

@@ -19,7 +19,7 @@ class ServiceFieldMap
         'rate_day' => 'RateDay',
         'rate_month' => 'RateMon',
         'rate_year' => 'RateYear',
-        'separation_date' => 'SepData',
+        'separation_date' => 'SepDate',
         'separation_cause' => 'SepCause',
         'app_code' => 'AppCode',
         'division_code' => 'DivCode',

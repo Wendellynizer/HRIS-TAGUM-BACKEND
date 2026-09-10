@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Employee;
 
 use App\Constants\Constants;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\EmployeeProfile\EmployeeProfileResource;
 use App\Models\PersonalInfo;
+use App\Services\EmployeeProfileService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -62,41 +64,15 @@ class EmployeeProfileController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(PersonalInfo $employeeProfile)
+    public function show(PersonalInfo $employeeProfile, EmployeeProfileService $service): JsonResponse
     {
-        $employeeProfile->load([
-            'personalInfoAdditional:ID,ControlNo,FatherFirstname,FatherMiddlename,MotherFirstname,MotherMiddlename',
-            'educations:PMID,ControlNo,Education,School,Degree,Graduated',
-            'civilServices:PMID,ControlNo,CivilServe',
-            'trainings:PMID,ControlNo,Training,Dates,DateFrom,DateTo',
-            'services:PMID,ControlNo,FromDate,ToDate,Designation,Status,Office,RateDay,RateMon,SepData',
-            'remarks',
-        ]);
 
-        $employeeProfile->setVisible([
-            'PMID',
-            'ControlNo',
-            'Pics',
-            'Firstname',
-            'Middlename',
-            'Surname',
-            'Sex',
-            'CivilStatus',
-            'BloodType',
-            'BirthDate',
-            'BirthPlace',
-            'Address',
-            'FatherName',
-            'MotherName',
-            'personalInfoAdditional',
-            'educations',
-            'civilServices',
-            'trainings',
-            'services',
-            'remarks',
-        ]);
+        $employeeDetails = $service->getEmployeeProfileDetails($employeeProfile);
 
-        return response()->json($employeeProfile);
+        $employeeDetails->service_record_summary = $service->getServiceRecordSummary($employeeDetails->services);
+        $employeeDetails->government_record_summary = $service->getGovernmentRecordSummary($employeeDetails->services);
+
+        return response()->json(EmployeeProfileResource::make($employeeDetails));
     }
 
     /**
@@ -104,7 +80,7 @@ class EmployeeProfileController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        //! hell nah
     }
 
     /**
@@ -112,6 +88,6 @@ class EmployeeProfileController extends Controller
      */
     public function destroy(string $id)
     {
-        // ! no for now
+        //! hell nah
     }
 }

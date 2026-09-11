@@ -15,13 +15,6 @@ use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
-    public function me(Request $request): JsonResponse
-    {
-        return response()->json([
-            'user' => HrisUserResource::make($request->user()),
-        ]);
-    }
-
     public function login(LoginRequest $request): JsonResponse
     {
 

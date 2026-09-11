@@ -1,14 +1,16 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
-use Illuminate\Support\Facades\Request;
+use App\Http\Controllers\HrisUserController;
 use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/api/pds.php';
 require __DIR__.'/api/employeeProfile.php';
 require __DIR__.'/api/serviceRecord.php';
 require __DIR__.'/api/serviceChangeRequest.php';
+require __DIR__.'/api/userManagement.php';
 require __DIR__.'/api/lookups.php';
+require __DIR__.'/api/userProfile.php';
 
 // TODO: Add throttling middleware to prevent brute force attacks
 Route::post('/login', [AuthController::class, 'login'])
@@ -22,17 +24,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth:sanctum')
     ->name('logout');
 
-Route::get('/me', [AuthController::class, 'me'])
-    ->middleware('auth:sanctum')
+Route::get('/me', [HrisUserController::class, 'me'])
+    ->middleware(['auth:sanctum', 'isActive'])
     ->name('me');
-
-// ! test only
-Route::post('/test-file-upload', function (Request $request) {
-    $file = $request->file('file');
-    dd($file);
-    $file->store('uploads');
-
-    return response()->json([
-        'message' => 'File uploaded successfully',
-    ]);
-});

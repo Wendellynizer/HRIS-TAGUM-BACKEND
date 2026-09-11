@@ -23,6 +23,12 @@ class EnsureUserHasRole
 
         abort_unless($user instanceof HrisUser, HttpResponse::HTTP_UNAUTHORIZED);
 
+        abort_unless(
+            $user->isActive(),
+            HttpResponse::HTTP_FORBIDDEN,
+            'Your account is inactive. Please contact the administrator.'
+        );
+
         $allowedRoles = array_map(
             fn (string $role): UserType => UserType::from($role),
             $roles

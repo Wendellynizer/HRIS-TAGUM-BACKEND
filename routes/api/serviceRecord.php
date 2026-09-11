@@ -3,7 +3,7 @@
 use App\Http\Controllers\ServiceRecord\ServiceController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('auth:sanctum')
+Route::middleware(['auth:sanctum', 'isActive'])
     ->prefix('/service-records')
     ->name('service-records.')
     ->group(function () {

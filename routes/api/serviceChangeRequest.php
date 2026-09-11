@@ -4,7 +4,10 @@ use App\Http\Controllers\ServiceChangeRequestController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('/service-change-requests')
-    ->middleware('auth:sanctum')
+    ->middleware([
+        'auth:sanctum',
+        'isActive',
+    ])
     ->name('service-change-requests.')
     ->group(function () {
 

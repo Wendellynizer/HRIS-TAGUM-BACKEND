@@ -80,7 +80,7 @@ class EmployeeProfileController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //! hell nah
+        // ! hell nah
     }
 
     /**
@@ -88,6 +88,6 @@ class EmployeeProfileController extends Controller
      */
     public function destroy(string $id)
     {
-        //! hell nah
+        // ! hell nah
     }
 }

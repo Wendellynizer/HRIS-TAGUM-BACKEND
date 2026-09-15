@@ -1,15 +1,25 @@
 
 <?php
 
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserType;
+use App\Models\HrisUser;
 use App\Models\PersonalInfo;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\Sanctum;
 
 uses(DatabaseTransactions::class);
 
 beforeEach(function () {
     Storage::fake('public');
+
+    $admin = HrisUser::factory()->create([
+        'role' => UserType::SuperAdmin,
+        'status' => UserStatus::Active,
+    ]);
+    Sanctum::actingAs($admin, ['*']);
 });
 
 test('it uploads profile photo successfully and returns absolute url', function () {

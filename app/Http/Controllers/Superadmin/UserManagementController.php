@@ -77,14 +77,16 @@ class UserManagementController extends Controller
 
     public function show(HrisUser $user): JsonResponse
     {
-        abort_if($user->hasRole(UserType::SuperAdmin), 404);
+        abort_if($user->isSuperAdmin(), 404);
+
+        $user->load('permissions.module');
 
         return response()->json(HrisUserResource::make($user));
     }
 
     public function update(UpdateUserRequest $request, HrisUser $user): JsonResponse
     {
-        abort_if($user->hasRole(UserType::SuperAdmin), 404);
+        abort_if($user->isSuperAdmin(), 404);
 
         $user = $this->hrisUserService->update($user, $request->validated());
 
@@ -106,7 +108,7 @@ class UserManagementController extends Controller
 
     public function toggleAccountStatus(HrisUser $user): JsonResponse
     {
-        abort_if($user->hasRole(UserType::SuperAdmin), 404);
+        abort_if($user->isSuperAdmin(), 404);
 
         abort_if($user->status === UserStatus::Suspended, 422, 'Cannot toggle a suspended user.');
 

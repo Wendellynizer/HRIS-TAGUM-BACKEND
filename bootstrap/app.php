@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureHasModuleAccess;
 use App\Http\Middleware\EnsureIsActive;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Foundation\Application;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
             'isActive' => EnsureIsActive::class,
+            'module' => EnsureHasModuleAccess::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

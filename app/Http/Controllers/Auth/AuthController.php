@@ -56,6 +56,8 @@ class AuthController extends Controller
             $sessionQuery->delete();
         }
 
+        $user->load('permissions.module');
+
         return response()->json([
             'user' => HrisUserResource::make($user),
         ]);

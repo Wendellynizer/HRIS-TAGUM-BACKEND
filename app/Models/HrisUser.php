@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Enums\Module\ModuleAction;
 use App\Enums\User\UserStatus;
 use App\Enums\User\UserType;
+use App\Services\PermissionService;
 use Database\Factories\HrisUserFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -46,6 +49,11 @@ class HrisUser extends Authenticatable
         ];
     }
 
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === UserType::SuperAdmin;
+    }
+
     public function hasRole(UserType ...$roles): bool
     {
         return in_array($this->role, $roles, true);
@@ -61,6 +69,24 @@ class HrisUser extends Authenticatable
         return trim("{$this->firstname} {$this->lastname}");
     }
 
+    public function permissions(): HasMany
+    {
+        return $this->hasMany(HrisUserAccess::class, 'user_id', 'id');
+    }
+
+    /**
+     * Determine whether the user has permission to perform an action on a module.
+     */
+    public function canDo(string $mkey, ModuleAction|string $action): bool
+    {
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+
+        return app(PermissionService::class)->can($this, $mkey, $action);
+    }
+
+    // SCOPES FOR DATA FILTERING
     public function scopeSearch(Builder $query, ?string $search): Builder
     {
         $search = trim((string) $search);

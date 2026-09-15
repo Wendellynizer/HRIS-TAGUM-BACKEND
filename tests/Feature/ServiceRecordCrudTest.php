@@ -2,8 +2,11 @@
 
 use App\Enums\User\UserType;
 use App\Models\HrisUser;
+use App\Models\HrisUserAccess;
+use App\Models\ModuleAccess;
 use App\Models\PersonalInfo;
 use App\Models\Service;
+use App\Services\PermissionService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Laravel\Sanctum\Sanctum;
 
@@ -291,4 +294,33 @@ test('store returns 403 when user is not superadmin', function () {
     $response = $this->postJson(route('service-records.services.store', $this->person), $this->validServiceData);
 
     $response->assertForbidden();
+});
+
+test('store succeeds for regular admin when granted servicerecords add permission', function () {
+    $regularAdmin = HrisUser::factory()->create([
+        'role' => UserType::Admin,
+    ]);
+
+    $module = ModuleAccess::where('mkey', 'servicerecords')->first();
+    if (! $module) {
+        $this->markTestSkipped('servicerecords module not found.');
+    }
+
+    HrisUserAccess::create([
+        'user_id' => $regularAdmin->id,
+        'module_id' => $module->id,
+        'tview' => true,
+        'tadd' => true,
+        'tedit' => false,
+        'tdelete' => false,
+        'tprint' => false,
+    ]);
+
+    app(PermissionService::class)->flush($regularAdmin);
+
+    Sanctum::actingAs($regularAdmin, ['*']);
+
+    $response = $this->postJson(route('service-records.services.store', $this->person), $this->validServiceData);
+
+    $response->assertCreated();
 });

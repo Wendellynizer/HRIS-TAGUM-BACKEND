@@ -26,8 +26,6 @@ class ServiceChangeRequestService
     public function createAddRequest(PersonalInfo $employee, array $data): ServiceChangeRequest
     {
         return DB::transaction(function () use ($employee, $data) {
-            $this->ensureNoPendingRequest($employee->ControlNo);
-
             $newRequest = $this->serviceChangeRequestRepository->create([
                 'control_no' => $employee->ControlNo,
                 'service_id' => null,
@@ -49,7 +47,7 @@ class ServiceChangeRequestService
     public function createUpdateRequest(Service $service, array $data): ServiceChangeRequest
     {
         return DB::transaction(function () use ($service, $data) {
-            $this->ensureNoPendingRequest($service->ControlNo);
+            $this->ensureNoPendingForService($service->PMID);
 
             $newRequest = $this->serviceChangeRequestRepository->create([
                 'control_no' => $service->ControlNo,
@@ -72,7 +70,7 @@ class ServiceChangeRequestService
     public function createDeleteRequest(Service $service): ServiceChangeRequest
     {
         return DB::transaction(function () use ($service) {
-            $this->ensureNoPendingRequest($service->ControlNo);
+            $this->ensureNoPendingForService($service->PMID);
 
             $newRequest = $this->serviceChangeRequestRepository->create([
                 'control_no' => $service->ControlNo,
@@ -230,15 +228,15 @@ class ServiceChangeRequestService
         $this->serviceRecordService->deleteServiceRecord($service);
     }
 
-    public function hasPendingRequest(string $controlNo): bool
+    public function hasPendingForService(int|string $serviceId): bool
     {
-        return $this->serviceChangeRequestRepository->getCurrentPendingRequest($controlNo) !== null;
+        return $this->serviceChangeRequestRepository->hasPendingForService($serviceId);
     }
 
-    private function ensureNoPendingRequest(string $controlNo): void
+    private function ensureNoPendingForService(int|string $serviceId): void
     {
-        if ($this->hasPendingRequest($controlNo)) {
-            throw new UnprocessableEntityHttpException('You have a pending service record request.');
+        if ($this->hasPendingForService($serviceId)) {
+            throw new UnprocessableEntityHttpException('This service record has a pending change request.');
         }
     }
 }

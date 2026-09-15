@@ -654,3 +654,232 @@ test('index eager loads requestedBy and reviewedBy relations', function () {
     expect($item['requested_by']['name'])->toBe('Alice Requester');
     expect($item['reviewed_by']['name'])->toBe('Bob Reviewer');
 });
+
+test('requestAdd allows multiple add requests for same employee even when one is pending', function () {
+    Sanctum::actingAs($this->user, ['*']);
+
+    $firstResponse = $this->postJson(
+        route('service-change-requests.request-add', $this->person),
+        $this->validServiceData
+    );
+    $firstResponse->assertCreated();
+
+    $secondResponse = $this->postJson(
+        route('service-change-requests.request-add', $this->person),
+        [
+            ...$this->validServiceData,
+            'designation' => 'Senior Developer',
+        ]
+    );
+    $secondResponse->assertCreated();
+});
+
+test('requestUpdate is prevented when target service already has a pending change request', function () {
+    Sanctum::actingAs($this->user, ['*']);
+
+    $service = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2023-01-01',
+        'ToDate' => '2023-12-31',
+        'DesigCode' => 'ENG',
+        'Designation' => 'Civil Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1200.00,
+        'RateMon' => 26400.00,
+        'RateYear' => 316800.00,
+        'AppCode' => 2,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '15',
+        'Steps' => '2',
+    ]);
+
+    $firstResponse = $this->postJson(
+        route('service-change-requests.request-update', $service),
+        ['designation' => 'Lead Engineer']
+    );
+    $firstResponse->assertCreated();
+
+    $secondResponse = $this->postJson(
+        route('service-change-requests.request-update', $service),
+        ['designation' => 'Principal Engineer']
+    );
+    $secondResponse->assertStatus(422)
+        ->assertJson([
+            'message' => 'This service record has a pending change request.',
+        ]);
+});
+
+test('requestUpdate on service 2 is allowed even when service 1 has a pending change request', function () {
+    Sanctum::actingAs($this->user, ['*']);
+
+    $service1 = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2021-01-01',
+        'ToDate' => '2021-12-31',
+        'DesigCode' => 'ENG1',
+        'Designation' => 'Junior Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1000.00,
+        'RateMon' => 22000.00,
+        'RateYear' => 264000.00,
+        'AppCode' => 1,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '12',
+        'Steps' => '1',
+    ]);
+
+    $service2 = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2022-01-01',
+        'ToDate' => '2022-12-31',
+        'DesigCode' => 'ENG2',
+        'Designation' => 'Mid Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1200.00,
+        'RateMon' => 26400.00,
+        'RateYear' => 316800.00,
+        'AppCode' => 2,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '14',
+        'Steps' => '1',
+    ]);
+
+    $response1 = $this->postJson(
+        route('service-change-requests.request-update', $service1),
+        ['designation' => 'Senior Junior Engineer']
+    );
+    $response1->assertCreated();
+
+    $response2 = $this->postJson(
+        route('service-change-requests.request-update', $service2),
+        ['designation' => 'Senior Mid Engineer']
+    );
+    $response2->assertCreated();
+});
+
+test('requestDelete does not block another delete or update on other records', function () {
+    Sanctum::actingAs($this->user, ['*']);
+
+    $service1 = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2021-01-01',
+        'ToDate' => '2021-12-31',
+        'DesigCode' => 'ENG1',
+        'Designation' => 'Junior Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1000.00,
+        'RateMon' => 22000.00,
+        'RateYear' => 264000.00,
+        'AppCode' => 1,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '12',
+        'Steps' => '1',
+    ]);
+
+    $service2 = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2022-01-01',
+        'ToDate' => '2022-12-31',
+        'DesigCode' => 'ENG2',
+        'Designation' => 'Mid Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1200.00,
+        'RateMon' => 26400.00,
+        'RateYear' => 316800.00,
+        'AppCode' => 2,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '14',
+        'Steps' => '1',
+    ]);
+
+    $delResponse = $this->postJson(route('service-change-requests.request-delete', $service1));
+    $delResponse->assertCreated();
+
+    $updateResponse = $this->postJson(
+        route('service-change-requests.request-update', $service2),
+        ['designation' => 'Updated Second Service']
+    );
+    $updateResponse->assertCreated();
+});
+
+test('requestDelete is prevented when target service already has a pending change request', function () {
+    Sanctum::actingAs($this->user, ['*']);
+
+    $service = Service::create([
+        'ControlNo' => $this->person->ControlNo,
+        'FromDate' => '2023-01-01',
+        'ToDate' => '2023-12-31',
+        'DesigCode' => 'ENG',
+        'Designation' => 'Civil Engineer',
+        'StatCode' => 'REG',
+        'Status' => 'Regular',
+        'OffCode' => 'ENG-OFF',
+        'Office' => 'Engineering Office',
+        'BranCode' => 'BR-01',
+        'Branch' => 'Main Branch',
+        'RateDay' => 1200.00,
+        'RateMon' => 26400.00,
+        'RateYear' => 316800.00,
+        'AppCode' => 2,
+        'DivCode' => 'ENG-DIV',
+        'Divisions' => 'Engineering',
+        'SecCode' => 'ROAD-SEC',
+        'Sections' => 'Roads',
+        'Grades' => '15',
+        'Steps' => '2',
+    ]);
+
+    $updateResponse = $this->postJson(
+        route('service-change-requests.request-update', $service),
+        ['designation' => 'New Title']
+    );
+    $updateResponse->assertCreated();
+
+    $deleteResponse = $this->postJson(
+        route('service-change-requests.request-delete', $service)
+    );
+    $deleteResponse->assertStatus(422)
+        ->assertJson([
+            'message' => 'This service record has a pending change request.',
+        ]);
+});

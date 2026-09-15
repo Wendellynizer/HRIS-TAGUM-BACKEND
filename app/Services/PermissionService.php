@@ -81,11 +81,11 @@ class PermissionService
                 continue;
             }
             $map[$moduleKey] = [
-                ModuleAction::View->value   => (bool) $record->tview,
-                ModuleAction::Add->value    => (bool) $record->tadd,
-                ModuleAction::Edit->value   => (bool) $record->tedit,
+                ModuleAction::View->value => (bool) $record->tview,
+                ModuleAction::Add->value => (bool) $record->tadd,
+                ModuleAction::Edit->value => (bool) $record->tedit,
                 ModuleAction::Delete->value => (bool) $record->tdelete,
-                ModuleAction::Print->value  => (bool) $record->tprint,
+                ModuleAction::Print->value => (bool) $record->tprint,
             ];
         }
 

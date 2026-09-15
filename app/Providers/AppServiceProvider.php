@@ -3,8 +3,11 @@
 namespace App\Providers;
 
 use App\Database\Schema\Grammars\SqlServerLegacyGrammar;
+use App\Models\HrisUser;
+use App\Services\PermissionService;
 use Illuminate\Database\Connection;
 use Illuminate\Database\SqlServerConnection;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -14,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(PermissionService::class);
     }
 
     /**
@@ -29,6 +32,14 @@ class AppServiceProvider extends ServiceProvider
             $conn->setSchemaGrammar($grammar);
 
             return $conn;
+        });
+
+        Gate::before(function (HrisUser $user, string $ability) {
+            if ($user->isSuperAdmin()) {
+                return true;
+            }
+
+            return null;
         });
     }
 }

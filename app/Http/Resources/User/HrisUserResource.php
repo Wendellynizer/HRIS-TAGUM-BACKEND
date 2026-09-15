@@ -3,6 +3,7 @@
 namespace App\Http\Resources\User;
 
 use App\Enums\User\UserType;
+use App\Http\Resources\HrisUserAccessResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -33,6 +34,9 @@ class HrisUserResource extends JsonResource
                 : null,
             'user_position' => $this->user_position,
             'last_login_at' => $this->last_login_at,
+            'permissions' => $this->whenLoaded('permissions', function () {
+                return HrisUserAccessResource::collection($this->permissions);
+            }),
         ];
     }
 }

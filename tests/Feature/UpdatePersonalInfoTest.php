@@ -1,11 +1,23 @@
 <?php
 
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserType;
+use App\Models\HrisUser;
 use App\Models\PersonalInfo;
 use App\Services\PersonalInfoService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Laravel\Sanctum\Sanctum;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 uses(DatabaseTransactions::class);
+
+beforeEach(function () {
+    $admin = HrisUser::factory()->create([
+        'role' => UserType::SuperAdmin,
+        'status' => UserStatus::Active,
+    ]);
+    Sanctum::actingAs($admin, ['*']);
+});
 
 /**
  * Helper to create a base PersonalInfo model for testing.

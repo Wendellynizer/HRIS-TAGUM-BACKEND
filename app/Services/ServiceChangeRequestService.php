@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Enums\ApprovalStatus;
 use App\Enums\UpdateType;
-use App\Enums\User\UserType;
 use App\Models\PersonalInfo;
 use App\Models\Service;
 use App\Models\ServiceChangeRequest;
@@ -100,7 +99,7 @@ class ServiceChangeRequestService
             throw new UnprocessableEntityHttpException('Only pending requests can be cancelled.');
         }
 
-        if ($request->requested_by !== $userId && ! auth()->user()?->hasRole(UserType::SuperAdmin)) {
+        if ($request->requested_by !== $userId && ! auth()->user()?->isSuperAdmin()) {
             throw new AccessDeniedHttpException('You are not authorized to cancel this request.');
         }
 

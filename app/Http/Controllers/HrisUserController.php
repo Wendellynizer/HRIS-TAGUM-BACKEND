@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\User\UpdateUserPasswordRequest;
 use App\Http\Requests\User\UpdateUserRequest;
+use App\Http\Resources\HrisUserAccessResource;
 use App\Http\Resources\User\HrisUserResource;
 use App\Services\HrisUserService;
 use Illuminate\Http\JsonResponse;
@@ -17,9 +18,22 @@ class HrisUserController extends Controller
 
     public function me(Request $request): JsonResponse
     {
+        $user = $request->user();
+        $user->load('permissions.module');
+
         return response()->json([
-            'user' => HrisUserResource::make($request->user()),
+            'user' => HrisUserResource::make($user),
         ]);
+    }
+
+    public function permissions(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $user->load('permissions.module');
+
+        return response()->json(
+            HrisUserAccessResource::collection($user->permissions)
+        );
     }
 
     public function update(UpdateUserRequest $request): JsonResponse

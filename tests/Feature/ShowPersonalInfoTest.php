@@ -1,10 +1,22 @@
 <?php
 
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserType;
+use App\Models\HrisUser;
 use App\Services\PersonalInfoService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
+use Laravel\Sanctum\Sanctum;
 
 uses(DatabaseTransactions::class);
+
+beforeEach(function () {
+    $admin = HrisUser::factory()->create([
+        'role' => UserType::SuperAdmin,
+        'status' => UserStatus::Active,
+    ]);
+    Sanctum::actingAs($admin, ['*']);
+});
 
 test('show returns all relations except personalDiversity and runs efficiently', function () {
     $service = app(PersonalInfoService::class);

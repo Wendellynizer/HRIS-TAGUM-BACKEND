@@ -10,7 +10,34 @@ class ModuleAccessLookupController extends Controller
 {
     public function moduleAccesses()
     {
-        $modules = ModuleAccess::orderBy('ordr')->get();
+        $modules = ModuleAccess::whereIn(
+            'mkey',
+            [
+                'employeesPDS',
+                'employeesprofile',
+                'servicerecords',
+
+                'libraryoffice',
+                'librarydivision',
+                'librarysection',
+                'libraryunit',
+                'librarystatus',
+                // 'librarybranch',
+                // 'libraryeligibility',
+                'libraryidcategory',
+                'salaryschedule',
+                'librarydesignation',
+                'signatorymayor',
+                'signatorybudget',
+                'signatoryregularappointment',
+                'signatoryacctg',
+                // 'dateJO'
+
+                'usersetup',
+                'useraccess',
+                'logs',
+            ]
+        )->orderBy('ordr')->get();
 
         $grouped = [
             'admin' => [],
@@ -27,7 +54,7 @@ class ModuleAccessLookupController extends Controller
             }
 
             $item = $module->toArray();
-            $item['module_name'] = $category->prefix().$module->mtext;
+            $item['module_name'] = $category->prefix() . $module->mtext;
 
             $grouped[$category->group()][] = $item;
         }

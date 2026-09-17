@@ -5,19 +5,19 @@ namespace App\Http\Controllers\Lookup;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Lookups\DesignationResource;
 use App\Http\Resources\Lookups\DivisionResource;
+use App\Http\Resources\Lookups\EmployeeStatusResource;
 use App\Http\Resources\Lookups\OfficeResource;
 use App\Http\Resources\Lookups\SectionResource;
-use App\Http\Resources\Lookups\WorkStatusResource;
 use App\Models\Branch;
 use App\Models\CivilService;
 use App\Models\Designation;
 use App\Models\Division;
 use App\Models\Education;
+use App\Models\EmployeeStatus;
 use App\Models\Office;
 use App\Models\Salary;
 use App\Models\SalarySchedule;
 use App\Models\Section;
-use App\Models\WorkStatus;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -124,7 +124,7 @@ class LookupController extends Controller
     }
 
     /**
-     * lookups.work-statuses.
+     * lookups.employee-statuses.
      *
      * @response array{
      *      id: int,
@@ -138,14 +138,14 @@ class LookupController extends Controller
      *      }
      * }
      */
-    public function workStatuses(): JsonResponse
+    public function employeeStatuses(): JsonResponse
     {
-        $workStatuses = WorkStatus::query()
+        $employeeStatuses = EmployeeStatus::query()
             ->with(['designations'])
             ->orderBy('Descriptions')
             ->get();
 
-        return response()->json(WorkStatusResource::collection($workStatuses));
+        return response()->json(EmployeeStatusResource::collection($employeeStatuses));
     }
 
     /**

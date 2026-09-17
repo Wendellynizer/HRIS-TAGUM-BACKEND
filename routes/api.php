@@ -12,6 +12,7 @@ require __DIR__.'/api/serviceChangeRequest.php';
 require __DIR__.'/api/userManagement.php';
 require __DIR__.'/api/lookups.php';
 require __DIR__.'/api/userProfile.php';
+require __DIR__.'/api/libraries.php';
 
 // TODO: Add throttling middleware to prevent brute force and DoS attacks
 Route::post('/login', [AuthController::class, 'login'])
@@ -29,8 +30,8 @@ Route::get('/me', [HrisUserController::class, 'me'])
     ->middleware(['auth:sanctum', 'isActive'])
     ->name('me');
 
-Route::get('/modules', function () {
-    $modules = ModuleAccess::all();
+// Route::get('/modules', function () {
+//     $modules = ModuleAccess::all();
 
-    return response()->json($modules);
-});
+//     return response()->json($modules);
+// });

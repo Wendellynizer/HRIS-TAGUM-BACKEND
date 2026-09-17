@@ -18,6 +18,7 @@ class DesignationResource extends JsonResource
             'id' => $this->PMID,
             'designation_code' => $this->Codes,
             'description' => $this->Descriptions,
+            'status' => $this->Status,
             'grade' => $this->Grade,
         ];
     }

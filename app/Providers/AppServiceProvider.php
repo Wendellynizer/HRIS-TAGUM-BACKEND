@@ -2,11 +2,14 @@
 
 namespace App\Providers;
 
+use App\Constants\Constants;
 use App\Database\Schema\Grammars\SqlServerLegacyGrammar;
 use App\Models\HrisUser;
 use App\Services\PermissionService;
 use Illuminate\Database\Connection;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\SqlServerConnection;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -40,6 +43,20 @@ class AppServiceProvider extends ServiceProvider
             }
 
             return null;
+        });
+
+        Builder::macro('apiSort', function (Request $request, array $sortableColumns, string $defaultSort = 'id') {
+            $direction = strtolower((string) $request->input('sortDirection')) === 'desc' ? 'desc' : 'asc';
+            $sortBy = strtolower((string) $request->input('sortBy', $defaultSort));
+            $column = $sortableColumns[$sortBy] ?? $sortableColumns[$defaultSort] ?? $defaultSort;
+
+            return $this->orderBy($column, $direction);
+        });
+
+        Builder::macro('apiPaginate', function (Request $request) {
+            $perPage = max(1, min((int) $request->input('perPage', Constants::RECORDS_PER_PAGE), 100));
+
+            return $this->paginate($perPage);
         });
     }
 }

@@ -20,7 +20,7 @@ Route::prefix('lookups')
         Route::get('/educations', [LookupController::class, 'educations'])->name('educations');
         // Route::get('/salaries', [LookupController::class, 'salaries'])->name('salaries');
 
-        Route::get('/status', [LookupController::class, 'workStatuses'])->name('status');
+        Route::get('/status', [LookupController::class, 'employeeStatuses'])->name('status');
         // Route::get('/designations', [LookupController::class, 'designations'])->name('designations');
         Route::get('/offices', [LookupController::class, 'offices'])->name('offices');
         // Route::get('/divisions', [LookupController::class, 'divisions'])->name('divisions');

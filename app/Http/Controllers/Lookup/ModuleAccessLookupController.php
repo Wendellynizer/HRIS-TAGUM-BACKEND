@@ -22,8 +22,8 @@ class ModuleAccessLookupController extends Controller
                 'librarysection',
                 'libraryunit',
                 'librarystatus',
-                // 'librarybranch',
-                // 'libraryeligibility',
+                'librarybranch',
+                'libraryeligibility',
                 'libraryidcategory',
                 'salaryschedule',
                 'librarydesignation',
@@ -54,7 +54,7 @@ class ModuleAccessLookupController extends Controller
             }
 
             $item = $module->toArray();
-            $item['module_name'] = $category->prefix() . $module->mtext;
+            $item['module_name'] = $category->prefix().$module->mtext;
 
             $grouped[$category->group()][] = $item;
         }

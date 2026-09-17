@@ -5,7 +5,7 @@ namespace App\Http\Resources\Lookups;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class WorkStatusResource extends JsonResource
+class UnitResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -16,9 +16,12 @@ class WorkStatusResource extends JsonResource
     {
         return [
             'id' => $this->PMID,
-            'code' => $this->Codes,
+            'office_code' => $this->OffCodes,
+            'division_code' => $this->DivCodes,
+            'section_code' => $this->SecCodes,
+            'unit_code' => $this->Codes,
             'description' => $this->Descriptions,
-            'designations' => DesignationResource::collection($this->whenLoaded('designations')),
+            'abbr' => $this->Abbr,
         ];
     }
 }

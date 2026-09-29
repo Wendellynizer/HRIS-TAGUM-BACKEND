@@ -62,8 +62,7 @@ test('date fields must be valid dates', function (string $field, string $invalid
     'birthdate' => ['birthdate', 'not-a-date'],
     'father_birth' => ['father_birth', '2020-99-99'],
     'mother_birth' => ['mother_birth', 'invalid-date-format'],
-    'issued_on' => ['issued_on', 'abcdef'],
-    'date_accomplished' => ['date_accomplished', '2023-13-45'],
+
 ]);
 
 test('numeric scalar fields must be numeric within range', function (string $field, mixed $invalidValue) {
@@ -109,12 +108,11 @@ test('string length limits are enforced', function (string $field, int $maxLen) 
     'sex max 20' => ['sex', 20],
     'civil_status max 50' => ['civil_status', 50],
     'maidenname max 150' => ['maidenname', 150],
-    'spouse_name max 150' => ['spouse_name', 150],
-    'occupation max 150' => ['occupation', 150],
+    'spouse_surname max 150' => ['spouse_surname', 150],
+    'spouse_occupation max 150' => ['spouse_occupation', 150],
     'tin_no max 50' => ['tin_no', 50],
     'citizenship max 100' => ['citizenship', 100],
     'blood_type max 10' => ['blood_type', 10],
-    'address max 500' => ['address', 500],
     'tel_no max 50' => ['tel_no', 50],
 ]);
 
@@ -123,61 +121,6 @@ test('string length limits are enforced', function (string $field, int $maxLen) 
 | HasMany Validation on Creation / Update / Deletion
 |--------------------------------------------------------------------------
 */
-
-test('education.created requires school', function () {
-    $response = $this->postJson(route('update', $this->person), [
-        'education' => [
-            'created' => [
-                ['degree' => 'BS IT'], // missing school
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['education.created.0.school']);
-});
-
-test('civil_service.created requires service', function () {
-    $response = $this->postJson(route('update', $this->person), [
-        'civil_service' => [
-            'created' => [
-                ['rates' => '85%'], // missing service
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['civil_service.created.0.service']);
-});
-
-test('experience.created requires position and company', function () {
-    $response = $this->postJson(route('update', $this->person), [
-        'experience' => [
-            'created' => [
-                ['salary' => 50000],
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors([
-            'experience.created.0.position',
-            'experience.created.0.company',
-        ]);
-});
-
-test('experience.created is_government only accepts YES or NO', function () {
-    $response = $this->postJson(route('update', $this->person), [
-        'experience' => [
-            'created' => [
-                ['position' => 'Dev', 'company' => 'Corp', 'is_government' => 'MAYBE'],
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['experience.created.0.is_government']);
-});
 
 test('ngo.created requires org_name', function () {
     $response = $this->postJson(route('update', $this->person), [

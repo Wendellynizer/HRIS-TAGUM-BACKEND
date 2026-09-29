@@ -48,14 +48,15 @@ class PersonalInfoMapper
             'pwd' => ! empty($data['pwd']) && is_array($data['pwd'])
                 ? $this->mapFields($data['pwd'], PersonalInfoFieldMap::PWD_MAP)
                 : [],
+
             'children' => ! empty($data['children'])
                 ? $this->mapList($data['children'], $hasMany['children']['fields'])
                 : [],
-            'education' => ! empty($data['education'])
-                ? $this->mapList($data['education'], $hasMany['education']['fields'])
-                : [],
             'civil_service' => ! empty($data['civil_service'])
                 ? $this->mapList($data['civil_service'], $hasMany['civil_service']['fields'])
+                : [],
+            'education' => ! empty($data['education'])
+                ? $this->mapList($data['education'], $hasMany['education']['fields'])
                 : [],
             'experience' => ! empty($data['experience'])
                 ? $this->mapList($data['experience'], $hasMany['experience']['fields'])

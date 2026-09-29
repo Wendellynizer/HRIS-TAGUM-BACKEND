@@ -27,10 +27,8 @@ class UpdatePersonalInfoRequest extends FormRequest
             ...$this->personalRules(),
             ...$this->personalAdditionalRules(),
             ...$this->pwdRules(),
-            ...$this->childrenRules(),
-            ...$this->educationRules(),
-            ...$this->civilServiceRules(),
-            ...$this->experienceRules(),
+            // Extracted to granular endpoints:
+            // children, education, civil_service, experience
             ...$this->ngoRules(),
             ...$this->nonAcademicRules(),
             ...$this->organizationRules(),
@@ -173,118 +171,6 @@ class UpdatePersonalInfoRequest extends FormRequest
             'personal_addt.gender' => ['sometimes', 'required', 'string', 'max:20'],
             'personal_addt.citizenship_status' => ['sometimes', 'nullable', 'string', 'max:100'],
             'personal_addt.birth_country' => ['sometimes', 'nullable', 'string', 'max:100'],
-        ];
-    }
-
-    private function childrenRules(): array
-    {
-        return [
-            // * xChildren
-            'children' => ['sometimes', 'array'],
-            'children.created' => ['sometimes', 'array'],
-            'children.created.*.child_name' => ['required', 'string', 'max:150'],
-            'children.created.*.birthdate' => ['required', 'date'],
-
-            'children.updated' => ['sometimes', 'array'],
-            'children.updated.*.pmid' => ['required', 'integer'],
-            'children.updated.*.child_name' => ['sometimes', 'string', 'max:150'],
-            'children.updated.*.birthdate' => ['sometimes', 'date'],
-
-            'children.deleted' => ['sometimes', 'array'],
-            'children.deleted.*' => ['required', 'integer'],
-        ];
-    }
-
-    private function educationRules(): array
-    {
-        return [
-            // * xEducation
-            'education' => ['sometimes', 'array'],
-            'education.created.*.education' => ['required', 'string', 'max:255'],
-            'education.created.*.school' => ['required', 'string', 'max:255'],
-            'education.created.*.code' => ['required', 'string', 'max:100'],
-            'education.created.*.degree' => ['required', 'string', 'max:255'],
-            'education.created.*.num_units' => ['nullable', 'numeric'],
-            'education.created.*.year_level' => ['nullable', 'string', 'max:100'],
-            'education.created.*.date_attended' => ['required', 'string', 'max:100'],
-            'education.created.*.honors' => ['nullable', 'string', 'max:255'],
-            'education.created.*.graduated' => ['required', 'string', 'max:50', Rule::in(['YES', 'NO'])],
-            'education.created.*.orders' => ['integer'],
-
-            'education.updated' => ['sometimes', 'array'],
-            'education.updated.*.pmid' => ['required', 'integer'],
-            'education.updated.*.education' => ['sometimes', 'required', 'string', 'max:255'],
-            'education.updated.*.school' => ['sometimes', 'required', 'string', 'max:255'],
-            'education.updated.*.code' => ['sometimes', 'required', 'string', 'max:100'],
-            'education.updated.*.degree' => ['sometimes', 'required', 'string', 'max:255'],
-            'education.updated.*.num_units' => ['sometimes', 'nullable', 'numeric'],
-            'education.updated.*.year_level' => ['sometimes', 'nullable', 'string', 'max:100'],
-            'education.updated.*.date_attended' => ['sometimes', 'required', 'string', 'max:100'],
-            'education.updated.*.honors' => ['sometimes', 'nullable', 'string', 'max:255'],
-            'education.updated.*.graduated' => ['sometimes', 'required', 'string', 'max:50', Rule::in(['YES', 'NO'])],
-            'education.updated.*.orders' => ['sometimes', 'integer'],
-
-            'education.deleted' => ['sometimes', 'array'],
-            'education.deleted.*' => ['required', 'integer'],
-        ];
-    }
-
-    private function civilServiceRules(): array
-    {
-        return [
-            // * xCivilService
-            'civil_service' => ['sometimes', 'array'],
-            'civil_service.created' => ['sometimes', 'array'],
-            'civil_service.created.*.code' => ['required', 'string', 'max:100'],
-            'civil_service.created.*.service' => ['required', 'string', 'max:255'],
-            'civil_service.created.*.dates' => ['required', 'date'],
-            'civil_service.created.*.rates' => ['numeric', 'decimal:0,2', 'max:100'],
-            'civil_service.created.*.place' => ['required', 'string', 'max:255'],
-            'civil_service.created.*.license_no' => ['nullable', 'string', 'max:100'],
-            'civil_service.created.*.license_date' => ['nullable', 'date'],
-
-            'civil_service.updated' => ['sometimes', 'array'],
-            'civil_service.updated.*.pmid' => ['required', 'integer'],
-            'civil_service.updated.*.code' => ['sometimes', 'required', 'string', 'max:100'],
-            'civil_service.updated.*.service' => ['sometimes', 'required', 'string', 'max:255'],
-            'civil_service.updated.*.dates' => ['sometimes', 'required', 'date'],
-            'civil_service.updated.*.rates' => ['sometimes', 'decimal:0,2', 'max:100'],
-            'civil_service.updated.*.place' => ['sometimes', 'required', 'string', 'max:255'],
-            'civil_service.updated.*.license_no' => ['sometimes', 'nullable', 'string', 'max:100'],
-            'civil_service.updated.*.license_date' => ['sometimes', 'nullable', 'date'],
-
-            'civil_service.deleted' => ['sometimes', 'array'],
-            'civil_service.deleted.*' => ['required', 'integer'],
-        ];
-    }
-
-    private function experienceRules(): array
-    {
-        return [
-            // * xWorkExperience
-            'experience' => ['sometimes', 'array'],
-            'experience.created.*.date_from' => ['required', 'date'],
-            'experience.created.*.date_to' => ['required', 'date'],
-            'experience.created.*.position' => ['required', 'string', 'max:200'],
-            'experience.created.*.company' => ['required', 'string', 'max:200'],
-            'experience.created.*.salary' => ['required', 'numeric', 'decimal:0,2'],
-            'experience.created.*.grade' => ['nullable', 'string', 'max:50'],
-            'experience.created.*.status' => ['required', 'string', 'max:50'],
-            'experience.created.*.is_government' => ['required', 'string', 'max:5', Rule::in(['YES', 'NO'])],
-
-            'experience.updated' => ['sometimes', 'array'],
-            'experience.updated.*.id' => ['required', 'integer'],
-            'experience.updated.*.date_from' => ['sometimes', 'required', 'date'],
-            'experience.updated.*.date_to' => ['sometimes', 'required', 'date'],
-            'experience.updated.*.position' => ['sometimes', 'required', 'string', 'max:255'],
-            'experience.updated.*.company' => ['sometimes', 'required', 'string', 'max:255'],
-            'experience.updated.*.salary' => ['sometimes', 'required', 'numeric'],
-            'experience.updated.*.grade' => ['sometimes', 'nullable', 'string', 'max:100'],
-            'experience.updated.*.status' => ['sometimes', 'required', 'string', 'max:100'],
-            'experience.updated.*.is_government' => ['sometimes', 'required', 'string', Rule::in(['YES', 'NO'])],
-
-            'experience.deleted' => ['sometimes', 'array'],
-            'experience.deleted.*' => ['required', 'integer'],
         ];
     }
 

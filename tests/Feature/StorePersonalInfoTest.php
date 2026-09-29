@@ -21,34 +21,6 @@ class StorePersonalInfoTest extends TestCase
             'civil_status' => 'Single',
             'birthdate' => '1995-01-15',
 
-            'children' => [
-                [
-                    'child_name' => 'Child One',
-                    'birthdate' => '2020-01-01',
-                ],
-                [
-                    'child_name' => 'Child Two',
-                    'birthdate' => '2022-01-01',
-                ],
-            ],
-
-            'education' => [
-                [
-                    'school' => 'Test University',
-                    'degree' => 'Bachelor of Science',
-                    'date_attended' => '2013-2017',
-                ],
-            ],
-
-            'experience' => [
-                [
-                    'date_from' => '2020-01-01',
-                    'date_to' => '2022-12-31',
-                    'position' => 'Developer',
-                    'company' => 'Test Company',
-                ],
-            ],
-
             'skills_list' => [
                 [
                     'skill_name' => 'PHP',
@@ -78,22 +50,6 @@ class StorePersonalInfoTest extends TestCase
             'Firstname' => 'John',
         ]);
 
-        $this->assertDatabaseHas('xChildren', [
-            'ControlNo' => $personalInfo->ControlNo,
-            'ChildName' => 'Child One',
-        ]);
-        $this->assertDatabaseHas('xChildren', [
-            'ControlNo' => $personalInfo->ControlNo,
-            'ChildName' => 'Child Two',
-        ]);
-        $this->assertDatabaseHas('xEducation', [
-            'ControlNo' => $personalInfo->ControlNo,
-            'School' => 'Test University',
-        ]);
-        $this->assertDatabaseHas('xExperience', [
-            'ControlNo' => $personalInfo->ControlNo,
-            'WCompany' => 'Test Company',
-        ]);
         $this->assertDatabaseHas('xSkills', [
             'ControlNo' => $personalInfo->ControlNo,
             'Skills' => 'PHP',

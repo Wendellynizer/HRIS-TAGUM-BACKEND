@@ -203,10 +203,8 @@ class PersonalInfoRepository
 
         $validIds = $this->extractValidIds($ids, null, $relationName, 'delete');
 
-        $relation->whereIn($primaryKey, $validIds)->delete();
-
-        //  $deletedCount = $relation->whereIn($primaryKey, $validIds)->delete();
-        // $this->assertOwnsAll($deletedCount, count($validIds), $relationName, 'delete');
+        $deletedCount = $relation->whereIn($primaryKey, $validIds)->delete();
+        $this->assertOwnsAll($deletedCount, count($validIds), $relationName, 'delete');
     }
 
     /**

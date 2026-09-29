@@ -97,8 +97,8 @@ test('it updates multiple scalar fields and questionnaire flags', function () {
     $updated = $service->update($person, [
         'surname' => 'UpdatedSurname',
         'civil_status' => 'Married',
-        'spouse_name' => 'Maria Santos',
-        'occupation' => 'Engineer',
+        'spouse_surname' => 'Maria Santos',
+        'spouse_occupation' => 'Engineer',
         'tin_no' => '123-456-789',
         'gsis_no' => 'GSIS-999',
         'pagibig_no' => 'PAG-888',
@@ -235,181 +235,6 @@ test('it overwrites nullable personal additional fields with null when null is e
 | HasMany Relations CRUD Tests (All 10 Relations)
 |--------------------------------------------------------------------------
 */
-
-test('it performs created, updated, and deleted operations on children in single update', function () {
-    $service = app(PersonalInfoService::class);
-    $person = createBasePersonalInfo([
-        'children' => [
-            ['child_name' => 'Child 1', 'birthdate' => '2015-01-01'],
-            ['child_name' => 'Child 2', 'birthdate' => '2017-02-02'],
-        ],
-    ]);
-
-    $child1 = $person->children()->where('ChildName', 'Child 1')->first();
-    $child2 = $person->children()->where('ChildName', 'Child 2')->first();
-
-    $updated = $service->update($person, [
-        'children' => [
-            'created' => [
-                ['child_name' => 'Child 3 (New)', 'birthdate' => '2021-03-03'],
-            ],
-            'updated' => [
-                ['pmid' => $child1->PMID, 'child_name' => 'Child 1 (Renamed)'],
-            ],
-            'deleted' => [
-                $child2->PMID,
-            ],
-        ],
-    ]);
-
-    expect($updated->children)->toHaveCount(2);
-
-    $this->assertDatabaseHas('xChildren', [
-        'PMID' => $child1->PMID,
-        'ControlNo' => $person->ControlNo,
-        'ChildName' => 'Child 1 (Renamed)',
-    ]);
-
-    $this->assertDatabaseHas('xChildren', [
-        'ControlNo' => $person->ControlNo,
-        'ChildName' => 'Child 3 (New)',
-    ]);
-
-    $this->assertDatabaseMissing('xChildren', [
-        'PMID' => $child2->PMID,
-    ]);
-});
-
-test('it performs created, updated, and deleted operations on education in single update', function () {
-    $service = app(PersonalInfoService::class);
-    $person = createBasePersonalInfo([
-        'education' => [
-            ['school' => 'School A', 'degree' => 'BS IT', 'date_attended' => '2010-2014'],
-            ['school' => 'School B', 'degree' => 'High School', 'date_attended' => '2006-2010'],
-        ],
-    ]);
-
-    $eduA = $person->educations()->where('School', 'School A')->first();
-    $eduB = $person->educations()->where('School', 'School B')->first();
-
-    $updated = $service->update($person, [
-        'education' => [
-            'created' => [
-                ['school' => 'Graduate School', 'degree' => 'MS IT', 'date_attended' => '2015-2017'],
-            ],
-            'updated' => [
-                ['pmid' => $eduA->PMID, 'school' => 'School A Updated', 'honors' => 'Cum Laude'],
-            ],
-            'deleted' => [
-                $eduB->PMID,
-            ],
-        ],
-    ]);
-
-    $this->assertDatabaseHas('xEducation', [
-        'PMID' => $eduA->PMID,
-        'ControlNo' => $person->ControlNo,
-        'School' => 'School A Updated',
-        'Honors' => 'Cum Laude',
-    ]);
-
-    $this->assertDatabaseHas('xEducation', [
-        'ControlNo' => $person->ControlNo,
-        'School' => 'Graduate School',
-        'Degree' => 'MS IT',
-    ]);
-
-    $this->assertDatabaseMissing('xEducation', [
-        'PMID' => $eduB->PMID,
-    ]);
-});
-
-test('it performs created, updated, and deleted operations on civil service in single update', function () {
-    $service = app(PersonalInfoService::class);
-    $person = createBasePersonalInfo([
-        'civil_service' => [
-            ['service' => 'CS Sub-Professional', 'rates' => '82.50'],
-            ['service' => 'Barangay Eligibility', 'rates' => 'Passed'],
-        ],
-    ]);
-
-    $cs1 = $person->civilServices()->where('CivilServe', 'CS Sub-Professional')->first();
-    $cs2 = $person->civilServices()->where('CivilServe', 'Barangay Eligibility')->first();
-
-    $service->update($person, [
-        'civil_service' => [
-            'created' => [
-                ['service' => 'CS Professional', 'rates' => '88.00', 'place' => 'Davao City'],
-            ],
-            'updated' => [
-                ['pmid' => $cs1->PMID, 'rates' => '85.00'],
-            ],
-            'deleted' => [
-                $cs2->PMID,
-            ],
-        ],
-    ]);
-
-    $this->assertDatabaseHas('xCivilService', [
-        'PMID' => $cs1->PMID,
-        'ControlNo' => $person->ControlNo,
-        'Rates' => '85.00',
-    ]);
-
-    $this->assertDatabaseHas('xCivilService', [
-        'ControlNo' => $person->ControlNo,
-        'CivilServe' => 'CS Professional',
-        'Rates' => '88.00',
-    ]);
-
-    $this->assertDatabaseMissing('xCivilService', [
-        'PMID' => $cs2->PMID,
-    ]);
-});
-
-test('it performs created, updated, and deleted operations on work experience in single update', function () {
-    $service = app(PersonalInfoService::class);
-    $person = createBasePersonalInfo([
-        'experience' => [
-            ['position' => 'Junior Dev', 'company' => 'Company Alpha', 'salary' => 25000, 'is_government' => 'NO'],
-            ['position' => 'Intern', 'company' => 'Company Beta', 'salary' => 10000, 'is_government' => 'NO'],
-        ],
-    ]);
-
-    $exp1 = $person->workExperiences()->where('WPosition', 'Junior Dev')->first();
-    $exp2 = $person->workExperiences()->where('WPosition', 'Intern')->first();
-
-    $service->update($person, [
-        'experience' => [
-            'created' => [
-                ['position' => 'Senior Dev', 'company' => 'Company Gamma', 'salary' => 60000, 'is_government' => 'YES'],
-            ],
-            'updated' => [
-                ['id' => $exp1->ID, 'position' => 'Mid Dev', 'salary' => 40000],
-            ],
-            'deleted' => [
-                $exp2->ID,
-            ],
-        ],
-    ]);
-
-    $this->assertDatabaseHas('xExperience', [
-        'ID' => $exp1->ID,
-        'CONTROLNO' => $person->ControlNo,
-        'WPosition' => 'Mid Dev',
-        'WSalary' => 40000,
-    ]);
-
-    $this->assertDatabaseHas('xExperience', [
-        'CONTROLNO' => $person->ControlNo,
-        'WPosition' => 'Senior Dev',
-        'WCompany' => 'Company Gamma',
-    ]);
-
-    $this->assertDatabaseMissing('xExperience', [
-        'ID' => $exp2->ID,
-    ]);
-});
 
 test('it performs created, updated, and deleted operations on NGO in single update', function () {
     $service = app(PersonalInfoService::class);
@@ -733,10 +558,7 @@ test('it performs created, updated, and deleted operations on trainings in singl
 test('it updates scalar, additional, and all 10 relations in one single comprehensive transaction', function () {
     $service = app(PersonalInfoService::class);
     $person = createBasePersonalInfo([
-        'children' => [['child_name' => 'Old Child', 'birthdate' => '2010-01-01']],
-        'education' => [['school' => 'Old School', 'degree' => 'BS CS']],
-        'civil_service' => [['service' => 'Old CS']],
-        'experience' => [['position' => 'Old Dev', 'company' => 'Old Corp']],
+
         'ngo' => [['org_name' => 'Old NGO']],
         'non_academic' => [['non_academic_name' => 'Old NonAcad']],
         'organization' => [['org_name' => 'Old Org']],
@@ -745,10 +567,6 @@ test('it updates scalar, additional, and all 10 relations in one single comprehe
         'trainings' => [['training_name' => 'Old Training']],
     ]);
 
-    $child = $person->children()->first();
-    $edu = $person->educations()->first();
-    $cs = $person->civilServices()->first();
-    $exp = $person->workExperiences()->first();
     $ngo = $person->ngos()->first();
     $nonAcad = $person->nonAcademics()->first();
     $org = $person->organizations()->first();
@@ -759,22 +577,6 @@ test('it updates scalar, additional, and all 10 relations in one single comprehe
     $updated = $service->update($person, [
         'surname' => 'ComprehensiveSurname',
         'personal_addt' => ['email_add' => 'comprehensive@example.com'],
-        'children' => [
-            'created' => [['child_name' => 'New Child', 'birthdate' => '2023-01-01']],
-            'updated' => [['pmid' => $child->PMID, 'child_name' => 'Old Child Updated']],
-        ],
-        'education' => [
-            'created' => [['school' => 'New School', 'degree' => 'MS CS']],
-            'updated' => [['pmid' => $edu->PMID, 'school' => 'Old School Updated']],
-        ],
-        'civil_service' => [
-            'created' => [['service' => 'New CS']],
-            'updated' => [['pmid' => $cs->PMID, 'service' => 'Old CS Updated']],
-        ],
-        'experience' => [
-            'created' => [['position' => 'New Dev', 'company' => 'New Corp']],
-            'updated' => [['id' => $exp->ID, 'position' => 'Old Dev Updated']],
-        ],
         'ngo' => [
             'created' => [['org_name' => 'New NGO']],
             'updated' => [['id' => $ngo->ID, 'org_name' => 'Old NGO Updated']],
@@ -803,10 +605,6 @@ test('it updates scalar, additional, and all 10 relations in one single comprehe
 
     expect($updated->Surname)->toBe('ComprehensiveSurname');
     expect($updated->personalInfoAdditional->EmailAdd)->toBe('comprehensive@example.com');
-    expect($updated->children)->toHaveCount(2);
-    expect($updated->educations)->toHaveCount(2);
-    expect($updated->civilServices)->toHaveCount(2);
-    expect($updated->workExperiences)->toHaveCount(2);
     expect($updated->ngos)->toHaveCount(2);
     expect($updated->nonAcademics)->toHaveCount(2);
     expect($updated->organizations)->toHaveCount(2);
@@ -815,8 +613,7 @@ test('it updates scalar, additional, and all 10 relations in one single comprehe
     expect($updated->trainings)->toHaveCount(2);
 
     $this->assertDatabaseHas('xPersonal', ['ControlNo' => $person->ControlNo, 'Surname' => 'ComprehensiveSurname']);
-    $this->assertDatabaseHas('xEducation', ['PMID' => $edu->PMID, 'School' => 'Old School Updated']);
-    $this->assertDatabaseHas('xExperience', ['ID' => $exp->ID, 'WPosition' => 'Old Dev Updated']);
+
     $this->assertDatabaseHas('xTrainings', ['PMID' => $training->PMID, 'Training' => 'Old Training Updated']);
 });
 
@@ -826,55 +623,55 @@ test('it updates scalar, additional, and all 10 relations in one single comprehe
 |--------------------------------------------------------------------------
 */
 
-test('it aborts with 403 when attempting to update a child belonging to another profile', function () {
+test('it aborts with 403 when attempting to update a record belonging to another profile', function () {
     $service = app(PersonalInfoService::class);
 
     $victim = createBasePersonalInfo([
-        'children' => [['child_name' => 'Victim Child', 'birthdate' => '2015-05-05']],
+        'ngo' => [['org_name' => 'Victim NGO']],
     ]);
-    $victimChild = $victim->children()->first();
+    $victimNgo = $victim->ngos()->first();
 
     $attacker = createBasePersonalInfo();
 
-    expect(function () use ($service, $attacker, $victimChild) {
+    expect(function () use ($service, $attacker, $victimNgo) {
         $service->update($attacker, [
-            'children' => [
+            'ngo' => [
                 'updated' => [
-                    ['pmid' => $victimChild->PMID, 'child_name' => 'Hacked Child Name'],
+                    ['id' => $victimNgo->ID, 'org_name' => 'Hacked NGO'],
                 ],
             ],
         ]);
     })->toThrow(HttpException::class);
 
     // Assert victim record is NOT modified
-    $this->assertDatabaseHas('xChildren', [
-        'PMID' => $victimChild->PMID,
-        'ChildName' => 'Victim Child',
+    $this->assertDatabaseHas('xNGO', [
+        'ID' => $victimNgo->ID,
+        'OrgName' => 'Victim NGO',
     ]);
 });
 
-test('it aborts with 403 when attempting to delete a child belonging to another profile', function () {
+test('it aborts with 403 when attempting to delete a record belonging to another profile', function () {
     $service = app(PersonalInfoService::class);
 
     $victim = createBasePersonalInfo([
-        'children' => [['child_name' => 'Victim Child To Keep', 'birthdate' => '2015-05-05']],
+        'ngo' => [['org_name' => 'Victim NGO To Keep']],
     ]);
-    $victimChild = $victim->children()->first();
+    $victimNgo = $victim->ngos()->first();
 
     $attacker = createBasePersonalInfo();
 
-    expect(function () use ($service, $attacker, $victimChild) {
+    expect(function () use ($service, $attacker, $victimNgo) {
         $service->update($attacker, [
-            'children' => [
-                'deleted' => [$victimChild->PMID],
+            'ngo' => [
+                'deleted' => [$victimNgo->ID],
             ],
         ]);
     })->toThrow(HttpException::class);
 
     // Assert victim record is NOT deleted
-    $this->assertDatabaseHas('xChildren', [
-        'PMID' => $victimChild->PMID,
-        'ChildName' => 'Victim Child To Keep',
+    $this->assertDatabaseHas('xNGO', [
+        'ID' => $victimNgo->ID,
+        'OrgName' => 'Victim NGO To Keep',
     ]);
 });
 
@@ -884,9 +681,9 @@ test('it aborts with 403 when updating non-existent record ID in HasMany', funct
 
     expect(function () use ($service, $person) {
         $service->update($person, [
-            'education' => [
+            'ngo' => [
                 'updated' => [
-                    ['pmid' => 999999999, 'school' => 'Non Existent'],
+                    ['id' => 999999999, 'org_name' => 'Non Existent'],
                 ],
             ],
         ]);
@@ -899,7 +696,7 @@ test('it aborts with 403 when deleting non-existent record ID in HasMany', funct
 
     expect(function () use ($service, $person) {
         $service->update($person, [
-            'experience' => [
+            'ngo' => [
                 'deleted' => [999999999],
             ],
         ]);
@@ -910,9 +707,9 @@ test('it rolls back all modifications if 403 is thrown during HasMany synchroniz
     $service = app(PersonalInfoService::class);
 
     $victim = createBasePersonalInfo([
-        'children' => [['child_name' => 'Victim Child', 'birthdate' => '2015-05-05']],
+        'ngo' => [['org_name' => 'Victim NGO']],
     ]);
-    $victimChild = $victim->children()->first();
+    $victimNgo = $victim->ngos()->first();
 
     $attacker = createBasePersonalInfo();
     $originalSurname = $attacker->Surname;
@@ -920,9 +717,9 @@ test('it rolls back all modifications if 403 is thrown during HasMany synchroniz
     try {
         $service->update($attacker, [
             'surname' => 'ShouldBeRolledBackSurname',
-            'children' => [
+            'ngo' => [
                 'updated' => [
-                    ['pmid' => $victimChild->PMID, 'child_name' => 'Hacked Name'],
+                    ['id' => $victimNgo->ID, 'org_name' => 'Hacked Name'],
                 ],
             ],
         ]);
@@ -961,39 +758,39 @@ test('it returns untouched model when empty payload is supplied', function () {
 test('it handles duplicate IDs in deleted array gracefully without throwing', function () {
     $service = app(PersonalInfoService::class);
     $person = createBasePersonalInfo([
-        'children' => [['child_name' => 'Child To Delete', 'birthdate' => '2018-08-08']],
+        'ngo' => [['org_name' => 'NGO To Delete']],
     ]);
-    $child = $person->children()->first();
+    $ngo = $person->ngos()->first();
 
     $service->update($person, [
-        'children' => [
-            'deleted' => [$child->PMID, $child->PMID],
+        'ngo' => [
+            'deleted' => [$ngo->ID, $ngo->ID],
         ],
     ]);
 
-    $this->assertDatabaseMissing('xChildren', [
-        'PMID' => $child->PMID,
+    $this->assertDatabaseMissing('xNGO', [
+        'ID' => $ngo->ID,
     ]);
 });
 
 test('it skips updated items with only ID and no changed fields without error', function () {
     $service = app(PersonalInfoService::class);
     $person = createBasePersonalInfo([
-        'children' => [['child_name' => 'Child Untouched', 'birthdate' => '2018-08-08']],
+        'ngo' => [['org_name' => 'NGO Untouched']],
     ]);
-    $child = $person->children()->first();
+    $ngo = $person->ngos()->first();
 
     $service->update($person, [
-        'children' => [
+        'ngo' => [
             'updated' => [
-                ['pmid' => $child->PMID],
+                ['id' => $ngo->ID],
             ],
         ],
     ]);
 
-    $this->assertDatabaseHas('xChildren', [
-        'PMID' => $child->PMID,
-        'ChildName' => 'Child Untouched',
+    $this->assertDatabaseHas('xNGO', [
+        'ID' => $ngo->ID,
+        'OrgName' => 'NGO Untouched',
     ]);
 });
 
@@ -1013,9 +810,9 @@ test('it updates personal info via HTTP POST /api/pds/{personalInfo} and returns
             'email_add' => 'http.test@example.com',
             'mobile_no' => '09991112222',
         ],
-        'children' => [
+        'ngo' => [
             'created' => [
-                ['child_name' => 'Http Child', 'birthdate' => '2022-02-02'],
+                ['org_name' => 'Http NGO', 'date_from' => '2023-01-01', 'date_to' => '2023-02-02', 'no_hours' => 10, 'org_position' => 'Member'],
             ],
         ],
     ]);
@@ -1036,9 +833,9 @@ test('it updates personal info via HTTP POST /api/pds/{personalInfo} and returns
         'CivilStatus' => 'Married',
     ]);
 
-    $this->assertDatabaseHas('xChildren', [
+    $this->assertDatabaseHas('xNGO', [
         'ControlNo' => $person->ControlNo,
-        'ChildName' => 'Http Child',
+        'OrgName' => 'Http NGO',
     ]);
 });
 
@@ -1102,56 +899,4 @@ test('it fails validation when demographic flag is not YES or NO', function () {
 
     $response->assertUnprocessable()
         ->assertJsonValidationErrors(['personal_addt.ip']);
-});
-
-test('it fails validation when created child item is missing required name or birthdate', function () {
-    $person = createBasePersonalInfo();
-
-    $response = $this->postJson(route('update', $person), [
-        'children' => [
-            'created' => [
-                ['child_name' => ''],
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors([
-            'children.created.0.child_name',
-            'children.created.0.birthdate',
-        ]);
-});
-
-test('it fails validation when updated child item is missing pmid or has non-integer pmid', function () {
-    $person = createBasePersonalInfo();
-
-    $response = $this->postJson(route('update', $person), [
-        'children' => [
-            'updated' => [
-                ['child_name' => 'Missing PMID'],
-                ['pmid' => 'abc', 'child_name' => 'Invalid PMID'],
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors([
-            'children.updated.0.pmid',
-            'children.updated.1.pmid',
-        ]);
-});
-
-test('it fails validation when deleted child item is not an integer', function () {
-    $person = createBasePersonalInfo();
-
-    $response = $this->postJson(route('update', $person), [
-        'children' => [
-            'deleted' => ['not-a-number'],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors([
-            'children.deleted.0',
-        ]);
 });

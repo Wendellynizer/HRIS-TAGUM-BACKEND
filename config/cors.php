@@ -19,10 +19,10 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [
-        'http://localhost:9000',
-        'http://127.0.0.1:9000',
-    ],
+    'allowed_origins' => array_filter(array_map('trim', explode(',', env(
+        'CORS_ALLOWED_ORIGINS',
+        env('FRONTEND_URL', 'http://localhost:9000,http://127.0.0.1:9000,http://localhost:9002,http://192.168.8.58:9002')
+    )))),
 
     'allowed_origins_patterns' => [],
 
@@ -32,6 +32,6 @@ return [
 
     'max_age' => 0,
 
-    'supports_credentials' => false,
+    'supports_credentials' => true,
 
 ];

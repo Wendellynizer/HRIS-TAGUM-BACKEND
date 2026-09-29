@@ -32,19 +32,6 @@ test('show returns all relations except personalDiversity and runs efficiently',
             'email_add' => 'efficiency@example.com',
             'gender' => 'Male',
         ],
-        'children' => [
-            ['child_name' => 'Child A', 'birthdate' => '2018-01-01'],
-            ['child_name' => 'Child B', 'birthdate' => '2020-01-01'],
-        ],
-        'education' => [
-            ['school' => 'University A', 'degree' => 'BS IT', 'code' => 'COLLEGE'],
-        ],
-        'civil_service' => [
-            ['service' => 'Career Service', 'code' => 'CS-PROF', 'dates' => '2021-01-01'],
-        ],
-        'experience' => [
-            ['position' => 'Senior Dev', 'company' => 'Tech Corp', 'date_from' => '2020-01-01', 'date_to' => '2023-01-01'],
-        ],
         'ngo' => [
             ['org_name' => 'Red Cross', 'date_from' => '2019-01-01', 'date_to' => '2020-01-01'],
         ],
@@ -64,6 +51,23 @@ test('show returns all relations except personalDiversity and runs efficiently',
         'trainings' => [
             ['training_name' => 'Security Training', 'dates' => '2022-05', 'num_hours' => '40', 'conductor' => 'DICT'],
         ],
+    ]);
+
+    $person->children()->createMany([
+        ['ChildName' => 'Child A', 'BirthDate' => '2018-01-01'],
+        ['ChildName' => 'Child B', 'BirthDate' => '2020-01-01'],
+    ]);
+
+    $person->educations()->createMany([
+        ['School' => 'University A', 'Degree' => 'BS IT', 'Codes' => 'COLLEGE'],
+    ]);
+
+    $person->civilServices()->createMany([
+        ['CivilServe' => 'Career Service', 'Codes' => 'CS-PROF', 'Dates' => '2021-01-01'],
+    ]);
+
+    $person->workExperiences()->createMany([
+        ['WPosition' => 'Senior Dev', 'WCompany' => 'Tech Corp', 'WFrom' => '2020-01-01', 'WTo' => '2023-01-01'],
     ]);
 
     // Create a dummy diversity record for this person to verify show does NOT load it

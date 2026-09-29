@@ -9,6 +9,7 @@ use App\Services\PersonalInfoService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rules\File;
 
 class PDSProfilePhotoController extends Controller
 {
@@ -19,7 +20,14 @@ class PDSProfilePhotoController extends Controller
     public function store(Request $request, PersonalInfo $personalInfo): JsonResponse
     {
         $request->validate([
-            'profile_pic' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'profile_pic' => [
+                'required',
+                'image',
+                'mimes:jpg,jpeg,png',
+                'mimetypes:image/jpeg,image/png',
+                File::types(['jpeg', 'png', 'webp'])->max(5 * 1024),
+                'max:5120',
+            ],
         ]);
 
         $updated = $this->personalInfoService->uploadPhoto(

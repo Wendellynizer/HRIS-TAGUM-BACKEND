@@ -128,7 +128,7 @@ final class PersonalInfoFieldMap
     public const HAS_MANY_MAP = [
         'children' => [
             'relation' => 'children',
-            'pk' => 'pmid',
+            'pk' => 'id',
             'pk_in_db' => 'PMID',
             'fields' => [
                 'child_name' => 'ChildName',
@@ -137,7 +137,7 @@ final class PersonalInfoFieldMap
         ],
         'education' => [
             'relation' => 'educations',
-            'pk' => 'pmid',
+            'pk' => 'id',
             'pk_in_db' => 'PMID',
             'fields' => [
                 'education' => 'Education',
@@ -154,7 +154,7 @@ final class PersonalInfoFieldMap
         ],
         'civil_service' => [
             'relation' => 'civilServices',
-            'pk' => 'pmid',
+            'pk' => 'id',
             'pk_in_db' => 'PMID',
             'fields' => [
                 'code' => 'Codes',

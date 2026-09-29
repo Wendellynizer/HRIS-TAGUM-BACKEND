@@ -16,7 +16,7 @@ class PersonalInfoResource extends JsonResource
     {
         return [
             // xPersonal
-            'pmid' => $this->PMID,
+            'id' => $this->PMID,
             'control_no' => $this->ControlNo,
             'surname' => $this->Surname,
             'firstname' => $this->Firstname,
@@ -126,7 +126,7 @@ class PersonalInfoResource extends JsonResource
             'children' => $this->whenLoaded(
                 'children',
                 fn () => $this->children->map(fn ($child) => [
-                    'pmid' => $child->PMID,
+                    'id' => $child->PMID,
                     'child_name' => $child->ChildName,
                     'birthdate' => $child->BirthDate,
                 ])->values()
@@ -136,7 +136,7 @@ class PersonalInfoResource extends JsonResource
             'education' => $this->whenLoaded(
                 'educations',
                 fn () => $this->educations->map(fn ($education) => [
-                    'pmid' => $education->PMID,
+                    'id' => $education->PMID,
                     'education' => $education->Education,
                     'school' => $education->School,
                     'code' => $education->Codes,
@@ -154,7 +154,7 @@ class PersonalInfoResource extends JsonResource
             'civil_service' => $this->whenLoaded(
                 'civilServices',
                 fn () => $this->civilServices->map(fn ($item) => [
-                    'pmid' => $item->PMID,
+                    'id' => $item->PMID,
                     'code' => $item->Codes,
                     'service' => $item->CivilServe,
                     'dates' => $item->Dates,
@@ -216,7 +216,7 @@ class PersonalInfoResource extends JsonResource
             'references' => $this->whenLoaded(
                 'references',
                 fn () => $this->references->map(fn ($item) => [
-                    'pmid' => $item->PMID,
+                    'id' => $item->PMID,
                     'name' => $item->Names,
                     'address' => $item->Address,
                     'tel_no' => $item->TelNo,
@@ -236,7 +236,7 @@ class PersonalInfoResource extends JsonResource
             'trainings' => $this->whenLoaded(
                 'trainings',
                 fn () => $this->trainings->map(fn ($item) => [
-                    'pmid' => $item->PMID,
+                    'id' => $item->PMID,
                     'training_name' => $item->Training,
                     'dates' => $item->Dates,
                     'num_hours' => $item->NumHours,

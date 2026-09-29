@@ -1,12 +1,22 @@
 <?php
 
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserType;
+use App\Models\HrisUser;
 use App\Models\PersonalInfo;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\Sanctum;
 
 uses(DatabaseTransactions::class);
 
 beforeEach(function () {
+    $admin = HrisUser::factory()->create([
+        'role' => UserType::SuperAdmin,
+        'status' => UserStatus::Active,
+    ]);
+    Sanctum::actingAs($admin, ['*']);
+
     $this->person1 = PersonalInfo::factory()->create([
         'ControlNo' => 'CTRL-001',
         'Surname' => 'Dela Cruz',

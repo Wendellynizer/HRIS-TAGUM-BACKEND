@@ -206,14 +206,14 @@ class StorePersonalInfoRequest extends FormRequest
             'trainings.*.type' => ['nullable', 'string', 'max:100'],
 
             // * xPWD
-            'pwd' => ['nullable'],
-            'pwd.chronic' => ['required', 'in:0,1'],
-            'pwd.psychosocial' => ['required', 'in:0,1'],
-            'pwd.orthopedic' => ['required', 'in:0,1'],
-            'pwd.communication' => ['required', 'in:0,1'],
-            'pwd.learning' => ['required', 'in:0,1'],
-            'pwd.mental' => ['required', 'in:0,1'],
-            'pwd.visual' => ['required', 'in:0,1'],
+            'pwd' => ['sometimes', 'nullable', 'array'],
+            'pwd.chronic' => ['required_with:pwd', 'in:0,1'],
+            'pwd.psychosocial' => ['required_with:pwd', 'in:0,1'],
+            'pwd.orthopedic' => ['required_with:pwd', 'in:0,1'],
+            'pwd.communication' => ['required_with:pwd', 'in:0,1'],
+            'pwd.learning' => ['required_with:pwd', 'in:0,1'],
+            'pwd.mental' => ['required_with:pwd', 'in:0,1'],
+            'pwd.visual' => ['required_with:pwd', 'in:0,1'],
         ];
     }
 }

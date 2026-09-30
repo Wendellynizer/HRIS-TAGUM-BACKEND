@@ -33,19 +33,39 @@ class EmployeeProfileController extends Controller
         $employeeProfiles = PersonalInfo::query()
             ->select([
                 'PMID as id',
+                'ControlNo',
                 'ControlNo as control_no',
                 'Surname as surname',
                 'Firstname as firstname',
                 'Middlename as middlename',
                 'Pics as profile_picture',
             ])
+            ->with(['latestService' => function ($query) {
+                $query->select([
+                    'xService.ControlNo', // Required for relationship mapping
+                    'xService.PMID as id',
+                    'xService.Designation as designation',
+                    'xService.Office as office',
+                    'xService.Status as status',
+                    'xService.FromDate as from_date',
+                    'xService.ToDate as to_date',
+                ]);
+            }])
             ->filter($request->only(['search', 'control_no', 'surname', 'firstname']))
+            ->when($request->input('status'), function ($query, $status) {
+                $query->whereHas('latestService', function ($q) use ($status) {
+                    $q->where('Status', $status);
+                });
+            })
             ->orderBy($sortColumn, $sortDirection)
             ->paginate($perPage)
             ->through(function ($item) {
                 $item->profile_picture = $item->profile_picture
                     ? Storage::disk('public')->url($item->profile_picture)
                     : null;
+
+                $item->setRelation('services', $item->latestService);
+                unset($item->latestService);
 
                 return $item;
             });

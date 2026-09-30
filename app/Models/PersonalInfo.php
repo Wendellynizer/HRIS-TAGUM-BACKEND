@@ -146,6 +146,11 @@ class PersonalInfo extends Model
         return $this->hasMany(Service::class, 'ControlNo', 'ControlNo');
     }
 
+    public function latestService(): HasOne
+    {
+        return $this->hasOne(Service::class, 'ControlNo', 'ControlNo')->ofMany('FromDate', 'max');
+    }
+
     public function serviceChangeRequests(): HasMany
     {
         return $this->hasMany(ServiceChangeRequest::class, 'control_no', 'ControlNo');

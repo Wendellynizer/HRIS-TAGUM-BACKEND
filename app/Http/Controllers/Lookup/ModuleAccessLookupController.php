@@ -42,7 +42,7 @@ class ModuleAccessLookupController extends Controller
         $grouped = [
             'admin' => [],
             'payroll' => [],
-            'settings' => [],
+            // 'settings' => [],
             'reports' => [],
             'libraries' => [],
         ];
@@ -54,7 +54,7 @@ class ModuleAccessLookupController extends Controller
             }
 
             $item = $module->toArray();
-            $item['module_name'] = $category->prefix().$module->mtext;
+            $item['module_name'] = $category->prefix() . $module->mtext;
 
             $grouped[$category->group()][] = $item;
         }

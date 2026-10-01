@@ -33,9 +33,9 @@ class ModuleAccessLookupController extends Controller
                 'signatoryacctg',
                 // 'dateJO'
 
-                'usersetup',
-                'useraccess',
-                'logs',
+                // 'usersetup',
+                // 'useraccess',
+                // 'logs',
             ]
         )->orderBy('ordr')->get();
 

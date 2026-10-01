@@ -34,15 +34,15 @@ class ModuleAccessLookupController extends Controller
                 // 'dateJO'
 
                 // 'usersetup',
-                // 'useraccess',
-                // 'logs',
+                'useraccess',
+                'logs',
             ]
         )->orderBy('ordr')->get();
 
         $grouped = [
             'admin' => [],
             'payroll' => [],
-            // 'settings' => [],
+            'settings' => [],
             'reports' => [],
             'libraries' => [],
         ];

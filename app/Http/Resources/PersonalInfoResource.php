@@ -171,7 +171,7 @@ class PersonalInfoResource extends JsonResource
                 fn () => $this->workExperiences->map(fn ($item) => [
                     'id' => $item->ID,
                     'date_from' => $item->WFrom,
-                    'date_to' => $item->WTo,
+                    'date_to' => ($item->WFrom && $item->WTo && now()->between($item->WFrom, $item->WTo)) ? 'PRESENT' : $item->WTo,
                     'position' => $item->WPosition,
                     'company' => $item->WCompany,
                     'salary' => $item->WSalary,

@@ -123,7 +123,7 @@ class StorePersonalInfoRequest extends FormRequest
 
             'personal_addt.local' => ['nullable', 'string', 'max:100'],
             'personal_addt.localdetails' => ['nullable', 'string', 'max:255'],
-            'personal_addt.country' => ['nullable', 'string', 'max:100'],
+            'personal_addt.country' => ['nullable', Rule::in(['0', '1', 0, 1]), 'max:100'],
             'personal_addt.countrydetails' => ['nullable', 'string', 'max:255'],
             'personal_addt.date_filed' => ['nullable', 'date'],
             'personal_addt.gender' => ['nullable', 'string', 'max:20'],

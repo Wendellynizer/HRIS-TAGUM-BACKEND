@@ -5,6 +5,7 @@ namespace App\Http\Requests\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 
 class UpdateUserPasswordRequest extends FormRequest
 {
@@ -42,7 +43,19 @@ class UpdateUserPasswordRequest extends FormRequest
                     }
                 },
             ],
-            'new_password' => ['required', 'confirmed', 'max:50', 'different:old_password'],
+            'new_password' => ['required', 'confirmed', 'max:50', 'different:old_password', Password::defaults()],
+        ];
+    }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'new_password.uncompromised' => 'Password is too common. Please choose a different password.',
         ];
     }
 }

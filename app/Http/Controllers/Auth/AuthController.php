@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Enums\User\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
@@ -14,6 +13,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
@@ -32,6 +32,12 @@ class AuthController extends Controller
         }
 
         if ($user->must_change_password) {
+            $request->validate([
+                'password' => [Password::defaults()],
+            ], [
+                'password.uncompromised' => 'Password is too common. Please choose a different password.',
+            ]);
+
             $user->update([
                 'password' => $credentials['password'], // Model automatically hashes because of 'password' => 'hashed' cast
                 'must_change_password' => false,

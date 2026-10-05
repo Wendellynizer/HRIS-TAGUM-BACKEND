@@ -57,7 +57,7 @@ class UserManagementController extends Controller
             ->filter($request->only(['search', 'username', 'firstname', 'lastname', 'role', 'status']))
             ->orderBy($sortColumn, $sortDirection)
             ->paginate($perPage)
-            ->through(fn (HrisUser $item) => HrisUserResource::make($item));
+            ->through(fn(HrisUser $item) => HrisUserResource::make($item));
 
         return response()->json($users);
     }
@@ -96,14 +96,13 @@ class UserManagementController extends Controller
         ]);
     }
 
-    // public function destroy()
-    // {
-    //     //
-    // }
-
-    public function resetPassword()
+    public function resetPassword(HrisUser $user): JsonResponse
     {
-        //
+        $this->hrisUserService->resetPassword($user);
+
+        return response()->json([
+            'message' => 'Password has been reset.',
+        ]);
     }
 
     public function toggleAccountStatus(HrisUser $user): JsonResponse

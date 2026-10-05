@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\User\UserType;
 use App\Models\HrisUser;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -60,6 +61,22 @@ class HrisUserService
     {
         if ($path && Storage::disk('public')->exists($path)) {
             Storage::disk('public')->delete($path);
+        }
+    }
+
+    public function resetPassword(HrisUser $user): void
+    {
+        abort_if($user->role === UserType::SuperAdmin, 403);
+        abort_if($user->must_change_password, 422, 'User is already required to change their password.');
+
+        $user->update([
+            'must_change_password' => true,
+        ]);
+
+        if (config('session.driver') === 'database') {
+            DB::table(config('session.table', 'sessions'))
+                ->where('user_id', $user->id)
+                ->delete();
         }
     }
 }

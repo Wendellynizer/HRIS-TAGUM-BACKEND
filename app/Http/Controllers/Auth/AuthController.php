@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\User\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
@@ -12,22 +13,36 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
     public function login(LoginRequest $request): JsonResponse
     {
-
         $credentials = $request->safe()->only(['username', 'password']);
         $remember = $request->boolean('remember');
 
-        if (! Auth::guard('web')->attempt($credentials, $remember)) {
+        $user = HrisUser::where('username', $credentials['username'])
+            ->first();
+
+        if (! $user) {
             return response()->json([
                 'message' => 'Invalid credentials',
             ], 401);
         }
 
-        $user = Auth::guard('web')->user();
+        if ($user->must_change_password) {
+            $user->update([
+                'password' => $credentials['password'], // Model automatically hashes because of 'password' => 'hashed' cast
+                'must_change_password' => false,
+            ]);
+        } elseif (! Hash::check($credentials['password'], $user->password)) {
+            return response()->json([
+                'message' => 'Invalid credentials',
+            ], 401);
+        }
+
+        Auth::guard('web')->login($user, $remember);
 
         // do not proceed if inactive
         if (! $user->isActive()) {

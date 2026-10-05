@@ -20,7 +20,7 @@ class HrisUserResource extends JsonResource
 
         $role = ($this->role === UserType::Admin || $this->role === UserType::Admin->value)
             ? 'Administrator'
-            : 'Super Admin';
+            : 'Superadmin';
 
         return [
             'id' => $this->id,

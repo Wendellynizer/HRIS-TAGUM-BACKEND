@@ -14,24 +14,22 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // * Superadmin
+        // * Superadmin (Not an employee, just a user account)
         HrisUser::factory()->create([
-            'firstname' => 'Gagam',
-            'lastname' => 'Boy',
+            'control_no' => '000000',
             'username' => 'superadmin',
             'password' => 'superadmin',
             'role' => UserType::SuperAdmin,
-            'user_position' => 'HRMO IV',
+            'user_position' => 'System Administrator',
         ]);
 
         // * Admin
-        HrisUser::factory()->create([
-            'firstname' => 'Sofia',
-            'lastname' => 'The First',
-            'username' => 'admin',
-            'password' => 'admin',
-            'role' => UserType::Admin,
-            'user_position' => 'HRMO I',
-        ]);
+        // HrisUser::factory()->create([
+        //     'control_no' => 'ADMIN-0001',
+        //     'username' => 'admin',
+        //     'password' => 'admin',
+        //     'role' => UserType::Admin,
+        //     'user_position' => 'HRMO I',
+        // ]);
     }
 }

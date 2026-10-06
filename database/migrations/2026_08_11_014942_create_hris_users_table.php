@@ -16,6 +16,8 @@ return new class extends Migration
         Schema::create('tblHrisUser', function (Blueprint $table) {
             $table->id();
             $table->string('control_no')->unique();
+            $table->string('firstname');
+            $table->string('lastname');
             $table->string('username')->unique();
             $table->string('password');
             $table->string('role')->default(UserType::Admin->value);

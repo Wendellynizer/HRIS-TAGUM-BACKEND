@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\User\UserType;
 use App\Models\HrisUser;
+use App\Models\PersonalInfo;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -21,6 +22,13 @@ class HrisUserService
             if (isset($data['profile_pic']) && $data['profile_pic'] instanceof UploadedFile) {
                 $data['profile_pic'] = $data['profile_pic']->store('profile-photos', 'public');
             }
+
+            $personalInfo = PersonalInfo::where('ControlNo', $data['control_no'])->first();
+            $data['firstname'] = $personalInfo?->Firstname;
+            $data['lastname'] = $personalInfo?->Surname;
+            $data['password'] = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdY') : '12345678';
+
+            $data['must_change_password'] = true;
 
             return HrisUser::create($data);
         });

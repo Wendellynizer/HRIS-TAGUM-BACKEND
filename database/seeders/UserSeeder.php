@@ -17,6 +17,8 @@ class UserSeeder extends Seeder
         // * Superadmin (Not an employee, just a user account)
         HrisUser::factory()->create([
             'control_no' => '000000',
+            'firstname' => 'HRIS',
+            'lastname' => 'Superadmin',
             'username' => 'superadmin',
             'password' => 'superadmin',
             'role' => UserType::SuperAdmin,

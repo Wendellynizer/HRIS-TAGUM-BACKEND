@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Employee\ActiveEmployeeController;
 use App\Http\Controllers\HrisUserController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,3 +25,5 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::get('/me', [HrisUserController::class, 'me'])
     ->middleware(['auth:sanctum', 'isActive'])
     ->name('me');
+
+Route::get('/test', [ActiveEmployeeController::class, 'index']);

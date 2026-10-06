@@ -5,6 +5,7 @@ namespace App\Http\Requests\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class StoreUserRequest extends FormRequest
 {
@@ -37,10 +38,22 @@ class StoreUserRequest extends FormRequest
                 'max:50',
                 Rule::unique('tblHrisUser', 'username'),
             ],
-            'password' => ['required', 'confirmed', 'max:50'],
+            'password' => ['required', 'confirmed', 'max:50', Password::defaults()],
             // 'role' => ['required', UserType::class],
             'user_position' => ['required', 'string', 'max:255'],
             'profile_pic' => ['nullable', ...$photoRules],
+        ];
+    }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'password.uncompromised' => 'Password is too common. Please choose a different password.',
         ];
     }
 }

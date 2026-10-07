@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    // ! REMOVE ALL SEEDERS IN PRODUCTION!!!
+    // ! REMOVE OTHER SEEDERS IN PRODUCTION!!!
 
     /**
      * Seed the application's database.
@@ -35,5 +35,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         PersonalInfo::factory()->count(50)->withRelations()->create();
+
+        $this->call(ServiceSeeder::class);
     }
 }

@@ -26,7 +26,7 @@ class HrisUserService
             $personalInfo = PersonalInfo::where('ControlNo', $data['control_no'])->first();
             $data['firstname'] = $personalInfo?->Firstname;
             $data['lastname'] = $personalInfo?->Surname;
-            $data['password'] = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdY') : '12345678';
+            $data['password'] = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdY') : env('FALLBACK_PASSWORD');
 
             $data['must_change_password'] = true;
 
@@ -75,14 +75,17 @@ class HrisUserService
     public function resetPassword(HrisUser $user): void
     {
         abort_if($user->role === UserType::SuperAdmin, 403);
-        abort_if($user->must_change_password, 422, 'User is already required to change their password.');
+
+        $personalInfo = PersonalInfo::where('ControlNo', $user->control_no)->first();
+        $password = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdY') : env('FALLBACK_PASSWORD');
 
         $user->update([
+            'password' => $password,
             'must_change_password' => true,
         ]);
 
         if (config('session.driver') === 'database') {
-            DB::table(config('session.table', 'sessions'))
+            DB::table(config('session.table', 'hris_sessions'))
                 ->where('user_id', $user->id)
                 ->delete();
         }

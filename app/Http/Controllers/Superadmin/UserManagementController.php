@@ -14,7 +14,7 @@ use App\Services\HrisUserService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-// use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\DB;
 
 class UserManagementController extends Controller
 {
@@ -116,7 +116,7 @@ class UserManagementController extends Controller
 
         if ($newStatus === UserStatus::Inactive) {
             $user->tokens()->delete();
-            // DB::table('sessions')->where('user_id', $user->id)->delete();
+            DB::table('hris_sessions')->where('user_id', $user->id)->delete();
         }
 
         return response()->json([

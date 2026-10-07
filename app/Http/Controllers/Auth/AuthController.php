@@ -46,7 +46,7 @@ class AuthController extends Controller
 
         // 1 device at a time. logsout other authenticated devices
         if (config('session.driver') === 'database') {
-            $sessionQuery = DB::table(config('session.table', 'hris_session'))
+            $sessionQuery = DB::table(config('session.table', 'hris_sessions'))
                 ->where('user_id', $user->id);
 
             if ($request->hasSession()) {
@@ -64,17 +64,17 @@ class AuthController extends Controller
     }
 
     // ! not used at the moment
-    public function register(RegisterRequest $request): JsonResponse
-    {
-        $validatedData = $request->validated();
-        $validatedData['password'] = bcrypt($validatedData['password']);
-        $user = HrisUser::create($validatedData);
+    // public function register(RegisterRequest $request): JsonResponse
+    // {
+    //     $validatedData = $request->validated();
+    //     $validatedData['password'] = bcrypt($validatedData['password']);
+    //     $user = HrisUser::create($validatedData);
 
-        return response()->json([
-            'message' => 'User created successfully',
-            'user' => HrisUserResource::make($user),
-        ], Response::HTTP_CREATED);
-    }
+    //     return response()->json([
+    //         'message' => 'User created successfully',
+    //         'user' => HrisUserResource::make($user),
+    //     ], Response::HTTP_CREATED);
+    // }
 
     public function logout(Request $request): Response
     {

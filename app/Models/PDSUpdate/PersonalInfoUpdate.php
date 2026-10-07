@@ -24,7 +24,7 @@ class PersonalInfoUpdate extends Model
         'status',
         'sessionID',
         'remarks',
-        'requestDate',
+        'RequestDate',
     ];
 
     protected function casts(): array
@@ -32,7 +32,7 @@ class PersonalInfoUpdate extends Model
         return [
             'type' => UpdateType::class,
             'status' => ApprovalStatus::class,
-            'requestDate' => 'date',
+            'RequestDate' => 'date',
         ];
     }
 }

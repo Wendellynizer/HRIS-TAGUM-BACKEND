@@ -160,4 +160,6 @@ Route::prefix('/pds')
         Route::post('/{reference}/reference/delete', [ReferenceController::class, 'destroy'])
             ->middleware('module:employeesPDS,edit')
             ->name('reference.destroy');
+
+        // pds update request approval
     });

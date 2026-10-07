@@ -6,6 +6,8 @@ namespace Database\Factories;
 
 use App\Enums\CivilStatus;
 use App\Enums\Gender;
+use App\Models\Barangay;
+use App\Models\Education;
 use App\Models\PersonalInfo;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -29,20 +31,26 @@ class PersonalInfoFactory extends Factory
             $counter = $currentMaxControlNo + 1;
         }
 
+        $gender = $this->faker->randomElement(Gender::cases())->value;
+        $familyLastName = $this->faker->lastName($gender);
+
+        $rB = Barangay::with(['municipality.province.region'])->inRandomOrder()->first();
+        $pB = Barangay::with(['municipality.province.region'])->inRandomOrder()->first();
+
         return [
             'ControlNo' => sprintf('%06d', $counter++),
 
             // xPersonal
-            'Surname' => $this->faker->lastName(),
+            'Surname' => $familyLastName,
             'Firstname' => $this->faker->firstName(),
             'Middlename' => $this->faker->lastName(),
-            'Sex' => $this->faker->randomElement(Gender::cases())->value,
+            'Sex' => $gender,
             'CivilStatus' => $this->faker->randomElement(CivilStatus::cases())->value,
             'MaidenName' => $this->faker->optional()->lastName(),
             'SpouseName' => $this->faker->optional()->name(),
             'Occupation' => Str::limit($this->faker->jobTitle(), 50, ''),
 
-            'TINNo' => $this->faker->optional()->numerify('###-###-###'),
+            'TINNo' => $this->faker->optional()->numerify('###-###-###-00000'),
             'GSISNo' => $this->faker->optional()->numerify('############'),
             'PAGIBIGNo' => $this->faker->optional()->numerify('############'),
             'SSSNo' => $this->faker->optional()->numerify('############'),
@@ -65,9 +73,9 @@ class PersonalInfoFactory extends Factory
             'Address' => $this->faker->address(),
             'TelNo' => $this->faker->phoneNumber(),
 
-            'FatherName' => $this->faker->name('male'),
+            'FatherName' => $familyLastName,
             'FatherBirth' => $this->faker->date(),
-            'MotherName' => $this->faker->name('female'),
+            'MotherName' => $familyLastName,
             'MotherBirth' => $this->faker->date(),
 
             'Skills' => $this->faker->words(3, true),
@@ -119,7 +127,7 @@ class PersonalInfoFactory extends Factory
             'IssuedAt' => $this->faker->date(),
             'IssuedOn' => $this->faker->date(),
             'DateAccom' => $this->faker->date(),
-            'Pics' => $this->faker->optional()->imageUrl(),
+            'Pics' => "",
         ];
     }
 
@@ -151,49 +159,46 @@ class PersonalInfoFactory extends Factory
                     'MotherFirstname' => $this->faker->optional()->firstName('female'),
                     'MotherMiddlename' => $this->faker->optional()->lastName(),
 
-                    'IP' => $this->faker->optional()->word(),
-                    'IPR' => $this->faker->optional()->sentence(),
-                    'PWD' => $this->faker->optional()->randomElement([
-                        'YES',
-                        'NO',
-                    ]),
-                    'PWDR' => $this->faker->optional()->sentence(),
+                    'IP' => $this->faker->randomElement(['YES', 'NO']),
+                    'IPR' => $this->faker->optional()->word(),
+                    'PWD' => $this->faker->randomElement(['YES', 'NO']),
+                    'PWDR' => "",
 
-                    'SoloP' => $this->faker->optional()->randomElement([
-                        'YES',
-                        'NO',
-                    ]),
-                    'SoloPR' => $this->faker->optional()->sentence(),
+                    'SoloP' => $this->faker->randomElement(['YES', 'NO']),
+                    'SoloPR' => "",
 
                     'Rhouse' => $this->faker->optional()->buildingNumber(),
                     'Rstreet' => $this->faker->optional()->streetName(),
                     'Rsubdivision' => $this->faker->optional()->word(),
-                    'Rbarangay' => $this->faker->city(),
-                    'Rcity' => $this->faker->city(),
-                    'Rprovince' => $this->faker->state(),
+                    'Rregion' => $rB?->municipality?->province?->region?->region_name ?? 'NCR',
+                    'Rbarangay' => $rB?->barangay_name ?? $this->faker->city(),
+                    'Rcity' => $rB?->municipality?->municipality_name ?? $this->faker->city(),
+                    'Rprovince' => $rB?->municipality?->province?->province_name ?? $this->faker->state(),
                     'Rzip' => $this->faker->postcode(),
 
-                    'Pregion' => 'NCR',
+                    'Pregion' => $pB?->municipality?->province?->region?->region_name ?? 'NCR',
                     'Phouse' => $this->faker->optional()->buildingNumber(),
                     'Pstreet' => $this->faker->optional()->streetName(),
                     'Psubdivision' => $this->faker->optional()->word(),
-                    'Pbarangay' => $this->faker->city(),
-                    'Pcity' => $this->faker->city(),
-                    'Pprovince' => $this->faker->state(),
+                    'Pbarangay' => $pB?->barangay_name ?? $this->faker->city(),
+                    'Pcity' => $pB?->municipality?->municipality_name ?? $this->faker->city(),
+                    'Pprovince' => $pB?->municipality?->province?->province_name ?? $this->faker->state(),
                     'Pzip' => $this->faker->postcode(),
 
-                    'local' => $this->faker->optional()->word(),
-                    'localdetails' => $this->faker->optional()->sentence(),
-                    'country' => $this->faker->optional()->country(),
-                    'countrydetails' => $this->faker->optional()->sentence(),
+                    'local' => "",
+                    'localdetails' => "",
+                    'country' => "",
+                    'countrydetails' => "",
 
-                    'datefiled' => $this->faker->optional()->date(),
+                    'datefiled' => "",
                     'gender' => $this->faker->optional()->randomElement([
-                        'MALE',
+                        'WOMAN',
                         'FEMALE',
+                        'GAY',
+                        'LESBIAN'
                     ]),
-                    'citizenshipStatus' => $this->faker->optional()->word(),
-                    'birthcountry' => $this->faker->optional()->country(),
+                    'citizenshipStatus' => "",
+                    'birthcountry' => "",
                 ]);
             }
 
@@ -221,24 +226,32 @@ class PersonalInfoFactory extends Factory
                 $education = [];
 
                 for ($i = 0; $i < $this->faker->numberBetween(1, 4); $i++) {
+                    $dbEd = Education::inRandomOrder()->first();
+
+                    $graduated = $this->faker->randomElement(['YES', 'NO']);
+                    $level = $this->faker->randomElement(['ELEMENTARY', 'SECONDARY', 'COLLEGE', 'GRADUATE']);
+
+                    $numUnits = null;
+                    if ($graduated === 'NO' && $level === 'COLLEGE') {
+                        $numUnits = $this->faker->numberBetween(20, 200);
+                    }
+
+                    $yearLevel = null;
+                    if ($level !== 'COLLEGE') {
+                        $yearLevel = $level;
+                    }
+
                     $education[] = [
                         'ControlNo' => $controlNo,
+                        'Education' => $level,
                         'School' => $this->faker->company(),
-                        'Codes' => $this->faker->optional()->word(),
-                        'Degree' => $this->faker->optional()->sentence(2),
-                        'NumUnits' => $this->faker->optional()->numberBetween(20, 200),
-                        'YearLevel' => $this->faker->optional()->randomElement([
-                            'ELEMENTARY',
-                            'SECONDARY',
-                            'COLLEGE',
-                            'GRADUATE',
-                        ]),
+                        'Codes' => $dbEd?->Codes,
+                        'Degree' => $dbEd?->Descriptions,
                         'DateAttend' => $this->faker->optional()->date(),
                         'Honors' => $this->faker->optional()->sentence(),
-                        'Graduated' => $this->faker->optional()->randomElement([
-                            'YES',
-                            'NO',
-                        ]),
+                        'Graduated' => $graduated,
+                        'NumUnits' => $numUnits,
+                        'YearLevel' => $yearLevel,
                         'Orders' => $this->faker->optional()->numberBetween(1, 10),
                     ];
                 }
@@ -253,11 +266,13 @@ class PersonalInfoFactory extends Factory
                 $civilServices = [];
 
                 for ($i = 0; $i < $this->faker->numberBetween(1, 2); $i++) {
+                    $dbCs = \App\Models\CivilService::inRandomOrder()->first();
+
                     $civilServices[] = [
                         'ControlNo' => $controlNo,
-                        'Codes' => $this->faker->optional()->word(),
-                        'CivilServe' => $this->faker->jobTitle(),
-                        'Dates' => $this->faker->optional()->date(),
+                        'Codes' => $dbCs?->Codes,
+                        'CivilServe' => $dbCs?->Descriptions,
+                        'Dates' => $this->faker->date(),
                         'Rates' => $this->faker->optional()->randomFloat(2, 1, 100),
                         'Place' => $this->faker->city(),
                         'LNumber' => $this->faker->optional()->numerify('LIC-#####'),
@@ -283,11 +298,7 @@ class PersonalInfoFactory extends Factory
                         'WCompany' => $this->faker->company(),
                         'WSalary' => $this->faker->randomFloat(2, 15000, 100000),
                         'WGrade' => $this->faker->optional()->word(),
-                        'Status' => $this->faker->optional()->randomElement([
-                            'Permanent',
-                            'Contractual',
-                            'Temporary',
-                        ]),
+                        'Status' => \App\Models\EmployeeStatus::inRandomOrder()->first()?->Descriptions,
                         'WGov' => $this->faker->randomElement([
                             'YES',
                             'NO',

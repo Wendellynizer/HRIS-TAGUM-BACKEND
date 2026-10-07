@@ -20,8 +20,7 @@ class HrisUserFactory extends Factory
     public function definition(): array
     {
         return [
-            'firstname' => fake()->firstName(),
-            'lastname' => fake()->lastName(),
+            'control_no' => fake()->unique()->numerify('######'),
             'username' => fake()->unique()->userName(),
             'password' => 'password123',
             'role' => UserType::Admin,

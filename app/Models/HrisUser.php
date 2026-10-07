@@ -10,6 +10,7 @@ use Database\Factories\HrisUserFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -24,16 +25,15 @@ class HrisUser extends Authenticatable
     protected $table = 'tblHrisUser';
 
     protected $fillable = [
+        'control_no',
         'firstname',
         'lastname',
         'username',
         'password',
-        'cpassword',
-        'role',
         'status',
+        'role',
         'profile_pic',
-        'user_position',
-        'must_change_password'
+        'must_change_password',
     ];
 
     protected $hidden = [
@@ -184,5 +184,10 @@ class HrisUser extends Authenticatable
             ->when($filters['lastname'] ?? null, fn(Builder $q, $lastname) => $q->lastname($lastname))
             ->when($filters['role'] ?? null, fn(Builder $q, $role) => $q->role($role))
             ->when($filters['status'] ?? null, fn(Builder $q, $status) => $q->status($status));
+    }
+
+    public function activeEmployee(): HasOne
+    {
+        return $this->hasOne(ActiveEmployee::class, 'ControlNo', 'control_no');
     }
 }

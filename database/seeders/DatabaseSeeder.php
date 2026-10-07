@@ -35,13 +35,5 @@ class DatabaseSeeder extends Seeder
         ]);
 
         PersonalInfo::factory()->count(50)->withRelations()->create();
-
-        // HrisUser::factory()->create([
-        //     'firstname' => 'Gagam',
-        //     'lastname' => 'Boy',
-        //     'username' => 'admin',
-        //     'password' => 'admin',
-        //     'role' => UserType::SuperAdmin,
-        // ]);
     }
 }

@@ -5,7 +5,6 @@ namespace App\Http\Requests\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 
 class StoreUserRequest extends FormRequest
 {
@@ -28,19 +27,14 @@ class StoreUserRequest extends FormRequest
             ? ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120']
             : ['string', 'max:2048'];
 
-        // ! TODO: add LUDS for password validation
         return [
-            'firstname' => ['required', 'string', 'max:100'],
-            'lastname' => ['required', 'string', 'max:100'],
+            'control_no' => ['required', 'string', 'max:20', Rule::unique('tblHrisUser', 'control_no')],
             'username' => [
                 'required',
                 'string',
                 'max:50',
                 Rule::unique('tblHrisUser', 'username'),
             ],
-            'password' => ['required', 'confirmed', 'max:50', Password::defaults()],
-            // 'role' => ['required', UserType::class],
-            'user_position' => ['required', 'string', 'max:255'],
             'profile_pic' => ['nullable', ...$photoRules],
         ];
     }
@@ -54,6 +48,7 @@ class StoreUserRequest extends FormRequest
     {
         return [
             'password.uncompromised' => 'Password is too common. Please choose a different password.',
+            'control_no.unique' => 'Employee already have an account.',
         ];
     }
 }

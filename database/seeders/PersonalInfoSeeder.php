@@ -13,6 +13,6 @@ class PersonalInfoSeeder extends Seeder
      */
     public function run(): void
     {
-        PersonalInfo::factory()->withRelations()->count(10)->create();
+        PersonalInfo::factory()->withRelations()->count(50)->create();
     }
 }

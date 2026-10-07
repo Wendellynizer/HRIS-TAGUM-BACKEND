@@ -12,8 +12,6 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
@@ -22,33 +20,14 @@ class AuthController extends Controller
         $credentials = $request->safe()->only(['username', 'password']);
         $remember = $request->boolean('remember');
 
-        $user = HrisUser::where('username', $credentials['username'])
-            ->first();
-
-        if (! $user) {
+        if (! Auth::guard('web')->attempt($credentials, $remember)) {
             return response()->json([
                 'message' => 'Invalid credentials',
             ], 401);
         }
 
-        if ($user->must_change_password) {
-            $request->validate([
-                'password' => [Password::defaults()],
-            ], [
-                'password.uncompromised' => 'Password is too common. Please choose a different password.',
-            ]);
-
-            $user->update([
-                'password' => $credentials['password'], // Model automatically hashes because of 'password' => 'hashed' cast
-                'must_change_password' => false,
-            ]);
-        } elseif (! Hash::check($credentials['password'], $user->password)) {
-            return response()->json([
-                'message' => 'Invalid credentials',
-            ], 401);
-        }
-
-        Auth::guard('web')->login($user, $remember);
+        /** @var HrisUser $user */
+        $user = Auth::guard('web')->user();
 
         // do not proceed if inactive
         if (! $user->isActive()) {
@@ -67,7 +46,7 @@ class AuthController extends Controller
 
         // 1 device at a time. logsout other authenticated devices
         if (config('session.driver') === 'database') {
-            $sessionQuery = DB::table(config('session.table', 'sessions'))
+            $sessionQuery = DB::table(config('session.table', 'hris_sessions'))
                 ->where('user_id', $user->id);
 
             if ($request->hasSession()) {
@@ -85,17 +64,17 @@ class AuthController extends Controller
     }
 
     // ! not used at the moment
-    public function register(RegisterRequest $request): JsonResponse
-    {
-        $validatedData = $request->validated();
-        $validatedData['password'] = bcrypt($validatedData['password']);
-        $user = HrisUser::create($validatedData);
+    // public function register(RegisterRequest $request): JsonResponse
+    // {
+    //     $validatedData = $request->validated();
+    //     $validatedData['password'] = bcrypt($validatedData['password']);
+    //     $user = HrisUser::create($validatedData);
 
-        return response()->json([
-            'message' => 'User created successfully',
-            'user' => HrisUserResource::make($user),
-        ], Response::HTTP_CREATED);
-    }
+    //     return response()->json([
+    //         'message' => 'User created successfully',
+    //         'user' => HrisUserResource::make($user),
+    //     ], Response::HTTP_CREATED);
+    // }
 
     public function logout(Request $request): Response
     {

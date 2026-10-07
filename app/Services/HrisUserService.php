@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\User\UserType;
 use App\Models\HrisUser;
+use App\Models\PersonalInfo;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -21,6 +22,13 @@ class HrisUserService
             if (isset($data['profile_pic']) && $data['profile_pic'] instanceof UploadedFile) {
                 $data['profile_pic'] = $data['profile_pic']->store('profile-photos', 'public');
             }
+
+            $personalInfo = PersonalInfo::where('ControlNo', $data['control_no'])->first();
+            $data['firstname'] = $personalInfo?->Firstname;
+            $data['lastname'] = $personalInfo?->Surname;
+            $data['password'] = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdY') : env('FALLBACK_PASSWORD');
+
+            $data['must_change_password'] = true;
 
             return HrisUser::create($data);
         });
@@ -67,14 +75,17 @@ class HrisUserService
     public function resetPassword(HrisUser $user): void
     {
         abort_if($user->role === UserType::SuperAdmin, 403);
-        abort_if($user->must_change_password, 422, 'User is already required to change their password.');
+
+        $personalInfo = PersonalInfo::where('ControlNo', $user->control_no)->first();
+        $password = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdY') : env('FALLBACK_PASSWORD');
 
         $user->update([
+            'password' => $password,
             'must_change_password' => true,
         ]);
 
         if (config('session.driver') === 'database') {
-            DB::table(config('session.table', 'sessions'))
+            DB::table(config('session.table', 'hris_sessions'))
                 ->where('user_id', $user->id)
                 ->delete();
         }

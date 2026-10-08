@@ -8,6 +8,8 @@ class OrganizationUpdate extends Model
 {
     protected $table = 'tblPDSUpdatesOrganization';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'Controlno',
         'Organization',

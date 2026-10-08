@@ -4,8 +4,6 @@ namespace Database\Seeders;
 
 // use App\Models\User;
 
-use App\Enums\User\UserType;
-use App\Models\HrisUser;
 use App\Models\PersonalInfo;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -35,6 +33,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         PersonalInfo::factory()->count(50)->withRelations()->create();
+
+        $this->call(PDSUpdateSeeder::class);
 
         $this->call(ServiceSeeder::class);
     }

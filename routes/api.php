@@ -5,8 +5,8 @@ use App\Http\Controllers\Employee\ActiveEmployeeController;
 use App\Http\Controllers\HrisUserController;
 use Illuminate\Support\Facades\Route;
 
-require __DIR__.'/api/pds.php';
 require __DIR__.'/api/pdsUpdates.php';
+require __DIR__.'/api/pds.php';
 require __DIR__.'/api/employeeProfile.php';
 require __DIR__.'/api/serviceRecord.php';
 require __DIR__.'/api/serviceChangeRequest.php';

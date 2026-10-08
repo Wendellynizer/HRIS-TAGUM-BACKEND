@@ -29,6 +29,7 @@ use App\Models\Skill;
 use App\Models\Training;
 use App\Models\WorkExperience;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class PDSUpdateController extends Controller
 {
@@ -70,7 +71,7 @@ class PDSUpdateController extends Controller
         'work-experience' => WorkExperience::class,
     ];
 
-    public function show(string $employee)
+    public function show(string $controlNo)
     {
         $data = [];
 
@@ -80,14 +81,60 @@ class PDSUpdateController extends Controller
             }
 
             $data[$key] = $modelClass::where('status', ApprovalStatus::Pending->value)
-                ->where('ControlNo', $employee)
+                ->where('ControlNo', $controlNo)
                 ->get()
-                ->each(function ($item) use ($key) {
+                ->map(function ($item) use ($key) {
                     $targetKey = $key;
-                    if ($key === 'personal-info' && in_array($item->col, (new PersonalInfoAdditional)->getFillable(), true)) {
-                        $targetKey = 'personal-info-additional';
+
+                    if ($key === 'personal-info') {
+                        if (in_array($item->col, (new PersonalInfoAdditional)->getFillable(), true)) {
+                            $targetKey = 'personal-info-additional';
+                        }
+
+                        return [
+                            'id' => $item->id,
+                            'control_no' => $item->ControlNo,
+                            'type' => $item->type,
+                            'col' => $item->col,
+                            'label' => $item->label,
+                            'dfrom' => $item->Dfrom,
+                            'dto' => $item->Dto,
+                            'status' => $item->status,
+                            'session_id' => $item->sessionID,
+                            'remarks' => $item->remarks,
+                            'request_date' => $item->RequestDate,
+                            'target' => $targetKey,
+                        ];
                     }
-                    $item->setAttribute('target', $targetKey);
+
+                    $data = collect($item->only($item->getFillable()))
+                        ->mapWithKeys(function ($value, $k) use ($key) {
+                            $normalizedKey = Str::snake($k);
+
+                            $replacements = [
+                                'session_i_d' => 'session_id',
+                                'controlno' => 'control_no',
+                                'yeargraduated' => 'year_graduated',
+                                'orgposition' => 'org_position',
+                                'nohours' => 'no_hours',
+                                'orgname' => 'org_name',
+                                'datefrom' => 'date_from',
+                                'dateto' => 'date_to',
+                            ];
+
+                            $normalizedKey = str_replace(array_keys($replacements), array_values($replacements), $normalizedKey);
+
+                            if ($key === 'work-experience' && preg_match('/^w(from|to|position|company|salary|grade|status|gov)$/', $normalizedKey)) {
+                                $normalizedKey = substr($normalizedKey, 1);
+                            }
+
+                            return [$normalizedKey => $value];
+                        })
+                        ->toArray();
+
+                    $data['target'] = $targetKey;
+
+                    return $data;
                 });
         }
 
@@ -125,6 +172,36 @@ class PDSUpdateController extends Controller
         ]);
 
         return response()->json(['message' => 'Update rejected.']);
+    }
+
+    public function getEmployeesWithPendingUpdates()
+    {
+        $controlNos = collect();
+        $uniqueModels = array_unique(array_values($this->updateModels));
+
+        foreach ($uniqueModels as $modelClass) {
+            $nos = $modelClass::where('status', ApprovalStatus::Pending->value)
+                ->distinct()
+                ->pluck('ControlNo');
+
+            $controlNos = $controlNos->merge($nos);
+        }
+
+        $uniqueControlNos = $controlNos->unique()->values();
+
+        $employees = PersonalInfo::with('latestService')
+            ->whereIn('ControlNo', $uniqueControlNos)
+            ->get()
+            ->map(function ($employee) {
+                return [
+                    'control_no' => $employee->ControlNo,
+                    'fullname' => trim("{$employee->Surname}, {$employee->Firstname} {$employee->Middlename}"),
+                    'designation' => $employee->latestService?->Designation,
+                    'status' => $employee->latestService?->Status,
+                ];
+            });
+
+        return response()->json($employees);
     }
 
     protected function approvePersonalInfo(PersonalInfoUpdate $record): void

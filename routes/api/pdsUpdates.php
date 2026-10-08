@@ -10,6 +10,9 @@ Route::prefix('/pds')
     ])
     ->group(function () {
         // pds update request approval
+        Route::get('/request-updates/employees', [PDSUpdateController::class, 'getEmployeesWithPendingUpdates'])
+            ->middleware('module:employeesPDS,view')
+            ->name('updates.index');
         Route::get('/request-updates/{employee}', [PDSUpdateController::class, 'show'])
             ->middleware('module:employeesPDS,view')
             ->name('updates.show');

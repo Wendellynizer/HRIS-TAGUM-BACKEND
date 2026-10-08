@@ -25,7 +25,7 @@ return new class extends Migration
             $table->string('status', 50)->nullable();
             $table->string('img', 200)->nullable();
             $table->string('remarks', 200)->nullable();
-            $table->date('RequestDate')->nullable();
+            $table->date('RequestDate')->useCurrent();
         });
     }
 

@@ -57,6 +57,11 @@ class EmployeeProfileController extends Controller
                     $q->where('Status', $status);
                 });
             })
+            ->when($request->input('office'), function ($query, $office) {
+                $query->whereHas('latestService', function ($q) use ($office) {
+                    $q->where('Office', $office);
+                });
+            })
             ->orderBy($sortColumn, $sortDirection)
             ->paginate($perPage)
             ->through(function ($item) {

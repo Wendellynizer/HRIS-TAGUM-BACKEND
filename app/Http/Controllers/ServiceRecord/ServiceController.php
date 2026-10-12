@@ -37,12 +37,21 @@ class ServiceController extends Controller
         $employees = PersonalInfo::query()
             ->select([
                 'PMID as id',
+                'ControlNo',
                 'ControlNo as control_no',
                 'Surname as surname',
                 'Firstname as firstname',
                 'Middlename as middlename',
                 'Pics as profile_picture',
             ])
+            ->with(['latestService' => function ($query) {
+                $query->select([
+                    'xService.ControlNo',
+                    'xService.Office as office',
+                    'xService.Designation as designation',
+                    'xService.Divisions as division',
+                ]);
+            }])
             ->filter($request->only(['search', 'control_no', 'surname', 'firstname']))
             ->orderBy($sortColumn, $sortDirection)
             ->paginate($perPage)
@@ -50,6 +59,13 @@ class ServiceController extends Controller
                 $item->profile_picture = $item->profile_picture
                     ? Storage::disk('public')->url($item->profile_picture)
                     : null;
+
+                $latest = $item->latestService;
+                $item->office = $latest?->office;
+                $item->designation = $latest?->designation;
+                $item->division = $latest?->division;
+
+                unset($item->latestService, $item->ControlNo);
 
                 return $item;
             });

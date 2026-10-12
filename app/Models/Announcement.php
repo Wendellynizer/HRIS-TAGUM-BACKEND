@@ -14,6 +14,20 @@ class Announcement extends Model
 
     protected $fillable = [
         'Announcement',
+        'announcement',
         'img',
     ];
+
+    public function setAnnouncementAttribute($value): void
+    {
+        $this->attributes['Announcement'] = $value;
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'ID' => 'integer',
+            'id' => 'integer',
+        ];
+    }
 }

@@ -7,10 +7,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class PersonalInfo extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $table = 'xPersonal';
 
@@ -79,6 +81,37 @@ class PersonalInfo extends Model
             'IssuedOn' => 'datetime',
             'DateAccom' => 'datetime',
         ];
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->useLogName('PDS')
+            ->setDescriptionForEvent(function (string $eventName): string {
+                $actor = auth()->user()?->getFullName();
+                $subject = $this->getFullName() ?: $this->ControlNo;
+
+                if ($eventName === 'created') {
+                    return "User '{$actor}' created new PDS for '{$subject}'.";
+                }
+
+                if ($eventName === 'updated') {
+                    $dirtyKeys = array_keys($this->getDirty());
+                    $fields = ! empty($dirtyKeys) ? implode(', ', $dirtyKeys) : 'details';
+
+                    return "User '{$actor}' updated {$fields} of '{$subject}'.";
+                }
+
+                return "User '{$actor}' {$eventName} PDS of '{$subject}'.";
+            });
+    }
+
+    public function getFullName(): string
+    {
+        return trim("{$this->Firstname} {$this->Surname}");
     }
 
     public function personalInfoAdditional(): HasOne

@@ -3,16 +3,11 @@
 namespace App\Http\Controllers\PDS;
 
 use App\Http\Controllers\Controller;
-// use App\Http\Requests\PersonalInfo\UpdateChildrenRequest;
 use App\Models\Children;
 use App\Models\PersonalInfo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-
-// use Illuminate\Support\Facades\DB;
-
-// use Illuminate\Support\Facades\Request;
 
 class ChildrenController extends Controller
 {

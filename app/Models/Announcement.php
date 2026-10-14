@@ -3,9 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Models\Activity;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Announcement extends Model
 {
+    use LogsActivity;
+
     protected $table = 'tblannouncement';
 
     protected $primaryKey = 'ID';
@@ -18,16 +24,42 @@ class Announcement extends Model
         'img',
     ];
 
-    public function setAnnouncementAttribute($value): void
+    public function getActivitylogOptions(): LogOptions
     {
-        $this->attributes['Announcement'] = $value;
+        return LogOptions::defaults()
+            ->logAll()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->useLogName('announcement')
+            ->setDescriptionForEvent(function (string $eventName): string {
+                $actor = auth()->user()?->getFullName();
+                $title = Str::limit(trim(strip_tags((string) $this->Announcement)), 50) ?: 'announcement';
+
+                if ($eventName === 'created') {
+                    return "User '{$actor}' created announcement '{$title}'.";
+                }
+
+                if ($eventName === 'updated') {
+                    return "User '{$actor}' updated announcement '{$title}'.";
+                }
+
+                if ($eventName === 'deleted') {
+                    return "User '{$actor}' deleted announcement '{$title}'.";
+                }
+
+                return "User '{$actor}' {$eventName} announcement '{$title}'.";
+            });
     }
 
-    protected function casts(): array
+    public function tapActivity(Activity $activity, string $eventName): void
     {
-        return [
-            'ID' => 'integer',
-            'id' => 'integer',
-        ];
+        $activity->event = $eventName;
+
+        $properties = $activity->properties ? $activity->properties->toArray() : [];
+        $properties['announcement_id'] = $this->ID;
+        $properties['user_agent'] = request()->userAgent();
+        $properties['ip'] = request()->ip();
+
+        $activity->properties = collect($properties);
     }
 }

@@ -7,7 +7,9 @@ namespace Database\Factories;
 use App\Enums\CivilStatus;
 use App\Enums\Gender;
 use App\Models\Barangay;
+use App\Models\CivilService;
 use App\Models\Education;
+use App\Models\EmployeeStatus;
 use App\Models\PersonalInfo;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -127,7 +129,7 @@ class PersonalInfoFactory extends Factory
             'IssuedAt' => $this->faker->date(),
             'IssuedOn' => $this->faker->date(),
             'DateAccom' => $this->faker->date(),
-            'Pics' => "",
+            'Pics' => '',
         ];
     }
 
@@ -162,10 +164,10 @@ class PersonalInfoFactory extends Factory
                     'IP' => $this->faker->randomElement(['YES', 'NO']),
                     'IPR' => $this->faker->optional()->word(),
                     'PWD' => $this->faker->randomElement(['YES', 'NO']),
-                    'PWDR' => "",
+                    'PWDR' => '',
 
                     'SoloP' => $this->faker->randomElement(['YES', 'NO']),
-                    'SoloPR' => "",
+                    'SoloPR' => '',
 
                     'Rhouse' => $this->faker->optional()->buildingNumber(),
                     'Rstreet' => $this->faker->optional()->streetName(),
@@ -185,20 +187,20 @@ class PersonalInfoFactory extends Factory
                     'Pprovince' => $pB?->municipality?->province?->province_name ?? $this->faker->state(),
                     'Pzip' => $this->faker->postcode(),
 
-                    'local' => "",
-                    'localdetails' => "",
-                    'country' => "",
-                    'countrydetails' => "",
+                    'local' => '',
+                    'localdetails' => '',
+                    'country' => '',
+                    'countrydetails' => '',
 
-                    'datefiled' => "",
+                    'datefiled' => '',
                     'gender' => $this->faker->optional()->randomElement([
                         'WOMAN',
                         'FEMALE',
                         'GAY',
-                        'LESBIAN'
+                        'LESBIAN',
                     ]),
-                    'citizenshipStatus' => "",
-                    'birthcountry' => "",
+                    'citizenshipStatus' => '',
+                    'birthcountry' => '',
                 ]);
             }
 
@@ -266,7 +268,7 @@ class PersonalInfoFactory extends Factory
                 $civilServices = [];
 
                 for ($i = 0; $i < $this->faker->numberBetween(1, 2); $i++) {
-                    $dbCs = \App\Models\CivilService::inRandomOrder()->first();
+                    $dbCs = CivilService::inRandomOrder()->first();
 
                     $civilServices[] = [
                         'ControlNo' => $controlNo,
@@ -298,7 +300,7 @@ class PersonalInfoFactory extends Factory
                         'WCompany' => $this->faker->company(),
                         'WSalary' => $this->faker->randomFloat(2, 15000, 100000),
                         'WGrade' => $this->faker->optional()->word(),
-                        'Status' => \App\Models\EmployeeStatus::inRandomOrder()->first()?->Descriptions,
+                        'Status' => EmployeeStatus::inRandomOrder()->first()?->Descriptions,
                         'WGov' => $this->faker->randomElement([
                             'YES',
                             'NO',

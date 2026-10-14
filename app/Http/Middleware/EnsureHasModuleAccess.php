@@ -23,7 +23,7 @@ class EnsureHasModuleAccess
      */
     public function handle(Request $request, Closure $next, string $mkey, string $action = 'view'): Response
     {
-        //! temporary disabled permission check
+        // ! temporary disabled permission check
         // $user = $request->user();
 
         // abort_unless($user instanceof HrisUser, HttpResponse::HTTP_UNAUTHORIZED);

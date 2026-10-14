@@ -28,6 +28,7 @@ use App\Models\Reference;
 use App\Models\Skill;
 use App\Models\Training;
 use App\Models\WorkExperience;
+use App\Services\ActivityLoggerService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -156,6 +157,8 @@ class PDSUpdateController extends Controller
 
         $updateRecord->update(['status' => ApprovalStatus::Accepted->value]);
 
+        $this->logPdsUpdateAction($section, $updateRecord, 'approved');
+
         return response()->json(['message' => 'Update approved successfully.']);
     }
 
@@ -171,7 +174,33 @@ class PDSUpdateController extends Controller
             'remarks' => $request->remarks,
         ]);
 
+        $this->logPdsUpdateAction($section, $updateRecord, 'rejected', [
+            'remarks' => $request->remarks,
+        ]);
+
         return response()->json(['message' => 'Update rejected.']);
+    }
+
+    protected function logPdsUpdateAction(string $section, $record, string $action, array $extraProperties = []): void
+    {
+        $controlNo = $record->ControlNo ?? $record->Controlno ?? $record->controlno ?? null;
+        $employee = $controlNo ? PersonalInfo::where('ControlNo', $controlNo)->first() : null;
+        $subject = $employee?->getFullName() ?: ($controlNo ?: 'Unknown Employee');
+        $actor = auth()->user()?->getFullName() ?? 'System User';
+        $sectionTitle = Str::headline($section);
+
+        $description = "User '{$actor}' {$action} PDS update request ({$sectionTitle}) for '{$subject}'.";
+
+        ActivityLoggerService::logAction(
+            logName: 'PDS Update',
+            description: $description,
+            subject: $record,
+            properties: array_merge([
+                'section' => $section,
+                'control_no' => $controlNo,
+            ], $extraProperties),
+            event: $action
+        );
     }
 
     public function getEmployeesWithPendingUpdates()

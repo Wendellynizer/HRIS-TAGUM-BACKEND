@@ -6,6 +6,7 @@ use App\Http\Requests\User\UpdateUserPasswordRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Resources\HrisUserAccessResource;
 use App\Http\Resources\User\HrisUserResource;
+use App\Services\ActivityLoggerService;
 use App\Services\HrisUserService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -40,6 +41,13 @@ class HrisUserController extends Controller
     {
         $user = $this->hrisUserService->update($request->user(), $request->validated());
 
+        ActivityLoggerService::logAction(
+            'User',
+            "{$user->getFullName()} updated their profile.",
+            $user,
+            event: 'updated'
+        );
+
         return response()->json([
             'message' => 'User profile updated successfully',
             'user' => HrisUserResource::make($user),
@@ -53,6 +61,13 @@ class HrisUserController extends Controller
         $user->update([
             'password' => $request->validated('new_password'),
         ]);
+
+        ActivityLoggerService::logAction(
+            'User',
+            "{$user->getFullName()} changed their password.",
+            $user,
+            event: 'password_changed'
+        );
 
         return response()->json([
             'message' => 'User password updated successfully',

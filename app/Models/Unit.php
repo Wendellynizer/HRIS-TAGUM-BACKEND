@@ -4,9 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Unit extends Model
 {
+    use LogsActivity;
+
     protected $connection = 'prod_db';
 
     protected $table = 'yUnit';
@@ -23,6 +27,33 @@ class Unit extends Model
         'Descriptions',
         'Abbr',
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->useLogName('Unit Library')
+            ->setDescriptionForEvent(function (string $eventName): string {
+                $actor = auth()->user()?->getFullName();
+                $subject = $this->Descriptions ?: $this->Codes;
+
+                if ($eventName === 'created') {
+                    return "User '{$actor}' added unit '{$subject}'.";
+                }
+
+                if ($eventName === 'updated') {
+                    return "User '{$actor}' updated unit '{$subject}'.";
+                }
+
+                if ($eventName === 'deleted') {
+                    return "User '{$actor}' deleted unit '{$subject}'.";
+                }
+
+                return "User '{$actor}' {$eventName} unit '{$subject}'.";
+            });
+    }
 
     public function office(): BelongsTo
     {

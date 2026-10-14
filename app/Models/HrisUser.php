@@ -14,13 +14,15 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 // use Illuminate\Database\Eloquent\Model;
 
 class HrisUser extends Authenticatable
 {
     /** @use HasFactory<HrisUserFactory> */
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, LogsActivity, Notifiable;
 
     protected $table = 'tblHrisUser';
 
@@ -50,6 +52,33 @@ class HrisUser extends Authenticatable
             'status' => UserStatus::class,
             'must_change_password' => 'boolean',
         ];
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnly([
+                'control_no',
+                'firstname',
+                'lastname',
+                'username',
+                'role',
+                'profile_pic',
+                'must_change_password',
+            ])
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->useLogName('User Management')
+            ->setDescriptionForEvent(function (string $eventName): string {
+                $actor = auth()->user()?->getFullName() ?? 'System';
+
+                return match ($eventName) {
+                    'created' => "User '{$actor}' created an account for '{$this->getFullName()}'.",
+                    'updated' => "User '{$actor}' updated account of '{$this->getFullName()}'.",
+                    'deleted' => "User '{$actor}' deleted account of '{$this->getFullName()}'.",
+                    default => "User '{$actor}' performed {$eventName} on account of '{$this->getFullName()}'.",
+                };
+            });
     }
 
     public function isSuperAdmin(): bool
@@ -100,7 +129,7 @@ class HrisUser extends Authenticatable
 
         $terms = array_filter(
             array_map(
-                fn($term) => trim($term, ",. \t\n\r\0\x0B"),
+                fn ($term) => trim($term, ",. \t\n\r\0\x0B"),
                 preg_split('/[\s,]+/', $search) ?: []
             )
         );
@@ -178,12 +207,12 @@ class HrisUser extends Authenticatable
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         return $query
-            ->when($filters['search'] ?? null, fn(Builder $q, $search) => $q->search($search))
-            ->when($filters['username'] ?? null, fn(Builder $q, $username) => $q->username($username))
-            ->when($filters['firstname'] ?? null, fn(Builder $q, $firstname) => $q->firstname($firstname))
-            ->when($filters['lastname'] ?? null, fn(Builder $q, $lastname) => $q->lastname($lastname))
-            ->when($filters['role'] ?? null, fn(Builder $q, $role) => $q->role($role))
-            ->when($filters['status'] ?? null, fn(Builder $q, $status) => $q->status($status));
+            ->when($filters['search'] ?? null, fn (Builder $q, $search) => $q->search($search))
+            ->when($filters['username'] ?? null, fn (Builder $q, $username) => $q->username($username))
+            ->when($filters['firstname'] ?? null, fn (Builder $q, $firstname) => $q->firstname($firstname))
+            ->when($filters['lastname'] ?? null, fn (Builder $q, $lastname) => $q->lastname($lastname))
+            ->when($filters['role'] ?? null, fn (Builder $q, $role) => $q->role($role))
+            ->when($filters['status'] ?? null, fn (Builder $q, $status) => $q->status($status));
     }
 
     public function activeEmployee(): HasOne

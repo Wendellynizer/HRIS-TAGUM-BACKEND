@@ -40,9 +40,9 @@ class ServiceRecordService
         return $this->repository->update($service, $data);
     }
 
-    public function deleteServiceRecord(Service $service): bool
+    public function deleteServiceRecord(Service $service, int|string|null $excludeRequestId = null): bool
     {
-        if ($this->serviceChangeRequestRepository->hasPendingForService($service->PMID)) {
+        if ($this->serviceChangeRequestRepository->hasPendingForService($service->PMID, $excludeRequestId)) {
             throw new UnprocessableEntityHttpException('Cannot delete service record with an active pending change request. Review or reject the change request first.');
         }
 

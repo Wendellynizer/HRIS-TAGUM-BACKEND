@@ -21,6 +21,8 @@ class HrisUserFactory extends Factory
     {
         return [
             'control_no' => fake()->unique()->numerify('######'),
+            'firstname' => fake()->firstName(),
+            'lastname' => fake()->lastName(),
             'username' => fake()->unique()->userName(),
             'password' => 'password123',
             'role' => UserType::Admin,

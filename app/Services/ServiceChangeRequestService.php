@@ -150,17 +150,22 @@ class ServiceChangeRequestService
                 throw new UnprocessableEntityHttpException('This request has already been processed.');
             }
 
+            $lockedRequest->status = ApprovalStatus::Accepted;
+            $lockedRequest->reviewed_by = $reviewerId;
+            $lockedRequest->reviewed_at = now();
+            $this->serviceChangeRequestRepository->save($lockedRequest);
+
             match ($lockedRequest->type) {
                 UpdateType::Add => $this->applyAdd($lockedRequest),
                 UpdateType::Edit => $this->applyEdit($lockedRequest),
                 UpdateType::Delete => $this->applyDelete($lockedRequest),
             };
 
-            $lockedRequest->status = ApprovalStatus::Accepted;
-            $lockedRequest->reviewed_by = $reviewerId;
-            $lockedRequest->reviewed_at = now();
+            if ($lockedRequest->isDirty()) {
+                $lockedRequest->saveQuietly();
+            }
 
-            return $this->serviceChangeRequestRepository->save($lockedRequest);
+            return $lockedRequest;
         });
     }
 
@@ -223,8 +228,7 @@ class ServiceChangeRequestService
         }
 
         $request->service_id = null;
-        $this->serviceChangeRequestRepository->save($request);
-        $this->serviceRecordService->deleteServiceRecord($service);
+        $this->serviceRecordService->deleteServiceRecord($service, $request->getKey());
     }
 
     public function hasPendingForService(int|string $serviceId): bool

@@ -8,7 +8,6 @@ use App\Models\Division;
 use App\Models\Office;
 use App\Models\PersonalInfo;
 use App\Models\Section;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -52,40 +51,40 @@ class ServiceSeeder extends Seeder
         $services = [];
 
         foreach ($personals as $person) {
-            $office = !empty($offices) ? $offices[array_rand($offices)] : ['Codes' => '', 'Descriptions' => fake()->company()];
-            $designation = !empty($designations) ? $designations[array_rand($designations)] : ['Codes' => '', 'Descriptions' => fake()->jobTitle()];
-            $branch = !empty($branches) ? $branches[array_rand($branches)] : ['Codes' => '', 'Descriptions' => fake()->word()];
-            $division = !empty($divisions) ? $divisions[array_rand($divisions)] : ['Codes' => '', 'Descriptions' => fake()->word()];
-            $section = !empty($sections) ? $sections[array_rand($sections)] : ['Codes' => '', 'Descriptions' => fake()->word()];
+            $office = ! empty($offices) ? $offices[array_rand($offices)] : ['Codes' => '', 'Descriptions' => fake()->company()];
+            $designation = ! empty($designations) ? $designations[array_rand($designations)] : ['Codes' => '', 'Descriptions' => fake()->jobTitle()];
+            $branch = ! empty($branches) ? $branches[array_rand($branches)] : ['Codes' => '', 'Descriptions' => fake()->word()];
+            $division = ! empty($divisions) ? $divisions[array_rand($divisions)] : ['Codes' => '', 'Descriptions' => fake()->word()];
+            $section = ! empty($sections) ? $sections[array_rand($sections)] : ['Codes' => '', 'Descriptions' => fake()->word()];
 
             $services[] = [
-                'ControlNo'   => $person->ControlNo,
-                'FromDate'    => fake()->date('Y-m-d', '-5 years'),
-                'ToDate'      => now()->addYear()->format('Y-m-d'),
-                'DesigCode'   => $designation['Codes'],
+                'ControlNo' => $person->ControlNo,
+                'FromDate' => fake()->date('Y-m-d', '-5 years'),
+                'ToDate' => now()->addYear()->format('Y-m-d'),
+                'DesigCode' => $designation['Codes'],
                 'Designation' => $designation['Descriptions'],
-                'StatCode'    => '',
-                'Status'      => !empty($statuses) ? $statuses[array_rand($statuses)] : fake()->randomElement(['PERMANENT', 'CASUAL', 'CONTRACTUAL']),
-                'OffCode'     => $office['Codes'],
-                'Office'      => $office['Descriptions'],
-                'BranCode'    => $branch['Codes'],
-                'Branch'      => $branch['Descriptions'],
-                'LVRemarks'   => '',
-                'RateDay'     => $rateDay,
-                'RateMon'     => $rateDay * 22,
-                'RateYear'    => $rateDay * 264,
-                'SepDate'     => null,
-                'SepCause'    => '',
-                'AppCode'     => 1,
-                'DivCode'     => $division['Codes'],
-                'Divisions'   => $division['Descriptions'],
-                'SecCode'     => $section['Codes'],
-                'Sections'    => $section['Descriptions'],
-                'PlantCode'   => '',
-                'Renew'       => '',
-                'Grades'      => '',
-                'Steps'       => '',
-                'Charges'     => '',
+                'StatCode' => '',
+                'Status' => ! empty($statuses) ? $statuses[array_rand($statuses)] : fake()->randomElement(['PERMANENT', 'CASUAL', 'CONTRACTUAL']),
+                'OffCode' => $office['Codes'],
+                'Office' => $office['Descriptions'],
+                'BranCode' => $branch['Codes'],
+                'Branch' => $branch['Descriptions'],
+                'LVRemarks' => '',
+                'RateDay' => $rateDay,
+                'RateMon' => $rateDay * 22,
+                'RateYear' => $rateDay * 264,
+                'SepDate' => null,
+                'SepCause' => '',
+                'AppCode' => 1,
+                'DivCode' => $division['Codes'],
+                'Divisions' => $division['Descriptions'],
+                'SecCode' => $section['Codes'],
+                'Sections' => $section['Descriptions'],
+                'PlantCode' => '',
+                'Renew' => '',
+                'Grades' => '',
+                'Steps' => '',
+                'Charges' => '',
             ];
         }
         DB::table('xService')->delete();

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Superadmin;
 
 use App\Constants\Constants;
-use App\Enums\User\UserStatus;
 use App\Enums\User\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\StoreUserRequest;
@@ -14,7 +13,6 @@ use App\Services\HrisUserService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
 
 class UserManagementController extends Controller
 {
@@ -57,7 +55,7 @@ class UserManagementController extends Controller
             ->filter($request->only(['search', 'username', 'firstname', 'lastname', 'role', 'status']))
             ->orderBy($sortColumn, $sortDirection)
             ->paginate($perPage)
-            ->through(fn(HrisUser $item) => HrisUserResource::make($item));
+            ->through(fn (HrisUser $item) => HrisUserResource::make($item));
 
         return response()->json($users);
     }
@@ -68,6 +66,13 @@ class UserManagementController extends Controller
         $userInfo['role'] = UserType::Admin->value;
 
         $user = $this->hrisUserService->create($userInfo);
+
+        // ActivityLoggerService::logAction(
+        //     'User Management',
+        //     "User '{$request->user()->getFullName()}' created an account for '{$user->getFullName()}'.",
+        //     $user,
+        //     event: 'created'
+        // );
 
         return response()->json([
             'message' => 'User created successfully',
@@ -107,17 +112,7 @@ class UserManagementController extends Controller
 
     public function toggleAccountStatus(HrisUser $user): JsonResponse
     {
-        abort_if($user->isSuperAdmin(), 404);
-
-        abort_if($user->status === UserStatus::Suspended, 422, 'Cannot toggle a suspended user.');
-
-        $newStatus = $user->isActive() ? UserStatus::Inactive : UserStatus::Active;
-        $user->update(['status' => $newStatus]);
-
-        if ($newStatus === UserStatus::Inactive) {
-            $user->tokens()->delete();
-            DB::table('hris_sessions')->where('user_id', $user->id)->delete();
-        }
+        $user = $this->hrisUserService->toggleAccountStatus($user);
 
         return response()->json([
             'message' => 'Status updated successfully.',

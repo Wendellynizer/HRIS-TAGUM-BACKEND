@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\User\HrisUserResource;
 use App\Models\HrisUser;
+use App\Services\ActivityLoggerService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -31,12 +31,24 @@ class AuthController extends Controller
 
         // do not proceed if inactive
         if (! $user->isActive()) {
+            ActivityLoggerService::logAuthEvent(
+                'inactive_login_attempted',
+                "{$user->getFullName()} attempted to login but account is {$user->status->value}.",
+                $user
+            );
+
             Auth::guard('web')->logout();
 
             return response()->json([
                 'message' => "Account is {$user->status->value}",
             ], 403);
         }
+
+        ActivityLoggerService::logAuthEvent(
+            'login',
+            "'{$user->getFullName()}' logged in successfully.",
+            $user
+        );
 
         if ($request->hasSession()) {
             $request->session()->regenerate();
@@ -63,21 +75,19 @@ class AuthController extends Controller
         ]);
     }
 
-    // ! not used at the moment
-    // public function register(RegisterRequest $request): JsonResponse
-    // {
-    //     $validatedData = $request->validated();
-    //     $validatedData['password'] = bcrypt($validatedData['password']);
-    //     $user = HrisUser::create($validatedData);
-
-    //     return response()->json([
-    //         'message' => 'User created successfully',
-    //         'user' => HrisUserResource::make($user),
-    //     ], Response::HTTP_CREATED);
-    // }
-
     public function logout(Request $request): Response
     {
+        /** @var HrisUser|null $user */
+        $user = Auth::guard('web')->user();
+
+        if ($user) {
+            ActivityLoggerService::logAuthEvent(
+                'logout',
+                "{$user->getFullName()} logged out successfully.",
+                $user
+            );
+        }
+
         Auth::guard('web')->logout();
 
         if ($request->hasSession()) {

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\User\UserStatus;
 use App\Enums\User\UserType;
 use App\Models\HrisUser;
 use App\Models\PersonalInfo;
@@ -89,5 +90,53 @@ class HrisUserService
                 ->where('user_id', $user->id)
                 ->delete();
         }
+
+        $actorName = auth()->user()?->getFullName();
+
+        ActivityLoggerService::logAction(
+            'User Management',
+            "User '{$actorName}' reset password for '{$user->getFullName()}'.",
+            $user,
+            [
+                'target_user_id' => $user->id,
+                'target_user_name' => $user->getFullName(),
+                'username' => $user->username,
+                'user_agent' => request()->userAgent(),
+            ],
+            'password_reset'
+        );
+    }
+
+    public function toggleAccountStatus(HrisUser $user): HrisUser
+    {
+        abort_if($user->isSuperAdmin(), 404);
+
+        abort_if($user->status === UserStatus::Suspended, 422, 'Cannot toggle a suspended user.');
+
+        $oldStatus = $user->status;
+        $newStatus = $user->isActive() ? UserStatus::Inactive : UserStatus::Active;
+
+        $user->update(['status' => $newStatus]);
+
+        if ($newStatus === UserStatus::Inactive) {
+            $user->tokens()->delete();
+            DB::table('hris_sessions')->where('user_id', $user->id)->delete();
+        }
+
+        $actorName = auth()->user()?->getFullName() ?? 'System';
+
+        ActivityLoggerService::logAction(
+            'User Management',
+            "User '{$actorName}' {$newStatus->value} account for '{$user->getFullName()}'.",
+            $user,
+            [
+                'attributes' => ['status' => $newStatus->value],
+                'old' => ['status' => $oldStatus->value],
+                'user_agent' => request()->userAgent(),
+            ],
+            'status_changed'
+        );
+
+        return $user;
     }
 }

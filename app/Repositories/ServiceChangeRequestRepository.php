@@ -21,10 +21,11 @@ class ServiceChangeRequestRepository
             ->first();
     }
 
-    public function hasPendingForService(int|string $serviceId): bool
+    public function hasPendingForService(int|string $serviceId, int|string|null $excludeRequestId = null): bool
     {
         return ServiceChangeRequest::where('service_id', $serviceId)
             ->where('status', ApprovalStatus::Pending->value)
+            ->when($excludeRequestId, fn ($q) => $q->where('id', '!=', $excludeRequestId))
             ->exists();
     }
 

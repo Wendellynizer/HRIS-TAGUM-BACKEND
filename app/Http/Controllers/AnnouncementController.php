@@ -18,7 +18,7 @@ class AnnouncementController extends Controller
         $announcements = Announcement::query()
             ->latest('ID')
             ->when($request->filled('search'), function ($query) use ($request) {
-                $query->where('Announcement', 'like', '%' . $request->query('search') . '%');
+                $query->where('Announcement', 'like', '%'.$request->query('search').'%');
             })
             ->get();
 

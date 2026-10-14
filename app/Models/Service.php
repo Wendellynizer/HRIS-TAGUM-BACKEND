@@ -5,9 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Models\Activity;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Service extends Model
 {
+    use LogsActivity;
+
     protected $table = 'xService';
 
     protected $primaryKey = 'PMID';
@@ -55,6 +60,47 @@ class Service extends Model
             'RateMon' => 'decimal:2',
             'RateYear' => 'decimal:2',
         ];
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->useLogName('Service Record')
+            ->setDescriptionForEvent(function (string $eventName): string {
+                $actor = auth()->user()?->getFullName();
+                $subject = $this->personalInfo?->getFullName() ?: $this->ControlNo;
+                $designation = $this->Designation ?: 'service record';
+
+                if ($eventName === 'created') {
+                    return "User '{$actor}' added service record '{$designation}' to '{$subject}'.";
+                }
+
+                if ($eventName === 'updated') {
+                    return "User '{$actor}' updated service record '{$designation}' of '{$subject}'.";
+                }
+
+                if ($eventName === 'deleted') {
+                    return "User '{$actor}' deleted service record '{$designation}' of '{$subject}'.";
+                }
+
+                return "User '{$actor}' {$eventName} service record '{$designation}' of '{$subject}'.";
+            });
+    }
+
+    public function tapActivity(Activity $activity, string $eventName): void
+    {
+        $activity->event = $eventName;
+
+        $properties = $activity->properties ? $activity->properties->toArray() : [];
+        $properties['control_no'] = $this->ControlNo;
+        $properties['designation'] = $this->Designation;
+        $properties['user_agent'] = request()->userAgent();
+        $properties['ip'] = request()->ip();
+
+        $activity->properties = collect($properties);
     }
 
     public function personalInfo(): BelongsTo

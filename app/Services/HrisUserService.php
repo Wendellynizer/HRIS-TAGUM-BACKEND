@@ -26,7 +26,7 @@ class HrisUserService
             $personalInfo = PersonalInfo::where('ControlNo', $data['control_no'])->first();
             $data['firstname'] = $personalInfo?->Firstname;
             $data['lastname'] = $personalInfo?->Surname;
-            $data['password'] = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdY') : env('FALLBACK_PASSWORD');
+            $data['password'] = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdy') : env('FALLBACK_PASSWORD');
 
             $data['must_change_password'] = true;
 
@@ -77,7 +77,7 @@ class HrisUserService
         abort_if($user->role === UserType::SuperAdmin, 403);
 
         $personalInfo = PersonalInfo::where('ControlNo', $user->control_no)->first();
-        $password = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdY') : env('FALLBACK_PASSWORD');
+        $password = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdy') : env('FALLBACK_PASSWORD');
 
         $user->update([
             'password' => $password,

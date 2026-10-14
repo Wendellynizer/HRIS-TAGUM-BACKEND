@@ -20,6 +20,7 @@ class Announcement extends Model
 
     protected $fillable = [
         'Announcement',
+        'announcement',
         'img',
     ];
 

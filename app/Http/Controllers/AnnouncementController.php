@@ -6,6 +6,7 @@ use App\Models\Announcement;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 class AnnouncementController extends Controller
@@ -16,6 +17,11 @@ class AnnouncementController extends Controller
     public function index(Request $request): JsonResponse
     {
         $announcements = Announcement::query()
+            ->select([
+                'ID as id',
+                'Announcement as announcement',
+                'img',
+            ])
             ->latest('ID')
             ->when($request->filled('search'), function ($query) use ($request) {
                 $query->where('Announcement', 'like', '%'.$request->query('search').'%');
@@ -34,12 +40,16 @@ class AnnouncementController extends Controller
     public function store(Request $request): JsonResponse
     {
         $request->validate([
-            'Announcement' => ['required_without:announcement', 'string'],
-            'announcement' => ['required_without:Announcement', 'string'],
+            'date' => ['required', 'date'],
+            'announcement' => ['required', 'string'],
             'img' => ['nullable'],
         ]);
 
-        $announcementText = $request->input('Announcement') ?? $request->input('announcement');
+        $date = Carbon::parse($request->input('date'))->format('F d, Y');
+        $announcement = $request->input('announcement');
+
+        $announcementFull = "{$date} - {$announcement}";
+
         $imgPath = null;
 
         if ($request->hasFile('img')) {
@@ -49,7 +59,7 @@ class AnnouncementController extends Controller
         }
 
         $announcement = Announcement::create([
-            'Announcement' => $announcementText,
+            'announcement' => $announcementFull,
             'img' => $imgPath,
         ]);
 
@@ -65,9 +75,18 @@ class AnnouncementController extends Controller
      */
     public function show(Announcement $announcement): JsonResponse
     {
+        $raw = $announcement->Announcement ?? '';
+        [$date, $text] = str_contains($raw, ' - ') ? explode(' - ', $raw, 2) : [null, $raw];
+
         return response()->json([
             'success' => true,
-            'data' => $announcement,
+            'data' => [
+                'id' => $announcement->ID,
+                'img' => $announcement->img,
+                'announcement_full' => $raw,
+                'date' => $date ? rescue(fn () => Carbon::parse($date)->format('F d, Y'), $date) : null,
+                'announcement' => $text,
+            ],
         ], Response::HTTP_OK);
     }
 
@@ -77,18 +96,28 @@ class AnnouncementController extends Controller
     public function update(Request $request, Announcement $announcement): JsonResponse
     {
         $request->validate([
+            'date' => ['sometimes', 'required', 'date'],
             'announcement' => ['sometimes', 'required', 'string'],
             'img' => ['nullable'],
         ]);
 
         $payload = [];
 
-        if ($request->has('Announcement') || $request->has('announcement')) {
-            $payload['Announcement'] = $request->input('Announcement') ?? $request->input('announcement');
+        if ($request->filled('date') || $request->filled('announcement')) {
+            $raw = $announcement->Announcement ?? '';
+            [$existingDate, $existingText] = str_contains($raw, ' - ') ? explode(' - ', $raw, 2) : [null, $raw];
+
+            $date = $request->filled('date')
+                ? Carbon::parse($request->input('date'))->format('F d, Y')
+                : $existingDate;
+
+            $text = $request->input('announcement', $existingText);
+
+            $payload['announcement'] = $date ? "{$date} - {$text}" : $text;
         }
 
         if ($request->hasFile('img')) {
-            if ($announcement->img && Storage::disk('public')->exists($announcement->img)) {
+            if ($announcement->img) {
                 Storage::disk('public')->delete($announcement->img);
             }
 

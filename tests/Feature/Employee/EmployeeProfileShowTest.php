@@ -25,8 +25,8 @@ beforeEach(function () {
         'BirthDate' => '1990-05-15',
         'BirthPlace' => 'Tagum City',
         'Address' => 'Mankilam, Tagum City',
-        'FatherName' => 'Pedro Dela Cruz',
-        'MotherName' => 'Maria Dela Cruz',
+        'FatherName' => 'Dela Cruz',
+        'MotherName' => 'Dela Cruz',
     ]);
 
     PersonalInfoAdditional::create([
@@ -98,25 +98,15 @@ test('employee profile show returns snake_case attributes and relations', functi
             'id',
             'control_no',
             'profile_picture',
-            'firstname',
-            'middlename',
-            'surname',
+            'fullname',
             'sex',
             'civil_status',
             'blood_type',
             'birth_date',
             'birth_place',
             'address',
-            'father_name',
-            'mother_name',
-            'personal_info_additional' => [
-                'id',
-                'control_no',
-                'father_firstname',
-                'father_middlename',
-                'mother_firstname',
-                'mother_middlename',
-            ],
+            'father_fullname',
+            'mother_fullname',
             'educations' => [
                 '*' => [
                     'id',
@@ -134,6 +124,14 @@ test('employee profile show returns snake_case attributes and relations', functi
                     'civil_serve',
                 ],
             ],
+            'eligibilities' => [
+                '*' => [
+                    'id',
+                    'control_no',
+                    'civil_serve',
+                    'eligibility',
+                ],
+            ],
             'trainings' => [
                 '*' => [
                     'id',
@@ -144,20 +142,6 @@ test('employee profile show returns snake_case attributes and relations', functi
                     'date_to',
                 ],
             ],
-            'services' => [
-                '*' => [
-                    'id',
-                    'control_no',
-                    'from_date',
-                    'to_date',
-                    'designation',
-                    'status',
-                    'office',
-                    'rate_day',
-                    'rate_mon',
-                    'sep_data',
-                ],
-            ],
             'remarks' => [
                 '*' => [
                     'id',
@@ -166,6 +150,11 @@ test('employee profile show returns snake_case attributes and relations', functi
                     'rdate',
                 ],
             ],
+            'position',
+            'office',
+            'appointment_status',
+            'service_record_summary',
+            'government_record_summary',
         ]);
 
     $data = $response->json();
@@ -173,24 +162,21 @@ test('employee profile show returns snake_case attributes and relations', functi
     expect($data['id'])->toBe($this->person->PMID)
         ->and($data['control_no'])->toBe('EMP-SHOW-001')
         ->and($data['profile_picture'])->toBe(Storage::disk('public')->url('pds-profile-photo/emp_show.jpg'))
-        ->and($data['firstname'])->toBe('Juan')
-        ->and($data['middlename'])->toBe('Protacio')
-        ->and($data['surname'])->toBe('Dela Cruz')
+        ->and($data['fullname'])->toBe('Juan P. Dela Cruz')
         ->and($data['sex'])->toBe('Male')
         ->and($data['civil_status'])->toBe('Single')
         ->and($data['blood_type'])->toBe('O+')
         ->and($data['birth_date'])->toBe('1990-05-15')
         ->and($data['birth_place'])->toBe('Tagum City')
         ->and($data['address'])->toBe('Mankilam, Tagum City')
-        ->and($data['father_name'])->toBe('Pedro Dela Cruz')
-        ->and($data['mother_name'])->toBe('Maria Dela Cruz')
-        ->and($data['personal_info_additional']['father_firstname'])->toBe('Pedro')
-        ->and($data['personal_info_additional']['mother_firstname'])->toBe('Maria')
+        ->and($data['father_fullname'])->toBe('Pedro S. Dela Cruz')
+        ->and($data['mother_fullname'])->toBe('Maria R. Dela Cruz')
         ->and($data['educations'][0]['education'])->toBe('College')
         ->and($data['civil_services'][0]['civil_serve'])->toBe('Career Service Professional')
+        ->and($data['eligibilities'][0]['eligibility'])->toBe('Career Service Professional')
         ->and($data['trainings'][0]['training'])->toBe('Laravel Advanced')
-        ->and($data['services'][0]['designation'])->toBe('Computer Programmer')
-        ->and($data['remarks'][0]['remarks'])->toBe('Commended for excellent service');
+        ->and($data['remarks'][0]['remarks'])->toBe('Commended for excellent service')
+        ->and($data['position'])->toBe('Computer Programmer');
 });
 
 test('employee profile show returns null profile_picture when pics is null', function () {

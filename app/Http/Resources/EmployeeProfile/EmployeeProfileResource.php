@@ -64,12 +64,27 @@ class EmployeeProfileResource extends JsonResource
             ),
 
             'civil_services' => $this->whenLoaded(
-                'civil_services',
+                'civilServices',
                 fn () => $this->civilServices->map(
                     fn ($item) => [
                         'id' => $item->PMID,
                         'control_no' => $item->ControlNo,
+                        'civil_serve' => $item->CivilServe,
                         'civil_service' => $item->CivilServe,
+                        'eligibility' => $item->CivilServe,
+                    ]
+                )->values()
+            ),
+
+            'eligibilities' => $this->whenLoaded(
+                'civilServices',
+                fn () => $this->civilServices->map(
+                    fn ($item) => [
+                        'id' => $item->PMID,
+                        'control_no' => $item->ControlNo,
+                        'civil_serve' => $item->CivilServe,
+                        'civil_service' => $item->CivilServe,
+                        'eligibility' => $item->CivilServe,
                     ]
                 )->values()
             ),

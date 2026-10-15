@@ -69,3 +69,17 @@ test('approves generic table insert like children', function () {
         'BirthDate' => '2020-01-01',
     ]);
 });
+
+test('returns 400 when approving with invalid id', function () {
+    $this->withoutMiddleware();
+
+    $response = $this->postJson(route('updates.approve', ['section' => 'personal-info', 'id' => 'null']));
+    $response->assertStatus(400);
+});
+
+test('returns 400 when rejecting with invalid id', function () {
+    $this->withoutMiddleware();
+
+    $response = $this->postJson(route('updates.reject', ['section' => 'personal-info', 'id' => 'null']));
+    $response->assertStatus(400);
+});

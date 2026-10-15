@@ -93,7 +93,7 @@ class PDSUpdateController extends Controller
                         }
 
                         return [
-                            'id' => $item->id,
+                            'id' => $item->getKey(),
                             'control_no' => $item->ControlNo,
                             'type' => $item->type,
                             'col' => $item->col,
@@ -133,6 +133,7 @@ class PDSUpdateController extends Controller
                         })
                         ->toArray();
 
+                    $data['id'] = $item->getKey();
                     $data['target'] = $targetKey;
 
                     return $data;
@@ -144,6 +145,10 @@ class PDSUpdateController extends Controller
 
     public function approve(string $section, string|int $id)
     {
+        if ($id === 'null' || ! is_numeric($id)) {
+            abort(400, 'Invalid update record ID.');
+        }
+
         $updateModelClass = $this->updateModels[$section] ?? abort(404, 'Invalid section');
         $updateRecord = $updateModelClass::findOrFail($id);
 
@@ -164,6 +169,10 @@ class PDSUpdateController extends Controller
 
     public function reject(Request $request, string $section, string|int $id)
     {
+        if ($id === 'null' || ! is_numeric($id)) {
+            abort(400, 'Invalid update record ID.');
+        }
+
         $request->validate(['remarks' => 'nullable|string']);
 
         $updateModelClass = $this->updateModels[$section] ?? abort(404, 'Invalid section');

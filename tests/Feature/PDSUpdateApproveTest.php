@@ -2,6 +2,7 @@
 
 use App\Enums\ApprovalStatus;
 use App\Models\PDSUpdate\ChildUpdate;
+use App\Models\PDSUpdate\OrganizationUpdate;
 use App\Models\PDSUpdate\PersonalInfoUpdate;
 use App\Models\PersonalInfo;
 
@@ -82,4 +83,9 @@ test('returns 400 when rejecting with invalid id', function () {
 
     $response = $this->postJson(route('updates.reject', ['section' => 'personal-info', 'id' => 'null']));
     $response->assertStatus(400);
+});
+
+test('organization update model has ID as primaryKey', function () {
+    $orgUpdate = new OrganizationUpdate;
+    expect($orgUpdate->getKeyName())->toBe('ID');
 });

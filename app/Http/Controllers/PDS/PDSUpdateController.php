@@ -142,7 +142,7 @@ class PDSUpdateController extends Controller
         return response()->json($data);
     }
 
-    public function approve(string $section, int $id)
+    public function approve(string $section, string|int $id)
     {
         $updateModelClass = $this->updateModels[$section] ?? abort(404, 'Invalid section');
         $updateRecord = $updateModelClass::findOrFail($id);
@@ -162,7 +162,7 @@ class PDSUpdateController extends Controller
         return response()->json(['message' => 'Update approved successfully.']);
     }
 
-    public function reject(Request $request, string $section, int $id)
+    public function reject(Request $request, string $section, string|int $id)
     {
         $request->validate(['remarks' => 'nullable|string']);
 

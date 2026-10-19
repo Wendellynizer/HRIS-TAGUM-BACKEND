@@ -14,6 +14,7 @@ enum PermissionCategory: string
     case PayrollRegular = 'transpayrollregular';
     case Report = 'report';
     case Settings = 'settings';
+    case Dashboard = 'dashboard';
 
     public function group(): string
     {
@@ -27,6 +28,7 @@ enum PermissionCategory: string
             self::Settings => 'settings',
             self::Report => 'reports',
             self::Library => 'libraries',
+            self::Dashboard => 'dashboard',
         };
     }
 

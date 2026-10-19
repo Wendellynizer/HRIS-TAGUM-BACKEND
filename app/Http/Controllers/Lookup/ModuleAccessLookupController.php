@@ -36,6 +36,23 @@ class ModuleAccessLookupController extends Controller
                 // 'usersetup',
                 'useraccess',
                 'logs',
+
+                'dashTotalActive',
+                'dashElectiveActive',
+                'dashAppointedActive',
+                'dashCoterminousActive',
+                'dashPermanentActive',
+                'dashCasualActive',
+                'dashJobOrderActive',
+                'dashHonorariumActive',
+
+                'dashAnnouncement',
+                'dashDemographic',
+                'dashGender',
+                'dashContractMonitoring',
+                'dashContractExpiring',
+                'dashRetiring',
+                'dashSenior',
             ]
         )->orderBy('ordr')->get();
 
@@ -45,6 +62,7 @@ class ModuleAccessLookupController extends Controller
             'settings' => [],
             'reports' => [],
             'libraries' => [],
+            'dashboard' => [],
         ];
 
         foreach ($modules as $module) {

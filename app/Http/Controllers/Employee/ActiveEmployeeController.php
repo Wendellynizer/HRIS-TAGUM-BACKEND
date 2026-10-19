@@ -36,6 +36,14 @@ class ActiveEmployeeController extends Controller
                 'firstname' => $employee->Firstname,
                 'middlename' => $employee->Middlename,
                 'fullname' => $employee->Name3,
+                'name1' => $employee->Name1,
+                'name2' => $employee->Name2,
+                'name3' => $employee->Name3,
+                'name4' => $employee->Name4,
+                'Name1' => $employee->Name1,
+                'Name2' => $employee->Name2,
+                'Name3' => $employee->Name3,
+                'Name4' => $employee->Name4,
                 'designation' => $employee->Designation,
             ];
         }));

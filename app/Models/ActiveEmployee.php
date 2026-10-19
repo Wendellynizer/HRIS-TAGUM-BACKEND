@@ -13,4 +13,24 @@ class ActiveEmployee extends Model
     protected $keyType = 'string';
 
     public $timestamps = false;
+
+    public function getName1Attribute(): ?string
+    {
+        return $this->attributes['Name1'] ?? null;
+    }
+
+    public function getName2Attribute(): ?string
+    {
+        return $this->attributes['Name2'] ?? null;
+    }
+
+    public function getName3Attribute(): ?string
+    {
+        return $this->attributes['Name3'] ?? null;
+    }
+
+    public function getName4Attribute(): ?string
+    {
+        return $this->attributes['Name4'] ?? null;
+    }
 }

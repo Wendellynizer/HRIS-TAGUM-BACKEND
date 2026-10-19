@@ -114,6 +114,51 @@ class PersonalInfo extends Model
         return trim("{$this->Firstname} {$this->Surname}");
     }
 
+    public function getName1Attribute(): string
+    {
+        $surname = trim((string) ($this->Surname ?? ''));
+        $firstname = trim((string) ($this->Firstname ?? ''));
+        $middlename = trim((string) ($this->Middlename ?? ''));
+
+        $lastFirst = trim("{$surname}, {$firstname}", " ,\t\n\r\0\x0B");
+
+        return $middlename !== '' ? "{$lastFirst} {$middlename}" : $lastFirst;
+    }
+
+    public function getName2Attribute(): string
+    {
+        $surname = trim((string) ($this->Surname ?? ''));
+        $firstname = trim((string) ($this->Firstname ?? ''));
+        $middlename = trim((string) ($this->Middlename ?? ''));
+
+        $firstMiddle = $middlename !== '' ? "{$firstname} {$middlename}" : $firstname;
+
+        return trim("{$firstMiddle} {$surname}");
+    }
+
+    public function getName3Attribute(): string
+    {
+        $surname = trim((string) ($this->Surname ?? ''));
+        $firstname = trim((string) ($this->Firstname ?? ''));
+        $middlename = trim((string) ($this->Middlename ?? ''));
+
+        $lastFirst = trim("{$surname}, {$firstname}", " ,\t\n\r\0\x0B");
+        $mi = $middlename !== '' ? ' '.mb_substr($middlename, 0, 1).'.' : '';
+
+        return trim("{$lastFirst}{$mi}");
+    }
+
+    public function getName4Attribute(): string
+    {
+        $surname = trim((string) ($this->Surname ?? ''));
+        $firstname = trim((string) ($this->Firstname ?? ''));
+        $middlename = trim((string) ($this->Middlename ?? ''));
+
+        $mi = $middlename !== '' ? ' '.mb_substr($middlename, 0, 1).'.' : '';
+
+        return trim("{$firstname}{$mi} {$surname}");
+    }
+
     public function personalInfoAdditional(): HasOne
     {
         return $this->hasOne(PersonalInfoAdditional::class, 'ControlNo', 'ControlNo');

@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Enums\User\UserStatus;
 use App\Enums\User\UserType;
 use App\Models\HrisUser;
+use App\Models\HrisUserAccess;
+use App\Models\ModuleAccess;
 use App\Models\PersonalInfo;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -31,7 +33,28 @@ class HrisUserService
 
             $data['must_change_password'] = true;
 
-            return HrisUser::create($data);
+            $user = HrisUser::create($data);
+
+            $dashboardModuleIds = ModuleAccess::where('mkey', 'like', 'dash%')->pluck('id');
+
+            if ($dashboardModuleIds->isNotEmpty()) {
+                $now = now();
+                $permissions = $dashboardModuleIds->map(fn ($moduleId) => [
+                    'user_id' => $user->id,
+                    'module_id' => $moduleId,
+                    'tview' => true,
+                    'tadd' => false,
+                    'tedit' => false,
+                    'tdelete' => false,
+                    'tprint' => false,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ])->all();
+
+                HrisUserAccess::insert($permissions);
+            }
+
+            return $user;
         });
     }
 

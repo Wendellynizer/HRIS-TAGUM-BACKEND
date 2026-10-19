@@ -67,13 +67,6 @@ class UserManagementController extends Controller
 
         $user = $this->hrisUserService->create($userInfo);
 
-        // ActivityLoggerService::logAction(
-        //     'User Management',
-        //     "User '{$request->user()->getFullName()}' created an account for '{$user->getFullName()}'.",
-        //     $user,
-        //     event: 'created'
-        // );
-
         return response()->json([
             'message' => 'User created successfully',
             'user' => HrisUserResource::make($user),

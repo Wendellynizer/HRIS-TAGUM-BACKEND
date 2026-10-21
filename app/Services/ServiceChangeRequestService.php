@@ -4,11 +4,19 @@ namespace App\Services;
 
 use App\Enums\ApprovalStatus;
 use App\Enums\UpdateType;
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserType;
+use App\Models\HrisUser;
 use App\Models\PersonalInfo;
 use App\Models\Service;
 use App\Models\ServiceChangeRequest;
+use App\Notifications\ServiceRecord\ServiceRecordRequestApprovedNotification;
+use App\Notifications\ServiceRecord\ServiceRecordRequestRejectedNotification;
+use App\Notifications\ServiceRecord\ServiceRecordRequestSubmittedNotification;
 use App\Repositories\ServiceChangeRequestRepository;
+use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification as NotificationFacade;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
@@ -38,6 +46,7 @@ class ServiceChangeRequestService
             ]);
 
             // notify admin
+            $this->notifySuperAdmins($newRequest);
 
             return $newRequest;
         });
@@ -61,6 +70,7 @@ class ServiceChangeRequestService
             ]);
 
             // notify admin
+            $this->notifySuperAdmins($newRequest);
 
             return $newRequest;
         });
@@ -84,6 +94,7 @@ class ServiceChangeRequestService
             ]);
 
             // notify admin
+            $this->notifySuperAdmins($newRequest);
 
             return $newRequest;
         });
@@ -165,6 +176,8 @@ class ServiceChangeRequestService
                 $lockedRequest->saveQuietly();
             }
 
+            $this->notifyRequester($lockedRequest, new ServiceRecordRequestApprovedNotification($lockedRequest));
+
             return $lockedRequest;
         });
     }
@@ -184,12 +197,16 @@ class ServiceChangeRequestService
                 throw new UnprocessableEntityHttpException('This request has already been processed.');
             }
 
-            return $this->serviceChangeRequestRepository->update($lockedRequest, [
+            $rejectedRequest = $this->serviceChangeRequestRepository->update($lockedRequest, [
                 'status' => ApprovalStatus::Rejected,
                 'remarks' => $remarks,
                 'reviewed_by' => $reviewerId,
                 'reviewed_at' => now(),
             ]);
+
+            $this->notifyRequester($rejectedRequest, new ServiceRecordRequestRejectedNotification($rejectedRequest));
+
+            return $rejectedRequest;
         });
     }
 
@@ -240,6 +257,39 @@ class ServiceChangeRequestService
     {
         if ($this->hasPendingForService($serviceId)) {
             throw new UnprocessableEntityHttpException('This service record has a pending change request.');
+        }
+    }
+
+    private function notifySuperAdmins(ServiceChangeRequest $request): void
+    {
+        $superAdmins = HrisUser::query()
+            ->where('role', UserType::SuperAdmin)
+            ->where('status', UserStatus::Active)
+            ->get();
+
+        if ($superAdmins->isEmpty()) {
+            $superAdmins = HrisUser::query()
+                ->where('role', UserType::SuperAdmin)
+                ->get();
+        }
+
+        if ($superAdmins->isNotEmpty()) {
+            $request->loadMissing(['requestedBy', 'personalInfo']);
+            NotificationFacade::send($superAdmins, new ServiceRecordRequestSubmittedNotification($request));
+        }
+    }
+
+    private function notifyRequester(ServiceChangeRequest $request, Notification $notification): void
+    {
+        if (! $request->requested_by) {
+            return;
+        }
+
+        $requester = $request->requestedBy ?? HrisUser::find($request->requested_by);
+
+        if ($requester) {
+            $request->loadMissing(['reviewedBy', 'personalInfo']);
+            $requester->notify($notification);
         }
     }
 }

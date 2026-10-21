@@ -14,6 +14,7 @@ class ModuleAccessLookupController extends Controller
             'mkey',
             [
                 'employeesPDS',
+                'employeePDSApproval',
                 'employeesprofile',
                 'servicerecords',
 
@@ -72,7 +73,7 @@ class ModuleAccessLookupController extends Controller
             }
 
             $item = $module->toArray();
-            $item['module_name'] = $category->prefix().$module->mtext;
+            $item['module_name'] = $category->prefix() . $module->mtext;
 
             $grouped[$category->group()][] = $item;
         }

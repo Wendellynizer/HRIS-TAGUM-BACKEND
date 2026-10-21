@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -104,6 +105,11 @@ class HrisUser extends Authenticatable
     public function permissions(): HasMany
     {
         return $this->hasMany(HrisUserAccess::class, 'user_id', 'id');
+    }
+
+    public function notifications(): MorphMany
+    {
+        return $this->morphMany(HrisNotification::class, 'notifiable')->latest();
     }
 
     /**

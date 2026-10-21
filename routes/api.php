@@ -17,6 +17,7 @@ require __DIR__.'/api/libraries.php';
 require __DIR__.'/api/announcement.php';
 require __DIR__.'/api/activityLogs.php';
 require __DIR__.'/api/reports.php';
+require __DIR__.'/api/notification.php';
 
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1')

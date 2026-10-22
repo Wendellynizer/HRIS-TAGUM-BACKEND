@@ -34,8 +34,7 @@ class PendingPdsUpdateNotification extends Notification
     public function toArray(object $notifiable): array
     {
         $employeeName = $this->employee?->getFullName() ?: $this->controlNo;
-        $baseUrl = rtrim((string) config('app.frontend_url'), '/');
-        $url = "{$baseUrl}/request-status/pds-requests/{$this->controlNo}";
+        $url = "/request-status/pds-requests/{$this->controlNo}";
 
         return [
             'title' => 'Pending PDS Update Request',

@@ -29,6 +29,11 @@ class ServiceChangeRequestRepository
             ->exists();
     }
 
+    public function countPendingRequests(): int
+    {
+        return ServiceChangeRequest::where('status', ApprovalStatus::Pending->value)->count();
+    }
+
     public function findOrFailWithLock(int|string $id): ServiceChangeRequest
     {
         return ServiceChangeRequest::query()

@@ -121,11 +121,19 @@ class PdsNotificationSyncService
     }
 
     /**
+     * Get count of unique employees/control numbers with pending updates.
+     */
+    public function getPendingCount(): int
+    {
+        return $this->getPendingControlNumbers()->count();
+    }
+
+    /**
      * Collect all distinct control numbers with pending updates.
      *
      * @return Collection<int, string>
      */
-    protected function getPendingControlNumbers(): Collection
+    public function getPendingControlNumbers(): Collection
     {
         $controlNos = collect();
 

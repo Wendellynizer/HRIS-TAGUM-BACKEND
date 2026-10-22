@@ -34,9 +34,7 @@ class ServiceRecordRequestApprovedNotification extends Notification
         $reviewerName = $this->request->reviewedBy?->getFullName() ?? 'Superadmin';
         $employeeName = $this->request->personalInfo?->getFullName() ?: $this->request->control_no;
         $typeLabel = $this->request->type?->value ?? 'change';
-
-        $baseUrl = rtrim((string) config('app.frontend_url'), '/');
-        $url = "{$baseUrl}/request-status";
+        $url = '/request-status';
 
         return [
             'title' => 'Service Record Request Approved',

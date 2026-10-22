@@ -7,6 +7,7 @@ use App\Models\HrisNotification;
 use App\Models\HrisUser;
 use App\Models\PDSUpdate\PersonalInfoUpdate;
 use App\Models\PersonalInfo;
+use App\Models\ServiceChangeRequest;
 use App\Notifications\PDS\PendingPdsUpdateNotification;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Cache;
@@ -222,4 +223,74 @@ test('admin fetching notifications triggers opportunistic pds pending sync and c
     expect($pdsNotif)->not->toBeNull();
     expect($pdsNotif->data['control_no'])->toBe('SYNC-NOTIF-001');
     expect($pdsNotif->data['employee_name'])->toContain('Maria');
+});
+
+test('user can fetch preview notifications with pending counts', function () {
+    Sanctum::actingAs($this->user);
+
+    $person = PersonalInfo::factory()->create([
+        'ControlNo' => 'NAV-001',
+    ]);
+
+    PersonalInfoUpdate::create([
+        'ControlNo' => $person->ControlNo,
+        'type' => UpdateType::Edit,
+        'col' => 'Firstname',
+        'label' => 'First Name',
+        'Dfrom' => 'Juan',
+        'Dto' => 'Juanito',
+        'status' => ApprovalStatus::Pending,
+        'sessionID' => 'test-session-pds',
+        'RequestDate' => now(),
+    ]);
+
+    ServiceChangeRequest::create([
+        'control_no' => $person->ControlNo,
+        'service_id' => null,
+        'type' => UpdateType::Add,
+        'status' => ApprovalStatus::Pending,
+        'requested_by' => $this->user->id,
+    ]);
+
+    for ($i = 1; $i <= 7; $i++) {
+        HrisNotification::create([
+            'id' => (string) Str::uuid(),
+            'type' => 'App\Notifications\TestNotification',
+            'notifiable_type' => HrisUser::class,
+            'notifiable_id' => $this->user->id,
+            'data' => json_encode(['title' => "Preview Notif {$i}"]),
+            'read_at' => null,
+            'created_at' => now()->subMinutes(10 - $i),
+        ]);
+    }
+
+    HrisNotification::create([
+        'id' => (string) Str::uuid(),
+        'type' => 'App\Notifications\PDS\PendingPdsUpdateNotification',
+        'notifiable_type' => HrisUser::class,
+        'notifiable_id' => $this->user->id,
+        'data' => json_encode([
+            'title' => 'Pending PDS Update Request',
+            'type' => 'pds_update',
+            'control_no' => '000003',
+            'link' => 'http://old-url.com',
+        ]),
+        'read_at' => null,
+        'created_at' => now(),
+    ]);
+
+    $response = $this->getJson('/api/notifications/preview');
+
+    $response->assertOk()
+        ->assertJsonPath('success', true)
+        ->assertJsonPath('data.unread_count', 8);
+
+    expect($response->json('data.pending_pds_update_count'))->toBeGreaterThanOrEqual(1);
+    expect($response->json('data.pending_service_record_change_count'))->toBeGreaterThanOrEqual(1);
+    expect($response->json('data.notifications'))->toHaveCount(5);
+
+    $firstItem = $response->json('data.notifications.0');
+    expect(array_keys($firstItem))->toEqualCanonicalizing(['id', 'data', 'read_at', 'created_at']);
+    expect($firstItem['data']['url'])->toBe('/request-status/pds-requests/000003');
+    expect($firstItem['data'])->not->toHaveKey('link');
 });

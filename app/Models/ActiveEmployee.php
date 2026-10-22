@@ -14,6 +14,15 @@ class ActiveEmployee extends Model
 
     public $timestamps = false;
 
+    protected function casts(): array
+    {
+        return [
+            'BirthDate' => 'date:Y-m-d',
+            'FromDate' => 'date:Y-m-d',
+            'ToDate' => 'date:Y-m-d',
+        ];
+    }
+
     public function getName1Attribute(): ?string
     {
         return $this->attributes['Name1'] ?? null;

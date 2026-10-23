@@ -36,11 +36,11 @@ test('it returns unified report schema with categories and column definitions', 
         ]);
 
     $categoryIds = collect($response->json('categories'))->pluck('id')->all();
-    expect($categoryIds)->toContain('identity', 'employment', 'compensation', 'statutory', 'service_details', 'contact');
+    expect($categoryIds)->toContain('identity', 'service_record', 'statutory', 'contact');
 
     $identityCategory = collect($response->json('categories'))->firstWhere('id', 'identity');
     $identityKeys = collect($identityCategory['columns'])->pluck('key')->all();
-    expect($identityKeys)->toContain('name1', 'name2', 'name3', 'name4');
+    expect($identityKeys)->toContain('name1', 'name2', 'name3', 'name4', 'height', 'weight');
 });
 
 test('it returns preview data for unified personnel report with name formats', function () {

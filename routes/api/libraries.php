@@ -70,8 +70,8 @@ Route::prefix('libraries')
         Route::get('/salary-schedules', [SalaryScheduleController::class, 'index'])->name('salary-schedules.index');
         Route::post('/salary-schedules', [SalaryScheduleController::class, 'store'])->name('salary-schedules.store');
         Route::get('/salary-schedules/{employeeStatus}/{grade}', [SalaryScheduleController::class, 'show'])->name('salary-schedules.show');
-        Route::post('/salary-schedules/{employeeStatus}/{grade}', [SalaryScheduleController::class, 'update'])->name('salary-schedules.update');
-        Route::post('/salary-schedules/{employeeStatus}/{grade}/delete', [SalaryScheduleController::class, 'destroy'])->name('salary-schedules.destroy');
+        Route::post('/salary-schedules/{status}/{grade}/{tranche}/{effectivityDate}', [SalaryScheduleController::class, 'update'])->name('salary-schedules.update');
+        Route::post('/salary-schedules/{status}/{grade}/{tranche}/{effectivityDate}/delete', [SalaryScheduleController::class, 'destroy'])->name('salary-schedules.destroy');
 
         Route::get('/signatory-mayor', [SignatoryMayorController::class, 'show'])->name('signatory-mayors.show');
         Route::post('/signatory-mayors', [SignatoryMayorController::class, 'update'])->name('signatory-mayors.update');

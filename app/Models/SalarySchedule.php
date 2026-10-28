@@ -10,7 +10,7 @@ class SalarySchedule extends Model
 {
     use LogsActivity;
 
-    protected $connection = 'prod_db';
+    // protected $connection = 'prod_db';
 
     protected $table = 'tblSalarySchedule';
 
@@ -23,6 +23,8 @@ class SalarySchedule extends Model
         'Grade',
         'Steps',
         'Salary',
+        'Tranche',
+        'EffectivityDate'
     ];
 
     public function getActivitylogOptions(): LogOptions
@@ -37,18 +39,18 @@ class SalarySchedule extends Model
                 $subject = "Grade {$this->Grade} Step {$this->Steps} ({$this->Status})";
 
                 if ($eventName === 'created') {
-                    return "User '{$actor}' added salary schedule '{$subject}'.";
+                    return "User {$actor} added salary schedule {$subject}.";
                 }
 
                 if ($eventName === 'updated') {
-                    return "User '{$actor}' updated salary schedule '{$subject}'.";
+                    return "User {$actor} updated salary schedule {$subject}.";
                 }
 
                 if ($eventName === 'deleted') {
-                    return "User '{$actor}' deleted salary schedule '{$subject}'.";
+                    return "User {$actor} deleted salary schedule {$subject}.";
                 }
 
-                return "User '{$actor}' {$eventName} salary schedule '{$subject}'.";
+                return "User {$actor} {$eventName} salary schedule {$subject}.";
             });
     }
 }

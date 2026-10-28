@@ -13,16 +13,27 @@ class UpdateSalaryScheduleRequest extends FormRequest
 
     public function rules(): array
     {
+        $currencyRule = ['required', 'numeric', 'min:0', 'regex:/^\d+(\.\d{1,2})?$/'];
+
         return [
-            'salary_grade' => ['nullable', 'string', 'max:255'],
-            'step1' => ['nullable', 'numeric', 'min:0'],
-            'step2' => ['nullable', 'numeric', 'min:0'],
-            'step3' => ['nullable', 'numeric', 'min:0'],
-            'step4' => ['nullable', 'numeric', 'min:0'],
-            'step5' => ['nullable', 'numeric', 'min:0'],
-            'step6' => ['nullable', 'numeric', 'min:0'],
-            'step7' => ['nullable', 'numeric', 'min:0'],
-            'step8' => ['nullable', 'numeric', 'min:0'],
+            'step1' => $currencyRule,
+            'step2' => $currencyRule,
+            'step3' => $currencyRule,
+            'step4' => $currencyRule,
+            'step5' => $currencyRule,
+            'step6' => $currencyRule,
+            'step7' => $currencyRule,
+            'step8' => $currencyRule,
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'step*.required' => 'All 8 steps are required.',
+            'step*.numeric' => 'Step salary must be a valid number.',
+            'step*.min' => 'Step salary cannot be negative.',
+            'step*.regex' => 'Step salary must have at most 2 decimal places.',
         ];
     }
 }

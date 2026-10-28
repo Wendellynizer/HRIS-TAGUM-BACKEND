@@ -7,7 +7,12 @@ use App\Http\Requests\Libraries\SalarySchedules\StoreSalaryScheduleRequest;
 use App\Http\Requests\Libraries\SalarySchedules\UpdateSalaryScheduleRequest;
 use App\Http\Requests\PaginationRequest;
 use App\Models\SalarySchedule;
+use App\Services\ActivityLoggerService;
+use App\Services\SalaryScheduleService;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SalaryScheduleController extends Controller
 {
@@ -16,76 +21,111 @@ class SalaryScheduleController extends Controller
      */
     public function index(PaginationRequest $request): JsonResponse
     {
-        $status = $request->input('employee_status');
+        $status = $request->input('status');
+        $tranche = $request->input('tranche') ?: SalarySchedule::whereNotNull('Tranche')
+            ->orderByDesc('EffectivityDate')
+            ->orderByDesc('Tranche')
+            ->value('Tranche');
 
-        $query = SalarySchedule::query()
-            ->select('Status', 'Grade')
-            ->distinct();
+        $paginated = SalarySchedule::query()
+            ->select('Status', 'Grade', 'Tranche', 'EffectivityDate')
+            ->when(! blank($status), fn($q) => $q->where('Status', $status))
+            ->when(! blank($tranche), fn($q) => $q->where('Tranche', $tranche))
+            ->groupBy('Status', 'Grade', 'Tranche', 'EffectivityDate')
+            ->orderByDesc('Status')
+            ->orderByRaw('TRY_CAST(Grade AS INT), Grade')
+            ->apiPaginate($request);
 
-        if ($status) {
-            $query->where('Status', $status);
-        }
+        $items = $paginated->getCollection();
 
-        $paginated = $query
-            ->apiSort($request, [
-                'status' => 'Status',
-                'grade' => 'Grade',
-                'salary_grade' => 'Grade',
-            ], 'Grade')
-            ->apiPaginate($request)
-            ->through(function ($item) {
-                $steps = SalarySchedule::where('Status', $item->Status)
-                    ->where('Grade', $item->Grade)
-                    ->get();
+        if ($items->isNotEmpty()) {
+            $stepsGrouped = SalarySchedule::query()
+                ->whereIn('Status', $items->pluck('Status')->unique())
+                ->whereIn('Grade', $items->pluck('Grade')->unique())
+                ->when(! blank($tranche), fn($q) => $q->where('Tranche', $tranche))
+                ->get()
+                ->groupBy(function ($row) {
+                    $eff = $row->EffectivityDate instanceof \DateTimeInterface
+                        ? $row->EffectivityDate->format('Y-m-d')
+                        : ($row->EffectivityDate ? substr((string) $row->EffectivityDate, 0, 10) : '');
+
+                    return "{$row->Status}|{$row->Grade}|{$row->Tranche}|{$eff}";
+                });
+
+            $paginated->setCollection($items->map(function ($item) use ($stepsGrouped) {
+                $effectivityDate = $item->EffectivityDate instanceof \DateTimeInterface
+                    ? $item->EffectivityDate->format('Y-m-d')
+                    : ($item->EffectivityDate ? substr((string) $item->EffectivityDate, 0, 10) : null);
+
+                $groupKey = "{$item->Status}|{$item->Grade}|{$item->Tranche}|" . ($effectivityDate ?? '');
+                $steps = $stepsGrouped->get($groupKey, collect());
 
                 $formatted = [
                     'status' => $item->Status,
                     'salary_grade' => $item->Grade,
+                    'tranche' => $item->Tranche !== null ? (int) $item->Tranche : null,
+                    'effectivity_date' => $effectivityDate,
                 ];
 
                 for ($i = 1; $i <= 8; $i++) {
-                    $formatted['step'.$i] = 0.00;
+                    $formatted['step' . $i] = 0.00;
                 }
 
                 foreach ($steps as $step) {
                     if (isset($step->Steps) && $step->Steps >= 1 && $step->Steps <= 8) {
-                        $formatted['step'.$step->Steps] = (float) $step->Salary;
+                        $formatted['step' . $step->Steps] = (float) $step->Salary;
                     }
                 }
 
                 return $formatted;
-            });
+            }));
+        }
 
-        return response()->json($paginated);
+        $tranches = SalarySchedule::query()
+            ->select('Tranche', 'EffectivityDate')
+            ->distinct()
+            ->orderBy('Tranche')
+            ->orderBy('EffectivityDate')
+            ->get()
+            ->map(function ($item) {
+                $trancheLabel = ! blank($item->Tranche)
+                    ? "Tranche {$item->Tranche}"
+                    : 'Tranche 3';
+
+                $formattedDate = $item->EffectivityDate
+                    ? Carbon::parse($item->EffectivityDate)->format('M j, Y')
+                    : null;
+
+                return $formattedDate ? "{$trancheLabel} - {$formattedDate}" : $trancheLabel;
+            })
+            ->unique()
+            ->values()
+            ->all();
+
+        $statuses = SalarySchedule::query()
+            ->whereNotNull('Status')
+            ->where('Status', '!=', '')
+            ->distinct()
+            ->orderByDesc('Status')
+            ->pluck('Status')
+            ->values()
+            ->all();
+
+        return response()->json(array_merge($paginated->toArray(), [
+            'tranches' => $tranches,
+            'statuses' => $statuses,
+        ]));
     }
 
     /**
      * salary-schedules.show
      */
-    public function show(string $employeeStatus, string $grade): JsonResponse
+    public function show(Request $request, SalaryScheduleService $service, string $employeeStatus, string $grade): JsonResponse
     {
-        $steps = SalarySchedule::where('Status', $employeeStatus)
-            ->where('Grade', $grade)
-            ->get();
+        $tranche = $request->input('tranche') ? (int) $request->input('tranche') : null;
+        $effectivityDate = $request->input('effectivity_date') ?: $request->input('effectivityDate');
 
-        if ($steps->isEmpty()) {
-            return response()->json(['message' => 'Salary schedule not found'], 404);
-        }
-
-        $formatted = [
-            'status' => $employeeStatus,
-            'salary_grade' => $grade,
-        ];
-
-        for ($i = 1; $i <= 8; $i++) {
-            $formatted['step'.$i] = 0.00;
-        }
-
-        foreach ($steps as $step) {
-            if (isset($step->Steps) && $step->Steps >= 1 && $step->Steps <= 8) {
-                $formatted['step'.$step->Steps] = (float) $step->Salary;
-            }
-        }
+        $formatted = $service->getSchedule($employeeStatus, $grade, $tranche, $effectivityDate);
 
         return response()->json($formatted);
     }
@@ -93,78 +133,44 @@ class SalaryScheduleController extends Controller
     /**
      * salary-schedules.store
      */
-    public function store(StoreSalaryScheduleRequest $request)
+    public function store(StoreSalaryScheduleRequest $request, SalaryScheduleService $service): JsonResponse
     {
-        $validated = $request->validated();
-        $status = $validated['employee_status'];
-        $grade = $validated['salary_grade'];
+        $createdCount = $service->createSchedules($request->validated());
 
-        // Prevent duplicates by cleaning up old records for this exact Grade/Status.
-        SalarySchedule::where('Status', $status)->where('Grade', $grade)->delete();
-
-        $created = [];
-        for ($i = 1; $i <= 8; $i++) {
-            $salary = $validated['step'.$i] ?? 0.00;
-
-            $created[] = SalarySchedule::create([
-                'Status' => $status,
-                'Grade' => $grade,
-                'Steps' => $i,
-                'Salary' => $salary,
-            ]);
-        }
-
-        return response()->json(['message' => 'Salary schedule created', 'count' => count($created)], 201);
+        return response()->json([
+            'message' => 'Salary schedules created successfully',
+            'count' => $createdCount,
+        ], 201);
     }
 
     /**
      * salary-schedules.update
      */
-    public function update(UpdateSalaryScheduleRequest $request, string $employeeStatus, string $grade)
-    {
-        $exists = SalarySchedule::where('Status', $employeeStatus)
-            ->where('Grade', $grade)
-            ->exists();
-
-        if (! $exists) {
-            return response()->json(['message' => 'Salary schedule not found'], 404);
-        }
-
-        $validated = $request->validated();
-
-        if (isset($validated['salary_grade'])) {
-            SalarySchedule::where('Status', $employeeStatus)
-                ->where('Grade', $grade)
-                ->update(['Grade' => $validated['salary_grade']]);
-
-            // Update the local $grade variable so subsequent step updates apply to the new grade name
-            $grade = $validated['salary_grade'];
-        }
-
-        foreach (range(1, 8) as $step) {
-            $key = 'step'.$step;
-
-            if (array_key_exists($key, $validated)) {
-                $salary = $validated[$key] ?? 0.00;
-
-                SalarySchedule::updateOrCreate(
-                    ['Status' => $employeeStatus, 'Grade' => $grade, 'Steps' => $step],
-                    ['Salary' => $salary]
-                );
-            }
-        }
+    public function update(
+        UpdateSalaryScheduleRequest $request,
+        SalaryScheduleService $service,
+        string $status,
+        string $grade,
+        int $tranche,
+        string $effectivityDate
+    ): JsonResponse {
+        $service->updateSchedule($status, $grade, $tranche, $effectivityDate, $request->validated());
 
         return response()->json(['message' => 'Salary schedule updated successfully']);
     }
 
     /**
      * salary-schedules.destroy
+     * POST /salary-schedules/{status}/{grade}/{tranche}/{effectivityDate}/delete
      */
-    public function destroy(string $status, string $grade)
-    {
-        $deleted = SalarySchedule::where('Status', $status)
-            ->where('Grade', $grade)
-            ->delete();
+    public function destroy(
+        SalaryScheduleService $service,
+        string $status,
+        string $grade,
+        int $tranche,
+        string $effectivityDate
+    ): JsonResponse {
+        $deleted = $service->deleteSchedule($status, $grade, $tranche, $effectivityDate);
 
         return response()->json(['message' => 'Salary schedule deleted', 'deleted_count' => $deleted]);
     }

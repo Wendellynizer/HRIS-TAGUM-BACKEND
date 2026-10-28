@@ -10,7 +10,7 @@ class SalarySchedule extends Model
 {
     use LogsActivity;
 
-    // protected $connection = 'prod_db';
+    protected $connection = 'prod_db';
 
     protected $table = 'tblSalarySchedule';
 

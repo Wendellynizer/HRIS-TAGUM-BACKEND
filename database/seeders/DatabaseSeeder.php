@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             ProvinceSeeder::class,
             RegionSeeder::class,
             SalarySeeder::class,
+            SalaryScheduleSeeder::class,
         ]);
 
         PersonalInfo::factory()->count(50)->withRelations()->create();

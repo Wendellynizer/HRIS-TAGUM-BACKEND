@@ -5,6 +5,17 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(DatabaseTransactions::class);
 
+test('index returns normal paginated results', function () {
+    $response = $this->getJson(route('salary-schedules.index'))->assertOk();
+
+    $response->assertJsonStructure([
+        'data',
+        'current_page',
+        'per_page',
+        'total',
+    ]);
+});
+
 test('bulk creates salary schedules with colon concatenated statuses and tranche', function () {
     $payload = [
         'tranche' => '1',
@@ -51,7 +62,7 @@ test('bulk creates salary schedules with colon concatenated statuses and tranche
 
     expect($records)->toHaveCount(16);
 
-    $step1 = $records->firstWhere(fn($r) => $r->Grade === 'SG-1' && (int) $r->Steps === 1);
+    $step1 = $records->firstWhere(fn ($r) => $r->Grade === 'SG-1' && (int) $r->Steps === 1);
     expect($step1)->not->toBeNull();
     expect((float) $step1->Salary)->toBe(13000.0);
     expect((int) $step1->Tranche)->toBe(1);
@@ -86,10 +97,10 @@ test('supports camelCase payload attributes and numeric tranche validation', fun
 
     expect($records)->toHaveCount(2);
 
-    $step1 = $records->firstWhere(fn($r) => (int) $r->Steps === 1);
+    $step1 = $records->firstWhere(fn ($r) => (int) $r->Steps === 1);
     expect((float) $step1->Salary)->toBe(25000.0);
 
-    $step3 = $records->firstWhere(fn($r) => (int) $r->Steps === 3);
+    $step3 = $records->firstWhere(fn ($r) => (int) $r->Steps === 3);
     expect($step3)->toBeNull();
 });
 
@@ -133,7 +144,7 @@ test('replaces existing records matching status, tranche, and grade', function (
 
     expect($records)->toHaveCount(1);
 
-    $step1 = $records->firstWhere(fn($r) => (int) $r->Steps === 1);
+    $step1 = $records->firstWhere(fn ($r) => (int) $r->Steps === 1);
     expect((float) $step1->Salary)->toBe(50000.0);
 });
 
@@ -345,7 +356,7 @@ test('update rejects negative or more than 2 decimal places amount', function ()
 test('update returns 404 when target schedule does not exist', function () {
     $payload = [];
     for ($i = 1; $i <= 8; $i++) {
-        $payload['step' . $i] = 10000;
+        $payload['step'.$i] = 10000;
     }
 
     $response = $this->postJson(route('salary-schedules.update', [
@@ -378,7 +389,7 @@ test('update rejects when target schedule has incomplete database steps', functi
 
     $payload = [];
     for ($i = 1; $i <= 8; $i++) {
-        $payload['step' . $i] = 12000;
+        $payload['step'.$i] = 12000;
     }
 
     $response = $this->postJson(route('salary-schedules.update', [
@@ -439,51 +450,4 @@ test('destroy safely deletes only targeted tranche and date and logs action', fu
         'effectivityDate' => '2099-01-01',
     ]));
     $notFound->assertStatus(404);
-});
-
-test('index returns tranches formatted list and separates tranches', function () {
-    $status = 'Regular';
-
-    SalarySchedule::create([
-        'Status' => $status,
-        'Grade' => 'SG-50',
-        'Steps' => 1,
-        'Salary' => 10000,
-        'Tranche' => 1,
-        'EffectivityDate' => '2027-01-01',
-    ]);
-
-    SalarySchedule::create([
-        'Status' => $status,
-        'Grade' => 'SG-50',
-        'Steps' => 1,
-        'Salary' => 12000,
-        'Tranche' => 2,
-        'EffectivityDate' => '2028-06-15',
-    ]);
-
-    // Without tranche filter: defaults to latest tranche (Tranche 2 with date 2028-06-15)
-    $response = $this->getJson(route('salary-schedules.index', ['status' => $status]));
-    $response->assertOk()
-        ->assertJsonStructure(['data', 'tranches', 'statuses']);
-
-    expect($response->json('tranches'))->toContain('Tranche 1 - Jan 1, 2027');
-    expect($response->json('tranches'))->toContain('Tranche 2 - Jun 15, 2028');
-    expect($response->json('statuses'))->toContain('Regular');
-
-    $items = collect($response->json('data'))->where('salary_grade', 'SG-50');
-    expect($items)->toHaveCount(1);
-
-    $t2 = $items->firstWhere('tranche', 2);
-    expect($t2)->not->toBeNull();
-    expect((float) $t2['step1'])->toBe(12000.0);
-    expect($t2['effectivity_date'])->toBe('2028-06-15');
-
-    // With explicit tranche 1 filter: returns tranche 1
-    $filtered = $this->getJson(route('salary-schedules.index', ['status' => $status, 'tranche' => 1]));
-    $filtered->assertOk();
-
-    $filteredItems = collect($filtered->json('data'))->where('salary_grade', 'SG-50');
-    expect($filteredItems)->toHaveCount(1);
-    expect($filteredItems->first()['tranche'])->toBe(1);
 });

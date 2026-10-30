@@ -22,8 +22,32 @@ class SalarySchedule extends Model
         'Steps',
         'Salary',
         'Tranche',
-        'EffectivityDate'
+        'EffectivityDate',
+        'IssuanceReference',
     ];
+
+    // return distinct statuses in desc order
+    public function statuses()
+    {
+        return self::whereNotNull('Status')
+            ->distinct()
+            ->orderByDesc('Status')
+            ->pluck('Status')
+            ->toArray();
+    }
+
+    public function getCurrentTranche()
+    {
+        $record = self::whereYear('EffectivityDate', '=', now()->year)
+            ->orderByDesc('EffectivityDate')
+            ->orderByDesc('Tranche')
+            ->first(['IssuanceReference', 'Tranche']);
+
+        return [
+            'issuance_reference' => $record->IssuanceReference,
+            'tranche' => $record->Tranche
+        ];
+    }
 
     public function getActivitylogOptions(): LogOptions
     {

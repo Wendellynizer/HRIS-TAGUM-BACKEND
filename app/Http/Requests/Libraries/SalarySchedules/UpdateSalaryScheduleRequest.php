@@ -16,24 +16,29 @@ class UpdateSalaryScheduleRequest extends FormRequest
         $currencyRule = ['required', 'numeric', 'min:0', 'regex:/^\d+(\.\d{1,2})?$/'];
 
         return [
-            'step1' => $currencyRule,
-            'step2' => $currencyRule,
-            'step3' => $currencyRule,
-            'step4' => $currencyRule,
-            'step5' => $currencyRule,
-            'step6' => $currencyRule,
-            'step7' => $currencyRule,
-            'step8' => $currencyRule,
+            'issuance' => ['required', 'string'],
+            'effectivity_date' => ['required', 'date'],
+            'salary_schedules' => ['required', 'array', 'min:1'],
+            'salary_schedules.*.employee_status' => ['required', 'string'],
+            'salary_schedules.*.salary_grade' => ['required', 'string'],
+            'salary_schedules.*.step1' => $currencyRule,
+            'salary_schedules.*.step2' => $currencyRule,
+            'salary_schedules.*.step3' => $currencyRule,
+            'salary_schedules.*.step4' => $currencyRule,
+            'salary_schedules.*.step5' => $currencyRule,
+            'salary_schedules.*.step6' => $currencyRule,
+            'salary_schedules.*.step7' => $currencyRule,
+            'salary_schedules.*.step8' => $currencyRule,
         ];
     }
 
     public function messages(): array
     {
         return [
-            'step*.required' => 'All 8 steps are required.',
-            'step*.numeric' => 'Step salary must be a valid number.',
-            'step*.min' => 'Step salary cannot be negative.',
-            'step*.regex' => 'Step salary must have at most 2 decimal places.',
+            'salary_schedules.*.step*.required' => 'All 8 steps are required.',
+            'salary_schedules.*.step*.numeric' => 'Step salary must be a valid number.',
+            'salary_schedules.*.step*.min' => 'Step salary cannot be negative.',
+            'salary_schedules.*.step*.regex' => 'Step salary must have at most 2 decimal places.',
         ];
     }
 }

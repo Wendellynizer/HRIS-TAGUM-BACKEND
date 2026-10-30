@@ -15,6 +15,10 @@ class StoreSalaryScheduleRequest extends FormRequest
     {
         $merge = [];
 
+        if ($this->has('issuanceReference') && ! $this->has('issuance_reference')) {
+            $merge['issuance_reference'] = $this->input('issuanceReference');
+        }
+
         if ($this->has('effectivityDate') && ! $this->has('effectivity_date')) {
             $merge['effectivity_date'] = $this->input('effectivityDate');
         }
@@ -35,6 +39,7 @@ class StoreSalaryScheduleRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'issuance_reference' => ['nullable', 'string'],
             'tranche' => ['required', 'integer', 'min:1', 'max:32767'],
             'effectivity_date' => ['required', 'date'],
             'employee_status' => ['required', 'string', 'max:255'],

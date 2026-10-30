@@ -7,114 +7,66 @@ use App\Http\Requests\Libraries\SalarySchedules\StoreSalaryScheduleRequest;
 use App\Http\Requests\Libraries\SalarySchedules\UpdateSalaryScheduleRequest;
 use App\Http\Requests\PaginationRequest;
 use App\Models\SalarySchedule;
-use App\Services\ActivityLoggerService;
 use App\Services\SalaryScheduleService;
-use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class SalaryScheduleController extends Controller
 {
+    private const LEGACY_ID = 'legacy';
+    private const FILTER_CACHE_KEY = 'salary_schedule_issuance_filters';
+    private const FILTER_CACHE_TTL = 300;
+
     /**
      * salary-schedules.index
      */
     public function index(PaginationRequest $request): JsonResponse
     {
-        $status = $request->input('status');
-        $tranche = $request->input('tranche') ?: SalarySchedule::whereNotNull('Tranche')
-            ->orderByDesc('EffectivityDate')
-            ->orderByDesc('Tranche')
-            ->value('Tranche');
+        $issuance = $this->resolveIssuanceFilter($request->input('issuance'));
+        $grade = $request->input('grade');
 
-        $paginated = SalarySchedule::query()
-            ->select('Status', 'Grade', 'Tranche', 'EffectivityDate')
-            ->when(! blank($status), fn($q) => $q->where('Status', $status))
-            ->when(! blank($tranche), fn($q) => $q->where('Tranche', $tranche))
-            ->groupBy('Status', 'Grade', 'Tranche', 'EffectivityDate')
-            ->orderByDesc('Status')
-            ->orderByRaw('TRY_CAST(Grade AS INT), Grade')
-            ->apiPaginate($request);
+        $query = SalarySchedule::query()
+            ->select([
+                'Status',
+                'Grade',
+                'Tranche',
+                'EffectivityDate',
+                'IssuanceReference',
+                DB::raw("MAX(CASE WHEN Steps = 1 THEN Salary END) as step1"),
+                DB::raw("MAX(CASE WHEN Steps = 2 THEN Salary END) as step2"),
+                DB::raw("MAX(CASE WHEN Steps = 3 THEN Salary END) as step3"),
+                DB::raw("MAX(CASE WHEN Steps = 4 THEN Salary END) as step4"),
+                DB::raw("MAX(CASE WHEN Steps = 5 THEN Salary END) as step5"),
+                DB::raw("MAX(CASE WHEN Steps = 6 THEN Salary END) as step6"),
+                DB::raw("MAX(CASE WHEN Steps = 7 THEN Salary END) as step7"),
+                DB::raw("MAX(CASE WHEN Steps = 8 THEN Salary END) as step8"),
+            ])
+            ->when(
+                $issuance['is_legacy'] ?? false,
+                fn($q) => $q->whereNull('IssuanceReference')->whereNull('Tranche'),
+                fn($q) => $q
+                    ->when(
+                        $issuance['issuance_reference'] ?? null,
+                        fn($q, $ref) => $q->where('IssuanceReference', $ref)
+                    )
+                    ->when(
+                        $issuance['tranche'] ?? null,
+                        fn($q, $t) => $q->where('Tranche', $t)
+                    )
+            )
+            ->when($grade, fn($q, $g) => $q->where('Grade', $g))
+            ->groupBy('Status', 'Grade', 'Tranche', 'EffectivityDate', 'IssuanceReference')
+            ->orderBy('Grade');
 
-        $items = $paginated->getCollection();
+        $paginated = $query->apiPaginate($request);
 
-        if ($items->isNotEmpty()) {
-            $stepsGrouped = SalarySchedule::query()
-                ->whereIn('Status', $items->pluck('Status')->unique())
-                ->whereIn('Grade', $items->pluck('Grade')->unique())
-                ->when(! blank($tranche), fn($q) => $q->where('Tranche', $tranche))
-                ->get()
-                ->groupBy(function ($row) {
-                    $eff = $row->EffectivityDate instanceof \DateTimeInterface
-                        ? $row->EffectivityDate->format('Y-m-d')
-                        : ($row->EffectivityDate ? substr((string) $row->EffectivityDate, 0, 10) : '');
-
-                    return "{$row->Status}|{$row->Grade}|{$row->Tranche}|{$eff}";
-                });
-
-            $paginated->setCollection($items->map(function ($item) use ($stepsGrouped) {
-                $effectivityDate = $item->EffectivityDate instanceof \DateTimeInterface
-                    ? $item->EffectivityDate->format('Y-m-d')
-                    : ($item->EffectivityDate ? substr((string) $item->EffectivityDate, 0, 10) : null);
-
-                $groupKey = "{$item->Status}|{$item->Grade}|{$item->Tranche}|" . ($effectivityDate ?? '');
-                $steps = $stepsGrouped->get($groupKey, collect());
-
-                $formatted = [
-                    'status' => $item->Status,
-                    'salary_grade' => $item->Grade,
-                    'tranche' => $item->Tranche !== null ? (int) $item->Tranche : null,
-                    'effectivity_date' => $effectivityDate,
-                ];
-
-                for ($i = 1; $i <= 8; $i++) {
-                    $formatted['step' . $i] = 0.00;
-                }
-
-                foreach ($steps as $step) {
-                    if (isset($step->Steps) && $step->Steps >= 1 && $step->Steps <= 8) {
-                        $formatted['step' . $step->Steps] = (float) $step->Salary;
-                    }
-                }
-
-                return $formatted;
-            }));
-        }
-
-        $tranches = SalarySchedule::query()
-            ->select('Tranche', 'EffectivityDate')
-            ->distinct()
-            ->orderBy('Tranche')
-            ->orderBy('EffectivityDate')
-            ->get()
-            ->map(function ($item) {
-                $trancheLabel = ! blank($item->Tranche)
-                    ? "Tranche {$item->Tranche}"
-                    : 'Tranche 3';
-
-                $formattedDate = $item->EffectivityDate
-                    ? Carbon::parse($item->EffectivityDate)->format('M j, Y')
-                    : null;
-
-                return $formattedDate ? "{$trancheLabel} - {$formattedDate}" : $trancheLabel;
-            })
-            ->unique()
-            ->values()
-            ->all();
-
-        $statuses = SalarySchedule::query()
-            ->whereNotNull('Status')
-            ->where('Status', '!=', '')
-            ->distinct()
-            ->orderByDesc('Status')
-            ->pluck('Status')
-            ->values()
-            ->all();
-
-        return response()->json(array_merge($paginated->toArray(), [
-            'tranches' => $tranches,
-            'statuses' => $statuses,
-        ]));
+        return response()->json([
+            'issuance_tranche_filter' => $this->getIssuanceTrancheLookup(),
+            'statuses' => (new SalarySchedule)->statuses(),
+            'data' => $paginated,
+        ]);
     }
 
     /**
@@ -122,10 +74,14 @@ class SalaryScheduleController extends Controller
      */
     public function show(Request $request, SalaryScheduleService $service, string $employeeStatus, string $grade): JsonResponse
     {
-        $tranche = $request->input('tranche') ? (int) $request->input('tranche') : null;
-        $effectivityDate = $request->input('effectivity_date') ?: $request->input('effectivityDate');
+        $issuance = $this->resolveIssuanceFilter($request->input('issuance'));
+        $effectivityDate = $request->input('effectivity_date');
 
-        $formatted = $service->getSchedule($employeeStatus, $grade, $tranche, $effectivityDate);
+        $tranche = $issuance['tranche'] ?? null;
+        $issuanceReference = $issuance['issuance_reference'] ?? null;
+        $isLegacy = $issuance['is_legacy'] ?? false;
+
+        $formatted = $service->getSchedule($employeeStatus, $grade, $tranche, $effectivityDate, $issuanceReference, $isLegacy);
 
         return response()->json($formatted);
     }
@@ -137,6 +93,8 @@ class SalaryScheduleController extends Controller
     {
         $createdCount = $service->createSchedules($request->validated());
 
+        self::clearFilterCache();
+
         return response()->json([
             'message' => 'Salary schedules created successfully',
             'count' => $createdCount,
@@ -144,34 +102,135 @@ class SalaryScheduleController extends Controller
     }
 
     /**
-     * salary-schedules.update
+     * salary-schedules.update (bulk)
      */
     public function update(
         UpdateSalaryScheduleRequest $request,
-        SalaryScheduleService $service,
-        string $status,
-        string $grade,
-        int $tranche,
-        string $effectivityDate
+        SalaryScheduleService $service
     ): JsonResponse {
-        $service->updateSchedule($status, $grade, $tranche, $effectivityDate, $request->validated());
+        $validated = $request->validated();
+        $issuance = $this->resolveIssuanceFilter($validated['issuance']);
 
-        return response()->json(['message' => 'Salary schedule updated successfully']);
+        $updatedCount = $service->bulkUpdateSchedules(
+            $issuance,
+            $validated['effectivity_date'],
+            $validated['salary_schedules']
+        );
+
+        self::clearFilterCache();
+
+        return response()->json([
+            'message' => 'Salary schedules updated successfully',
+            'updated_count' => $updatedCount,
+        ]);
     }
 
     /**
      * salary-schedules.destroy
-     * POST /salary-schedules/{status}/{grade}/{tranche}/{effectivityDate}/delete
      */
     public function destroy(
-        SalaryScheduleService $service,
-        string $status,
-        string $grade,
-        int $tranche,
-        string $effectivityDate
+        Request $request,
+        SalaryScheduleService $service
     ): JsonResponse {
-        $deleted = $service->deleteSchedule($status, $grade, $tranche, $effectivityDate);
+        $validated = $request->validate([
+            'issuance' => ['required', 'string'],
+            'status' => ['required', 'string'],
+            'grade' => ['required', 'string'],
+            'step' => ['nullable', 'string', 'in:1,2,3,4,5,6,7,8'],
+        ]);
 
-        return response()->json(['message' => 'Salary schedule deleted', 'deleted_count' => $deleted]);
+        $issuance = $this->resolveIssuanceFilter($validated['issuance']);
+
+        $deleted = $service->deleteSchedule(
+            $issuance,
+            $validated['status'],
+            $validated['grade'],
+            $validated['step'] ?? null
+        );
+
+        self::clearFilterCache();
+
+        return response()->json([
+            'message' => 'Salary schedule deleted successfully',
+            'deleted_count' => $deleted,
+        ]);
+    }
+
+    /**
+     * Resolve the issuance filter param into query constraints.
+     *
+     * Accepts either "legacy" or a deterministic hash produced by getIssuanceTrancheLookup().
+     * Falls back to the current-year tranche when nothing is provided.
+     */
+    private function resolveIssuanceFilter(?string $issuance): array
+    {
+        if (blank($issuance)) {
+            return (new SalarySchedule)->getCurrentTranche() ?? [];
+        }
+
+        $decoded = urldecode($issuance);
+
+        if ($decoded === self::LEGACY_ID) {
+            return ['is_legacy' => true];
+        }
+
+        $lookup = collect($this->getIssuanceTrancheLookup());
+        $match = $lookup->firstWhere('value', $decoded);
+
+        if ($match) {
+            return [
+                'issuance_reference' => $match['issuance_reference'],
+                'tranche' => $match['tranche'],
+            ];
+        }
+
+        return (new SalarySchedule)->getCurrentTranche() ?? [];
+    }
+
+    /**
+     * Cached list of distinct IssuanceReference + Tranche combinations.
+     *
+     * Each entry carries a deterministic hash id the frontend can send back
+     * as the `issuance` query param to filter the index.
+     *
+     * @return array<int, array{value: string, label: string, issuance_reference: string|null, tranche: int|null}>
+     */
+    private function getIssuanceTrancheLookup(): array
+    {
+        return Cache::remember(self::FILTER_CACHE_KEY, self::FILTER_CACHE_TTL, function () {
+            return SalarySchedule::query()
+                ->select('IssuanceReference', 'Tranche')
+                ->distinct()
+                ->get()
+                ->map(function ($row) {
+                    $ref = $row->IssuanceReference;
+                    $tranche = $row->Tranche;
+
+                    if (blank($ref) && blank($tranche)) {
+                        return [
+                            'value' => self::LEGACY_ID,
+                            'label' => 'Tranche 3',
+                            'issuance_reference' => null,
+                            'tranche' => null,
+                        ];
+                    }
+
+                    return [
+                        'value' => md5($ref . '|' . $tranche),
+                        'label' => "{$ref} — Tranche {$tranche}",
+                        'issuance_reference' => $ref,
+                        'tranche' => (int) $tranche,
+                    ];
+                })
+                ->toArray();
+        });
+    }
+
+    /**
+     * Bust the issuance filter cache after writes.
+     */
+    public static function clearFilterCache(): void
+    {
+        Cache::forget(self::FILTER_CACHE_KEY);
     }
 }

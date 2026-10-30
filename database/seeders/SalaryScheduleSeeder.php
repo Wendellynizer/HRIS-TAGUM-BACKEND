@@ -20,6 +20,7 @@ class SalaryScheduleSeeder extends Seeder
             $status = strtoupper(trim($data['employee_status']));
             $tranche = $data['tranche'] !== null ? (int) $data['tranche'] : null;
             $effectivityDate = $data['effectivity_date'];
+            $issuanceReference = $data['issuance_reference'] ?? null;
 
             foreach ($data['salary_schedules'] as $schedule) {
                 $grade = $schedule['salary_grade'];
@@ -37,6 +38,7 @@ class SalaryScheduleSeeder extends Seeder
                         'Salary' => (float) $salary,
                         'Tranche' => $tranche,
                         'EffectivityDate' => $effectivityDate,
+                        'IssuanceReference' => $issuanceReference,
                     ];
                 }
             }
@@ -115,6 +117,7 @@ class SalaryScheduleSeeder extends Seeder
                 ],
             ],
             [
+                'issuance_reference' => 'DBM Local Budget Circular No. 172, s. 2026',
                 'tranche' => 4,
                 'effectivity_date' => '2027-01-01',
                 'employee_status' => 'REGULAR:ELECTIVE:CO-TERMINOUS:APPOINTED:TEMPORARY',
@@ -152,6 +155,7 @@ class SalaryScheduleSeeder extends Seeder
                 ],
             ],
             [
+                'issuance_reference' => 'DBM Local Budget Circular No. 172, s. 2026',
                 'tranche' => 4,
                 'effectivity_date' => '2027-01-01',
                 'employee_status' => 'CASUAL',
@@ -178,4 +182,3 @@ class SalaryScheduleSeeder extends Seeder
         ];
     }
 }
-

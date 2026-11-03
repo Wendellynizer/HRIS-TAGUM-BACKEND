@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class ActiveEmployee extends Model
 {
@@ -11,6 +12,8 @@ class ActiveEmployee extends Model
     protected $primaryKey = 'ControlNo';
 
     protected $keyType = 'string';
+
+    public $incrementing = false;
 
     public $timestamps = false;
 
@@ -41,5 +44,10 @@ class ActiveEmployee extends Model
     public function getName4Attribute(): ?string
     {
         return $this->attributes['Name4'] ?? null;
+    }
+
+    public function latestService(): HasOne
+    {
+        return $this->hasOne(Service::class, 'ControlNo', 'ControlNo')->ofMany('FromDate', 'max');
     }
 }

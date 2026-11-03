@@ -7,6 +7,7 @@ use App\Models\Designation;
 use App\Models\Division;
 use App\Models\Office;
 use App\Models\PersonalInfo;
+use App\Models\SalarySchedule;
 use App\Models\Section;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -44,11 +45,30 @@ class ServiceSeeder extends Seeder
         } catch (\Throwable $e) {
         }
 
-        $statuses = DB::table('xService')->whereNotNull('Status')->distinct()->pluck('Status')->toArray() ?: ['PERMANENT', 'CASUAL', 'CONTRACTUAL'];
+        $generalStatuses = ['PERMANENT', 'CASUAL', 'HONORARIUM', 'JOB ORDER'];
+        $specialStatuses = [
+            'ELECTIVE',
+            'ELECTIVE',
+            'CO-TERMINOUS',
+            'CO-TERMINOUS',
+            'APPOINTED',
+            'APPOINTED',
+        ];
 
-        $rateDay = fake()->randomFloat(2, 500, 1000);
+        $salarySchedules = (new SalarySchedule)->getCurrentSalaraySchedule();
+        if ($salarySchedules->isEmpty()) {
+            $salarySchedules = SalarySchedule::orderByDesc('EffectivityDate')->orderByDesc('Tranche')->get();
+        }
+
+        $regularSchedules = $salarySchedules
+            ->filter(fn($item) => $item->Status === 'REGULAR:ELECTIVE:CO-TERMINOUS:APPOINTED:TEMPORARY' || str_contains($item->Status, 'REGULAR'))
+            ->values()
+            ->toArray();
+
+        $defaultRateDay = fake()->randomFloat(2, 500, 1000);
 
         $services = [];
+        $specialIndex = 0;
 
         foreach ($personals as $person) {
             $office = ! empty($offices) ? $offices[array_rand($offices)] : ['Codes' => '', 'Descriptions' => fake()->company()];
@@ -57,6 +77,29 @@ class ServiceSeeder extends Seeder
             $division = ! empty($divisions) ? $divisions[array_rand($divisions)] : ['Codes' => '', 'Descriptions' => fake()->word()];
             $section = ! empty($sections) ? $sections[array_rand($sections)] : ['Codes' => '', 'Descriptions' => fake()->word()];
 
+            if ($specialIndex < count($specialStatuses)) {
+                $status = $specialStatuses[$specialIndex++];
+            } else {
+                $status = fake()->randomElement($generalStatuses);
+            }
+
+            $isRegularGroup = in_array($status, ['REGULAR', 'PERMANENT', 'ELECTIVE', 'CO-TERMINOUS', 'APPOINTED', 'TEMPORARY'], true);
+
+            $grades = '';
+            $steps = '';
+            if ($isRegularGroup && ! empty($regularSchedules)) {
+                $schedule = $regularSchedules[array_rand($regularSchedules)];
+                $grades = (string) $schedule['Grade'];
+                $steps = (string) $schedule['Steps'];
+                $rateMon = (float) $schedule['Salary'];
+                $rateYear = round($rateMon * 12, 2);
+                $rateDay = round(($rateMon * 12) / 261, 2);
+            } else {
+                $rateDay = $defaultRateDay;
+                $rateMon = round($rateDay * 22, 2);
+                $rateYear = round($rateDay * 264, 2);
+            }
+
             $services[] = [
                 'ControlNo' => $person->ControlNo,
                 'FromDate' => fake()->date('Y-m-d', '-5 years'),
@@ -64,15 +107,15 @@ class ServiceSeeder extends Seeder
                 'DesigCode' => $designation['Codes'],
                 'Designation' => $designation['Descriptions'],
                 'StatCode' => '',
-                'Status' => ! empty($statuses) ? $statuses[array_rand($statuses)] : fake()->randomElement(['PERMANENT', 'CASUAL', 'CONTRACTUAL']),
+                'Status' => $status,
                 'OffCode' => $office['Codes'],
                 'Office' => $office['Descriptions'],
                 'BranCode' => $branch['Codes'],
                 'Branch' => $branch['Descriptions'],
                 'LVRemarks' => '',
                 'RateDay' => $rateDay,
-                'RateMon' => $rateDay * 22,
-                'RateYear' => $rateDay * 264,
+                'RateMon' => $rateMon,
+                'RateYear' => $rateYear,
                 'SepDate' => null,
                 'SepCause' => '',
                 'AppCode' => 1,
@@ -82,11 +125,12 @@ class ServiceSeeder extends Seeder
                 'Sections' => $section['Descriptions'],
                 'PlantCode' => '',
                 'Renew' => '',
-                'Grades' => '',
-                'Steps' => '',
+                'Grades' => $grades,
+                'Steps' => $steps,
                 'Charges' => '',
             ];
         }
+
         DB::table('xService')->delete();
         foreach (array_chunk($services, 500) as $chunk) {
             DB::table('xService')->insert($chunk);

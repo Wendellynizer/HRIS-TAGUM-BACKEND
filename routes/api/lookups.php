@@ -19,14 +19,16 @@ Route::prefix('lookups')
         Route::get('/branches', [LookupController::class, 'branches'])->name('branches');
         Route::get('/civil-services', [LookupController::class, 'civilServices'])->name('civil-services');
         Route::get('/educations', [LookupController::class, 'educations'])->name('educations');
-        // Route::get('/salaries', [LookupController::class, 'salaries'])->name('salaries');
 
         Route::get('/status', [LookupController::class, 'employeeStatuses'])->name('status');
-        // Route::get('/designations', [LookupController::class, 'designations'])->name('designations');
         Route::get('/offices', [LookupController::class, 'offices'])->name('offices');
-        // Route::get('/divisions', [LookupController::class, 'divisions'])->name('divisions');
         Route::get('/sections', [LookupController::class, 'sections'])->name('sections');
+
         Route::get('/salary-schedules', [LookupController::class, 'salarySchedules'])->name('salary-schedules');
+        Route::get('/funds', [LookupController::class, 'funds'])->name('funds');
+        Route::get('/contractual-charges', [LookupController::class, 'contractualCharges'])->name('contractual-charges');
+        Route::get('/honorarium-charges', [LookupController::class, 'honorariumCharges'])->name('honorarium-charges');
+        Route::get('/separation-causes', [LookupController::class, 'separationCauses'])->name('separation-causes');
 
         Route::get('/active-employees', [ActiveEmployeeController::class, 'list'])->name('active-employees');
 

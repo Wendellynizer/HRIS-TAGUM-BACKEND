@@ -127,6 +127,20 @@ return [
             // 'encrypt' => env('DB_ENCRYPT', 'yes'),
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
+
+        'lms_db' => [
+            'driver' => env('LMS_DB_CONNECTION', 'sqlsrv'),
+            'host' => env('LMS_DB_HOST', '192.168.2.205'),
+            'port' => env('LMS_DB_PORT', '1433'),
+            'database' => env('LMS_DB_DATABASE', 'LMS_DB'),
+            'username' => env('LMS_DB_USERNAME', 'hris'),
+            'password' => env('LMS_DB_PASSWORD', 'hris2025'),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            // 'encrypt' => env('DB_ENCRYPT', 'yes'),
+            // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
+        ],
     ],
 
     /*
@@ -162,7 +176,7 @@ return [
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-database-'),
+            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')) . '-database-'),
             'persistent' => env('REDIS_PERSISTENT', false),
         ],
 

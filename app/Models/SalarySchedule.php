@@ -38,11 +38,19 @@ class SalarySchedule extends Model
 
     public function getCurrentTranche()
     {
-        // now()->year
-        $record = self::whereYear('EffectivityDate', '=', '2027')
+        $year = now()->year;
+
+        $record = self::whereYear('EffectivityDate', '=', $year)
             ->orderByDesc('EffectivityDate')
             ->orderByDesc('Tranche')
+            ->first(['IssuanceReference', 'Tranche'])
+            ?? self::orderByDesc('EffectivityDate')
+            ->orderByDesc('Tranche')
             ->first(['IssuanceReference', 'Tranche']);
+
+        if (!$record) {
+            return [];
+        }
 
         return [
             'issuance_reference' => $record->IssuanceReference,

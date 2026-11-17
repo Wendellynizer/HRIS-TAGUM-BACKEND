@@ -50,4 +50,12 @@ class ActiveEmployee extends Model
     {
         return $this->hasOne(Service::class, 'ControlNo', 'ControlNo')->ofMany('FromDate', 'max');
     }
+
+    public function currentService(): HasOne
+    {
+        return $this->hasOne(Service::class, 'ControlNo', 'ControlNo')
+            ->whereColumn('FromDate', '<>', 'ToDate')
+            ->where('FromDate', '<=', now()->toDateString())
+            ->where('ToDate', '>=', now()->toDateString());
+    }
 }

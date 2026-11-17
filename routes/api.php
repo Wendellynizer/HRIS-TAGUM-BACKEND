@@ -20,6 +20,7 @@ require __DIR__.'/api/reports.php';
 require __DIR__.'/api/notification.php';
 require __DIR__.'/api/dashboard.php';
 require __DIR__.'/api/notices.php';
+require __DIR__.'/api/renewal.php';
 
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1')

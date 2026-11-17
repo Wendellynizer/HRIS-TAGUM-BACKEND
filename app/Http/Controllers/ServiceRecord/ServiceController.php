@@ -90,6 +90,7 @@ class ServiceController extends Controller
                 'surname' => $employee->Surname,
                 'firstname' => $employee->Firstname,
                 'middlename' => $employee->Middlename,
+                'maidenname' => $employee->MaidenName,
                 'birthdate' => $employee->BirthDate?->format('Y-m-d'),
                 'birth_place' => $employee->BirthPlace,
             ],

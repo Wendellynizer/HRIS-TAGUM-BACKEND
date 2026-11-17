@@ -51,6 +51,11 @@ class ActiveEmployee extends Model
         return $this->hasOne(Service::class, 'ControlNo', 'ControlNo')->ofMany('FromDate', 'max');
     }
 
+    public function services()
+    {
+        return $this->hasMany(Service::class, 'ControlNo', 'ControlNo');
+    }
+
     public function currentService(): HasOne
     {
         return $this->hasOne(Service::class, 'ControlNo', 'ControlNo')

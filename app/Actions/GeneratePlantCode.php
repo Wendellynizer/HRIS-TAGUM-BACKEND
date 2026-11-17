@@ -2,12 +2,12 @@
 
 namespace App\Actions;
 
+use App\Enums\PlantCodeType;
 use App\Models\Division;
 use App\Models\Office;
 use App\Models\Section;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
-use InvalidArgumentException;
 
 class GeneratePlantCode
 {
@@ -16,23 +16,19 @@ class GeneratePlantCode
         string $divisionCode,
         string $sectionCode,
         string|Carbon $dateIssued,
-        string $status,
+        string|PlantCodeType $status,
         array $metadata = []
     ): string {
-        $table = match (strtolower(trim($status))) {
-            'casual' => 'xCasual',
-            'contractual' => 'xContractual',
-            'honorarium' => 'xHonorarium',
-            default => throw new InvalidArgumentException("Unsupported status [{$status}]."),
-        };
+        
+        $type = PlantCodeType::fromValue($status);
+        $modelClass = $type->modelClass();
 
         $dateParsed = Carbon::parse($dateIssued);
         $dateStr = $dateParsed->format('m/d/Y');
         $prefix = "{$officeCode}-{$divisionCode}-{$sectionCode}-{$dateStr}";
 
-        return DB::transaction(function () use ($table, $prefix, $officeCode, $divisionCode, $sectionCode, $dateParsed, $metadata) {
-            $last = DB::table($table)
-                ->where('PlantCode', 'like', "{$prefix}-%")
+        return DB::transaction(function () use ($modelClass, $type, $prefix, $officeCode, $divisionCode, $sectionCode, $dateParsed, $metadata) {
+            $last = $modelClass::where('PlantCode', 'like', "{$prefix}-%")
                 ->lockForUpdate()
                 ->max('PlantCode');
 
@@ -63,11 +59,11 @@ class GeneratePlantCode
                 'Remarks' => $metadata['remarks'] ?? '',
             ];
 
-            if ($table === 'xContractual' || $table === 'xHonorarium') {
+            if ($type === PlantCodeType::Contractual || $type === PlantCodeType::Honorarium) {
                 $record['Heading'] = $metadata['heading'] ?? '';
             }
 
-            DB::table($table)->insert($record);
+            $modelClass::create($record);
 
             return $plantCode;
         });

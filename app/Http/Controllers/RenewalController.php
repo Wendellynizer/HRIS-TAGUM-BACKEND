@@ -3,25 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Actions\GeneratePlantCode;
+use App\Enums\PlantCodeType;
 use App\Models\ActiveEmployee;
 use App\Models\Division;
 use App\Models\Office;
 use App\Models\Section;
 use App\Models\Service;
 use App\Models\SignatoryMayor;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class RenewalController extends Controller
 {
     public function index(Request $request)
     {
         $validated = $request->validate([
-            'office' => ['required', 'string'],
-            'division' => ['required', 'string'],
-            'section' => ['required', 'string'],
-            'status' => ['required', 'string'],
+            'office_code' => ['required', 'string'],
+            'division_code' => ['required', 'string'],
+            'section_code' => ['required', 'string'],
+            'status' => ['required', Rule::enum(PlantCodeType::class)],
             'charges' => ['required_unless:status,CASUAL', 'string'],
             'appointment_from' => ['nullable', 'date'],
             'appointment_to' => ['nullable', 'date', 'after_or_equal:appointment_from'],
@@ -30,12 +33,19 @@ class RenewalController extends Controller
         $appointmentFrom = $validated['appointment_from'];
         $appointmentTo = $validated['appointment_to'];
 
-        $office = Office::where('Codes', $validated['office'])->value('Descriptions') ?? $validated['office'];
-        $division = Division::where('Codes', $validated['division'])->value('Descriptions') ?? $validated['division'];
-        $section = Section::where('Codes', $validated['section'])->value('Descriptions') ?? $validated['section'];
+        $office = Office::where('Codes', $validated['office_code'])->value('Descriptions') ?? $validated['office_code'];
+        $division = Division::where('Codes', $validated['division_code'])->value('Descriptions') ?? $validated['division_code'];
+        $section = Section::where('Codes', $validated['section_code'])->value('Descriptions') ?? $validated['section_code'];
 
         $query = ActiveEmployee::query()
-            ->with('currentService')
+            ->select([
+                'ControlNo',
+                'Name3',
+                'Office',
+                'Designation',
+                'FromDate',
+                'ToDate',
+            ])
             ->where('Office', $office)
             ->where('Divisions', $division)
             ->where('Sections', $section)
@@ -46,20 +56,22 @@ class RenewalController extends Controller
         }
 
         if (!empty($appointmentFrom) && !empty($appointmentTo)) {
-            $query->where('FromDate', '>=', $appointmentFrom)
-                ->where('ToDate', '<=', $appointmentTo);
+            $query->whereHas('services', function ($q) use ($appointmentFrom, $appointmentTo) {
+                $q->where('FromDate', '<=', $appointmentTo)
+                    ->where('ToDate', '>=', $appointmentFrom);
+            })->whereDoesntHave('services', function ($q) use ($appointmentTo) {
+                $q->where('FromDate', '>', $appointmentTo);
+            });
         }
 
         $employees = $query->get()->map(function (ActiveEmployee $employee) {
-            $service = $employee->currentService;
-
             return [
                 'control_no' => $employee->ControlNo,
                 'fullname' => $employee->Name3,
-                'office' => $service?->Office,
-                'designation' => $service?->Designation,
-                'date_from' => $service?->FromDate?->format('m/d/y'),
-                'date_to' => $service?->ToDate?->format('m/d/y'),
+                'office' => $employee->Office,
+                'designation' => $employee->Designation,
+                'date_from' => $employee->FromDate?->format('m/d/y'),
+                'date_to' => $employee->ToDate?->format('m/d/y'),
             ];
         });
 
@@ -71,75 +83,104 @@ class RenewalController extends Controller
     public function renew(Request $request, GeneratePlantCode $generatePlantCode)
     {
         $validated = $request->validate([
-            'office' => ['required', 'string'],
-            'division' => ['required', 'string'],
-            'section' => ['required', 'string'],
-            'status' => ['required', 'string', Rule::in(['CASUAL', 'HONORARIUM', 'CONTRACTUAL'])],
-            'charges' => [
-                Rule::requiredIf(fn() => in_array($request->status, ['HONORARIUM', 'CONTRACTUAL'])),
-                'nullable',
-                'string',
-            ],
-            'fund' => ['required', 'string'],
+
+            'status' => ['required', Rule::enum(PlantCodeType::class)],
+            'charge' => ['nullable', 'string'],
+            'fund_code' => ['required', 'string'],
             'head' => ['required', 'string'],
             'hrm' => ['required', 'string'],
+
+            'office_code' => ['required', 'string'],
+            'division_code' => ['required', 'string'],
+            'section_code' => ['required', 'string'],
 
             'date_prepared' => ['required', 'date'],
             'date_issued' => ['required', 'date'],
             'new_appointment_from' => ['required', 'date'],
-            'new_appointment_to' => ['required', 'date'],
+            'new_appointment_to' => ['required', 'date', 'after_or_equal:new_appointment_from'],
 
-            'renewal' => ['required', 'array', 'min:1'],
-            'renewal.*.control_no' => ['required', 'string'],
+            'control_no' => ['required', 'array', 'min:1'],
+            'control_no.*' => ['required', 'string'],
         ]);
 
-        $mayor = SignatoryMayor::getSignatoryMayorName();
-        $newPlantCode = $generatePlantCode(
-            $validated['office'],
-            $validated['division'],
-            $validated['section'],
-            $validated['date_issued'],
-            $validated['status'],
-            [
-                'fund' => $validated['fund'],
-                'head' => $validated['head'],
-                'hrm' => $validated['hrm'],
-                'mayor' => $mayor ?? '',
-                'date_prepared' => $validated['date_prepared'],
-            ]
-        );
+        $controlNos = collect($validated['control_no'])->filter()->values();
+        $targetFrom = $validated['new_appointment_from'];
 
-        $controlNos = collect($validated['renewal'])->pluck('control_no')->filter()->values();
-
-        $employees = ActiveEmployee::with('currentService')
+        // Prevent duplicate renewals: throw if employee has existing/future service records beyond or at target start
+        $existingFutureRecords = Service::query()
             ->whereIn('ControlNo', $controlNos)
-            ->get();
+            ->where('FromDate', '>=', $targetFrom)
+            ->pluck('ControlNo')
+            ->unique();
 
-        $records = [];
-        foreach ($employees as $employee) {
-            $currentService = $employee->currentService;
-            if (! $currentService) {
-                continue;
+        if ($existingFutureRecords->isNotEmpty()) {
+            throw ValidationException::withMessages([
+                'control_no' => [
+                    'The following employees already have existing or future appointments: ' . $existingFutureRecords->implode(', '),
+                ],
+            ]);
+        }
+
+        $records = DB::transaction(function () use ($validated, $generatePlantCode, $controlNos, $targetFrom) {
+            $mayor = SignatoryMayor::getSignatoryMayorName();
+            $newPlantCode = $generatePlantCode(
+                $validated['office_code'],
+                $validated['division_code'],
+                $validated['section_code'],
+                $validated['date_issued'],
+                $validated['status'],
+                [
+                    'fund' => $validated['fund_code'],
+                    'head' => $validated['head'],
+                    'hrm' => $validated['hrm'] ?? ' ',
+                    'mayor' => $mayor ?? '',
+                    'date_prepared' => $validated['date_prepared'],
+                ]
+            );
+
+            $employees = ActiveEmployee::with(['services' => function ($q) use ($targetFrom) {
+                $q->where('FromDate', '<', $targetFrom)
+                    ->orderByDesc('FromDate')
+                    ->orderByDesc('PMID');
+            }])
+                ->whereIn('ControlNo', $controlNos)
+                ->get();
+
+            $records = [];
+            foreach ($employees as $employee) {
+                $sourceService = $employee->services->first();
+
+                if (! $sourceService) {
+                    throw ValidationException::withMessages([
+                        'control_no' => ["No previous service record found to renew for employee {$employee->ControlNo}."],
+                    ]);
+                }
+
+                $attrs = $sourceService->getRawOriginal();
+                unset($attrs['PMID']);
+
+                $from = $sourceService->FromDate ? Carbon::parse($sourceService->FromDate)->format('m/d/Y') : '';
+                $to = $sourceService->ToDate ? Carbon::parse($sourceService->ToDate)->format('m/d/Y') : '';
+
+                $attrs['FromDate'] = $validated['new_appointment_from'];
+                $attrs['ToDate'] = $validated['new_appointment_to'];
+                $attrs['Charges'] = $validated['status'] === PlantCodeType::Casual->value
+                    ? ''
+                    : ($validated['charge'] ?? $attrs['Charges']);
+                $attrs['SepDate'] = '';
+                $attrs['SepCause'] = '';
+                $attrs['PlantCode'] = $newPlantCode;
+                $attrs['Renew'] = "{$from} - {$to}";
+
+                $records[] = $attrs;
             }
 
-            $attrs = $currentService->getRawOriginal();
-            unset($attrs['PMID']);
+            if (! empty($records)) {
+                Service::insert($records);
+            }
 
-            $attrs['FromDate'] = $validated['new_appointment_from'];
-            $attrs['ToDate'] = $validated['new_appointment_to'];
-            $attrs['Charges'] = in_array($validated['status'], ['HONORARIUM', 'CONTRACTUAL'])
-                ? ($validated['charges'] ?? '')
-                : ($attrs['Charges'] ?? '');
-            $attrs['SepDate'] = '';
-            $attrs['SepCause'] = '';
-            $attrs['PlantCode'] = $newPlantCode;
-
-            $records[] = $attrs;
-        }
-
-        if (! empty($records)) {
-            Service::insert($records);
-        }
+            return $records;
+        });
 
         // TODO: log the activity 
 

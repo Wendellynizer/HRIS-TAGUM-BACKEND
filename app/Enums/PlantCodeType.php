@@ -8,12 +8,23 @@ use App\Http\Resources\Appointment\HonorariumPlantCodeResource;
 use App\Models\PlantCodeItem\CasualPlantCode;
 use App\Models\PlantCodeItem\ContractualPlantCode;
 use App\Models\PlantCodeItem\HonorariumPlantCode;
+use InvalidArgumentException;
 
 enum PlantCodeType: string
 {
     case Casual = 'CASUAL';
     case Contractual = 'CONTRACTUAL';
     case Honorarium = 'HONORARIUM';
+
+    public static function fromValue(string|self $value): self
+    {
+        if ($value instanceof self) {
+            return $value;
+        }
+
+        return self::tryFrom(strtoupper(trim($value)))
+            ?? throw new InvalidArgumentException("Unsupported plant code type [{$value}].");
+    }
 
     public function modelClass(): string
     {

@@ -50,4 +50,9 @@ class SignatoryMayor extends Model
                 return "User '{$actor}' {$eventName} mayor signatory '{$subject}'.";
             });
     }
+
+    public static function getSignatoryMayorName(): ?string
+    {
+        return self::first()?->FName;
+    }
 }

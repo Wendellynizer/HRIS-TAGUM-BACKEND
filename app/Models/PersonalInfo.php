@@ -143,7 +143,7 @@ class PersonalInfo extends Model
         $middlename = trim((string) ($this->Middlename ?? ''));
 
         $lastFirst = trim("{$surname}, {$firstname}", " ,\t\n\r\0\x0B");
-        $mi = $middlename !== '' ? ' '.mb_substr($middlename, 0, 1).'.' : '';
+        $mi = $middlename !== '' ? ' ' . mb_substr($middlename, 0, 1) . '.' : '';
 
         return trim("{$lastFirst}{$mi}");
     }
@@ -154,7 +154,7 @@ class PersonalInfo extends Model
         $firstname = trim((string) ($this->Firstname ?? ''));
         $middlename = trim((string) ($this->Middlename ?? ''));
 
-        $mi = $middlename !== '' ? ' '.mb_substr($middlename, 0, 1).'.' : '';
+        $mi = $middlename !== '' ? ' ' . mb_substr($middlename, 0, 1) . '.' : '';
 
         return trim("{$firstname}{$mi} {$surname}");
     }
@@ -224,6 +224,7 @@ class PersonalInfo extends Model
         return $this->hasMany(Service::class, 'ControlNo', 'ControlNo');
     }
 
+    // TODO: update this to use today is between FromDate and ToDate
     public function latestService(): HasOne
     {
         return $this->hasOne(Service::class, 'ControlNo', 'ControlNo')->ofMany('FromDate', 'max');
@@ -254,7 +255,7 @@ class PersonalInfo extends Model
 
         $terms = array_filter(
             array_map(
-                fn ($term) => trim($term, ",. \t\n\r\0\x0B"),
+                fn($term) => trim($term, ",. \t\n\r\0\x0B"),
                 preg_split('/[\s,]+/', $search) ?: []
             )
         );
@@ -310,9 +311,9 @@ class PersonalInfo extends Model
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         return $query
-            ->when($filters['search'] ?? null, fn (Builder $q, $search) => $q->search($search))
-            ->when($filters['control_no'] ?? null, fn (Builder $q, $controlNo) => $q->controlNo($controlNo))
-            ->when($filters['surname'] ?? null, fn (Builder $q, $surname) => $q->surname($surname))
-            ->when($filters['firstname'] ?? null, fn (Builder $q, $firstname) => $q->firstname($firstname));
+            ->when($filters['search'] ?? null, fn(Builder $q, $search) => $q->search($search))
+            ->when($filters['control_no'] ?? null, fn(Builder $q, $controlNo) => $q->controlNo($controlNo))
+            ->when($filters['surname'] ?? null, fn(Builder $q, $surname) => $q->surname($surname))
+            ->when($filters['firstname'] ?? null, fn(Builder $q, $firstname) => $q->firstname($firstname));
     }
 }

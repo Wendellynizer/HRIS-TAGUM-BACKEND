@@ -14,15 +14,28 @@ use App\Models\Designation;
 use App\Models\Division;
 use App\Models\Education;
 use App\Models\EmployeeStatus;
+use App\Models\Fund;
 use App\Models\Office;
 use App\Models\Salary;
 use App\Models\SalarySchedule;
 use App\Models\Section;
+use App\Models\Service;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class LookupController extends Controller
 {
+    private const EXCLUDED_SEPCAUSE = [
+        '`RESIGNATION',
+        '9/8/2024',
+        'PROMTED',
+        'REAPPOINMENT',
+        'SEPARATED DUE TO RE-ORG',
+
+        // "TRANSFERRED TO PROVINCE OF DAVAO DE ORO",
+        // "TRANSFFERED TO PROVINCE OF DAVAO DEL NORTE"
+    ];
+
     public function branches(): JsonResponse
     {
         $branches = Branch::query()
@@ -186,5 +199,64 @@ class LookupController extends Controller
             ->get();
 
         return response()->json($salaries);
+    }
+
+    public function separationCauses(): JsonResponse
+    {
+        $sepCauses = Service::query()
+            ->whereNotNull('SepCause')
+            ->where('SepCause', '!=', '')
+            ->whereNotIn('SepCause', self::EXCLUDED_SEPCAUSE)
+            ->select('SepCause')
+            ->distinct()
+            ->orderBy('SepCause')
+            ->pluck('SepCause')
+            ->map(fn ($c) => trim((string) $c))
+            ->unique()
+            ->reject(fn ($c) => strtoupper($c) === 'NONE' || $c === '')
+            ->prepend('NONE')
+            ->values();
+
+        return response()->json($sepCauses);
+    }
+
+    public function funds(): JsonResponse
+    {
+        $funds = Fund::query()
+            ->select(['PMID as id', 'Codes as code', 'Descriptions as description'])
+            ->orderBy('Descriptions')
+            ->get();
+
+        return response()->json($funds);
+    }
+
+    public function contractualCharges(): JsonResponse
+    {
+        $charges = Service::query()
+            ->whereNotNull('Charges')
+            ->whereNot('Charges', 'like', 'HON%')
+            ->select('Charges')
+            ->distinct()
+            ->orderBy('Charges')
+            ->pluck('Charges');
+
+        return response()->json($charges);
+    }
+
+    public function honorariumCharges(): JsonResponse
+    {
+        $charges = Service::query()
+            ->whereNotNull('Charges')
+            ->where(function ($q) {
+                $q->where('Charges', 'like', 'HON%')
+                    ->orWhere('Charges', 'like', 'HMO%');
+            })
+            ->select('Charges')
+            ->distinct()
+            ->orderBy('Charges')
+            ->pluck('Charges')
+            ->prepend('0');
+
+        return response()->json($charges);
     }
 }

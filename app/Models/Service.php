@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
@@ -106,5 +107,18 @@ class Service extends Model
     public function personalInfo(): BelongsTo
     {
         return $this->belongsTo(PersonalInfo::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function scopeForCharge(Builder $query, ?string $charge): Builder
+    {
+        if (!$charge) {
+            return $query;
+        }
+
+        $val = trim(urldecode($charge));
+
+        return $val === '0'
+            ? $query->where(fn($s) => $s->whereNull('xService.Charges')->orWhere('xService.Charges', '')->orWhere('xService.Charges', '0'))
+            : $query->where('xService.Charges', $val);
     }
 }

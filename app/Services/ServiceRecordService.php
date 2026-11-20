@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Service;
 use App\Repositories\ServiceChangeRequestRepository;
 use App\Repositories\ServiceRecordRepository;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 class ServiceRecordService
@@ -23,6 +24,22 @@ class ServiceRecordService
         ]);
 
         return $createdRequest;
+    }
+
+    public function createBulkServiceRecords(array $records, ?string $controlNo = null): int
+    {
+        if ($records === []) {
+            return 0;
+        }
+
+        $payload = $controlNo === null
+            ? $records
+            : array_map(
+                fn(array $record): array => [...$record, 'ControlNo' => $controlNo],
+                $records,
+            );
+
+        return DB::transaction(fn(): int => $this->repository->createMany($payload));
     }
 
     public function findServiceRecord(int|string $id): Service

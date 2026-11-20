@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Employee;
 
+use App\Enums\PlantCodeType;
 use App\Http\Controllers\Controller;
 use App\Models\ActiveEmployee;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ActiveEmployeeController extends Controller
 {
@@ -25,9 +28,17 @@ class ActiveEmployeeController extends Controller
         return $activeEmployee;
     }
 
-    public function list()
+    public function list(Request $request)
     {
-        $activeEmployees = ActiveEmployee::all();
+        $validated = $request->validate([
+            'status' => ['nullable', Rule::enum(PlantCodeType::class)],
+        ]);
+
+        $status = $validated['status'] ?? null;
+
+        $activeEmployees = ActiveEmployee::query()
+            ->when($status, fn($query) => $query->where('Status', $status))
+            ->get();
 
         return response()->json($activeEmployees->map(function ($employee) {
             return [

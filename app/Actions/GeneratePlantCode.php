@@ -19,7 +19,7 @@ class GeneratePlantCode
         string|PlantCodeType $status,
         array $metadata = []
     ): string {
-        
+
         $type = PlantCodeType::fromValue($status);
         $modelClass = $type->modelClass();
 
@@ -35,9 +35,9 @@ class GeneratePlantCode
             $seq = $last ? ((int) substr($last, -3)) + 1 : 1;
             $plantCode = sprintf('%s-%03d', $prefix, $seq);
 
-            $officeName = Office::where('Codes', $officeCode)->value('Descriptions') ?? '';
-            $divisionName = Division::where('Codes', $divisionCode)->value('Descriptions') ?? '';
-            $sectionName = Section::where('Codes', $sectionCode)->value('Descriptions') ?? '';
+            $officeName = $metadata['office'] ?? Office::where('Codes', $officeCode)->value('Descriptions') ?? '';
+            $divisionName = $metadata['division'] ?? Division::where('Codes', $divisionCode)->value('Descriptions') ?? '';
+            $sectionName = $metadata['section'] ?? Section::where('Codes', $sectionCode)->value('Descriptions') ?? '';
 
             $record = [
                 'PlantCode' => $plantCode,
@@ -69,4 +69,3 @@ class GeneratePlantCode
         });
     }
 }
-

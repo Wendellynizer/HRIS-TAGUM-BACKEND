@@ -11,7 +11,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 abstract class PlantCode extends Model
 {
-    protected $connection = 'prod_db';
     protected $primaryKey = 'PMID';
     public $incrementing = false;
     public $timestamps = false;
@@ -36,6 +35,10 @@ abstract class PlantCode extends Model
     public function scopeFilterPlacement(Builder $query, array $filters): Builder
     {
         return $query
+            ->when($filters['plant_code'] ?? null, function ($q, $value) {
+                $val = trim(urldecode((string) $value));
+                $q->where('PlantCode', $val);
+            })
             ->when($filters['office'] ?? null, function ($q, $value) {
                 $val = trim(urldecode((string) $value));
                 $q->where(fn($sub) => $sub->where('OffCode', $val)->orWhere('Office', $val));

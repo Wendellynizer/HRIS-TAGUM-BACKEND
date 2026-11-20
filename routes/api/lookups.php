@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Employee\ActiveEmployeeController;
+use App\Http\Controllers\Employee\EmployeeLookupController;
 use App\Http\Controllers\Lookup\AddressLookupController;
 use App\Http\Controllers\Lookup\LookupController;
 use App\Http\Controllers\Lookup\ModuleAccessLookupController;
@@ -31,6 +32,7 @@ Route::prefix('lookups')
         Route::get('/separation-causes', [LookupController::class, 'separationCauses'])->name('separation-causes');
 
         Route::get('/active-employees', [ActiveEmployeeController::class, 'list'])->name('active-employees');
+        Route::get('/employees', [EmployeeLookupController::class, 'index'])->name('employees');
 
         Route::get('/modules', [ModuleAccessLookupController::class, 'moduleAccesses'])->name('modules');
     });

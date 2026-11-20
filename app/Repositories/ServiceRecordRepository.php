@@ -13,6 +13,15 @@ class ServiceRecordRepository
         return $serviceRecord->fresh();
     }
 
+    public function createMany(array $records, int $chunkSize = 50): int
+    {
+        foreach (array_chunk($records, $chunkSize) as $chunk) {
+            Service::insert($chunk);
+        }
+
+        return count($records);
+    }
+
     public function update(Service $service, array $newData): Service
     {
         $service->update($newData);

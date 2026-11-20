@@ -26,6 +26,15 @@ enum PlantCodeType: string
             ?? throw new InvalidArgumentException("Unsupported plant code type [{$value}].");
     }
 
+    public function statusCode(): string
+    {
+        return match ($this) {
+            self::Casual => '00002',
+            self::Contractual => '00003',
+            self::Honorarium => '00004',
+        };
+    }
+
     public function modelClass(): string
     {
         return match ($this) {
@@ -35,6 +44,8 @@ enum PlantCodeType: string
         };
     }
 
+
+    // returns resource class depending on the status
     public function resourceClass(): string
     {
         return match ($this) {

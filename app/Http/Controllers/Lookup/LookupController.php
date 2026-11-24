@@ -182,10 +182,15 @@ class LookupController extends Controller
      */
     public function salarySchedules(): JsonResponse
     {
-        $salarySchedules = SalarySchedule::query()
-            ->select(['ID as id', 'Status as status', 'Grade as grade', 'Steps as steps', 'Salary as rate'])
-            ->orderBy('ID')
-            ->get();
+        $salarySchedules = (new SalarySchedule)->getCurrentSalaraySchedule()
+            ->map(fn($item) => [
+                'id' => $item->ID,
+                'status' => $item->Status,
+                'grade' => $item->Grade,
+                'steps' => $item->Steps,
+                'salary' => (float) $item->Salary,
+                'rate' => (float) $item->Salary,
+            ]);
 
         return response()->json($salarySchedules);
     }

@@ -51,6 +51,18 @@ class StepIncrementNoticeController extends Controller
 
         $fullname = "{$honorifics} {$employee->Name4}";
 
+        $nextStep = $employee->Steps + 1;
+
+        $nextStepSalary = SalarySchedule::where(function ($query) use ($employee) {
+            $query->where('Status', $employee->Status)
+                ->orWhere('Status', 'REGULAR:ELECTIVE:CO-TERMINOUS:APPOINTED:TEMPORARY');
+        })
+            ->where('Grade', $employee->Grades)
+            ->where('Steps', $nextStep)
+            ->orderByDesc('EffectivityDate')
+            ->orderByDesc('Tranche')
+            ->value('Salary');
+
         return response()->json([
             'control_no' => $employee->ControlNo,
             'fullname' => $fullname,
@@ -58,8 +70,9 @@ class StepIncrementNoticeController extends Controller
             'position' => $employee->Designation,
             'salary_grade' => $employee->Grades,
             'step' => $employee->Steps,
-            'next_step' => $employee->Steps + 1,
-            'status' => $employee->Status
+            'status' => $employee->Status,
+            'next_step' => $nextStep,
+            'next_step_salary' => $nextStepSalary !== null ? (float) $nextStepSalary : null,
         ]);
     }
 

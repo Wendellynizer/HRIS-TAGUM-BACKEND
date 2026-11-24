@@ -11,6 +11,8 @@ Route::prefix('nosa')->group(function () {
     Route::post('/update-all-salary', [SalaryAdjustmentNoticeController::class, 'updateAllSalary'])->name('update-all-salary');
 });
 
-Route::prefix('step-increment-notices')->group(function () {
+Route::prefix('nosi')->group(function () {
     Route::get('/', [StepIncrementNoticeController::class, 'index'])->name('step-increment-notices.index');
+    Route::post('/increase-step/{controlNo}', [StepIncrementNoticeController::class, 'increaseStep'])->name('step-increment-notices.increase-step');
+    Route::post('/{controlNo}', [StepIncrementNoticeController::class, 'show'])->name('show');
 });

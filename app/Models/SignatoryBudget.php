@@ -49,4 +49,9 @@ class SignatoryBudget extends Model
                 return "User '{$actor}' {$eventName} budget signatory '{$subject}'.";
             });
     }
+
+    public static function getName(): ?string
+    {
+        return self::first()?->FName;
+    }
 }

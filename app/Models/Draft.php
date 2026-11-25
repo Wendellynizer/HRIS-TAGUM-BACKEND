@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
 
 class Draft extends Model
 {
@@ -45,5 +47,36 @@ class Draft extends Model
         $value = $module instanceof DraftModule ? $module->value : $module;
 
         return $query->where('module', $value);
+    }
+
+    public function scopeOwnedBy(Builder $query, ?int $userId): Builder
+    {
+        if ($userId === null) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        return $query->where('created_by', $userId);
+    }
+
+    public function isOwnedBy(?HrisUser $user): bool
+    {
+        return $user !== null
+            && $this->created_by !== null
+            && (int) $this->created_by === (int) $user->id;
+    }
+
+    public static function existsForModuleAndUser(DraftModule $module, ?int $userId): Exists
+    {
+        return Rule::exists(self::class, 'id')
+            ->where('module', $module->value)
+            ->where(function ($query) use ($userId): void {
+                if ($userId === null) {
+                    $query->whereRaw('1 = 0');
+
+                    return;
+                }
+
+                $query->where('created_by', $userId);
+            });
     }
 }

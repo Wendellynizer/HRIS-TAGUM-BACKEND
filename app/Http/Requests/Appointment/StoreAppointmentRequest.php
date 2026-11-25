@@ -28,11 +28,11 @@ class StoreAppointmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // 'draft_id' => [
-            //     'nullable',
-            //     'integer',
-            //     Rule::exists(Draft::class, 'id')->where('module', DraftModule::Appointments->value),
-            // ],
+            'draft_id' => [
+                'nullable',
+                'integer',
+                Draft::existsForModuleAndUser(DraftModule::Appointments, $this->user()?->id),
+            ],
             'status' => ['required', Rule::enum(PlantCodeType::class)],
             'office_code' => ['required', 'string'],
             'division_code' => ['required', 'string'],

@@ -3,13 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Actions\GeneratePlantCode;
+use App\Enums\DraftModule;
 use App\Enums\PlantCodeType;
 use App\Models\ActiveEmployee;
 use App\Models\Division;
+use App\Models\Draft;
 use App\Models\Office;
 use App\Models\Section;
 use App\Models\Service;
 use App\Models\SignatoryMayor;
+use App\Services\Drafts\DraftService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,6 +21,10 @@ use Illuminate\Validation\ValidationException;
 
 class RenewalController extends Controller
 {
+    public function __construct(
+        protected DraftService $draftService,
+    ) {}
+
     public function index(Request $request)
     {
         $validated = $request->validate([
@@ -83,6 +90,11 @@ class RenewalController extends Controller
     public function renew(Request $request, GeneratePlantCode $generatePlantCode)
     {
         $validated = $request->validate([
+            'draft_id' => [
+                'nullable',
+                'integer',
+                Draft::existsForModuleAndUser(DraftModule::Renewal, $request->user()?->id),
+            ],
 
             'status' => ['required', Rule::enum(PlantCodeType::class)],
             'charge' => ['nullable', 'string'],
@@ -177,6 +189,14 @@ class RenewalController extends Controller
 
             if (! empty($records)) {
                 Service::insert($records);
+            }
+
+            if (! empty($validated['draft_id'])) {
+                $this->draftService->deleteIfExists(
+                    DraftModule::Renewal,
+                    (int) $validated['draft_id'],
+                    $request->user()?->id,
+                );
             }
 
             return $records;

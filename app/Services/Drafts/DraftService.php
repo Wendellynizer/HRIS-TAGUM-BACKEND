@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Drafts;
 
 use App\Enums\DraftModule;
 use App\Models\Draft;
@@ -11,10 +11,11 @@ class DraftService
     /**
      * @return Collection<int, Draft>
      */
-    public function listByModule(DraftModule|string $module): Collection
+    public function listByModule(DraftModule|string $module, ?int $userId = null): Collection
     {
         return Draft::query()
             ->forModule($module)
+            ->ownedBy($userId)
             ->with([
                 'creator:id,firstname,lastname',
                 'updater:id,firstname,lastname',
@@ -50,14 +51,15 @@ class DraftService
         $draft->delete();
     }
 
-    public function deleteIfExists(DraftModule|string $module, ?int $draftId): void
+    public function deleteIfExists(DraftModule|string $module, ?int $draftId, ?int $userId = null): void
     {
-        if (! $draftId) {
+        if (! $draftId || ! $userId) {
             return;
         }
 
         Draft::query()
             ->forModule($module)
+            ->ownedBy($userId)
             ->where('id', $draftId)
             ->delete();
     }

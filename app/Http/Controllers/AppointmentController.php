@@ -13,7 +13,7 @@ use App\Models\Fund;
 use App\Models\Office;
 use App\Models\Section;
 use App\Models\Service;
-use App\Services\DraftService;
+use App\Services\Drafts\DraftService;
 use App\Services\ServiceRecordService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -220,7 +220,11 @@ class AppointmentController extends Controller
             $this->serviceRecordService->createBulkServiceRecords($serviceRowsToInsert);
 
             if (! empty($validated['draft_id'])) {
-                $this->draftService->deleteIfExists(DraftModule::Appointments, (int) $validated['draft_id']);
+                $this->draftService->deleteIfExists(
+                    DraftModule::Appointments,
+                    (int) $validated['draft_id'],
+                    $request->user()?->id,
+                );
             }
 
             return $newPlantCode;

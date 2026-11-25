@@ -6,7 +6,7 @@ use App\Enums\DraftModule;
 use App\Http\Requests\Draft\SaveDraftRequest;
 use App\Http\Resources\DraftResource;
 use App\Models\Draft;
-use App\Services\DraftService;
+use App\Services\Drafts\DraftService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -22,11 +22,17 @@ class DraftController extends Controller
 
     public function index(Request $request): AnonymousResourceCollection
     {
+        $user = $request->user();
+        abort_unless($user, 401, 'Unauthenticated.');
+
         $validated = $request->validate([
             'module' => ['required', Rule::enum(DraftModule::class)],
         ]);
 
-        $drafts = $this->draftService->listByModule(DraftModule::from($validated['module']));
+        $drafts = $this->draftService->listByModule(
+            DraftModule::from($validated['module']),
+            $user->id,
+        );
 
         return DraftResource::collection($drafts);
     }
@@ -37,7 +43,7 @@ class DraftController extends Controller
 
         $draft = $this->draftService->create(
             module: DraftModule::from($validated['module']),
-            payload: $validated['payload'],
+            payload: $validated['payload'] ?? [],
             title: $validated['title'] ?? null,
             userId: $request->user()?->id,
         );
@@ -49,8 +55,12 @@ class DraftController extends Controller
             ->setStatusCode(201);
     }
 
-    public function show(Draft $draft): DraftResource
+    public function show(Request $request, Draft $draft): DraftResource
     {
+        $user = $request->user();
+        abort_unless($user, 401, 'Unauthenticated.');
+        abort_unless($draft->isOwnedBy($user), 403, 'You are not authorized to view this draft.');
+
         $draft->loadMissing(['creator:id,firstname,lastname', 'updater:id,firstname,lastname']);
 
         return new DraftResource($draft);
@@ -68,7 +78,7 @@ class DraftController extends Controller
 
         $updatedDraft = $this->draftService->update(
             draft: $draft,
-            payload: $validated['payload'],
+            payload: $validated['payload'] ?? [],
             title: $validated['title'] ?? null,
             userId: $request->user()?->id,
         );
@@ -76,8 +86,12 @@ class DraftController extends Controller
         return new DraftResource($updatedDraft);
     }
 
-    public function destroy(Draft $draft): Response
+    public function destroy(Request $request, Draft $draft): Response
     {
+        $user = $request->user();
+        abort_unless($user, 401, 'Unauthenticated.');
+        abort_unless($draft->isOwnedBy($user), 403, 'You are not authorized to delete this draft.');
+
         $this->draftService->delete($draft);
 
         return response()->noContent();

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\PlantCodeType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -107,6 +108,37 @@ class Service extends Model
     public function personalInfo(): BelongsTo
     {
         return $this->belongsTo(PersonalInfo::class, 'ControlNo', 'ControlNo');
+    }
+
+    public function scopeExpiringWithinMonths(Builder $query, int $months = 2, ?PlantCodeType $status = null): Builder
+    {
+        $today = now()->toDateString();
+        $endDate = now()->addMonthsNoOverflow($months)->endOfMonth()->toDateString();
+
+        $query->whereDate($query->qualifyColumn('FromDate'), '<=', $today)
+            ->whereDate($query->qualifyColumn('ToDate'), '>=', $today)
+            ->whereDate($query->qualifyColumn('ToDate'), '<=', $endDate)
+            ->whereIn($query->qualifyColumn('BranCode'), ['1', '00001', '00065'])
+            ->whereColumn($query->qualifyColumn('FromDate'), '<>', $query->qualifyColumn('ToDate'));
+
+        if ($status === PlantCodeType::Contractual) {
+            return $query->where($query->qualifyColumn('Status'), $status->value)
+                ->where($query->qualifyColumn('Charges'), 'like', 'PROG - %');
+        }
+
+        if ($status !== null) {
+            return $query->where($query->qualifyColumn('Status'), $status->value);
+        }
+
+        return $query->where(function (Builder $q) {
+            $q->whereIn($q->qualifyColumn('Status'), [
+                PlantCodeType::Casual->value,
+                PlantCodeType::Honorarium->value,
+            ])->orWhere(function (Builder $sub) {
+                $sub->where($sub->qualifyColumn('Status'), PlantCodeType::Contractual->value)
+                    ->where($sub->qualifyColumn('Charges'), 'like', 'PROG - %');
+            });
+        });
     }
 
     public function scopeForCharge(Builder $query, ?string $charge): Builder

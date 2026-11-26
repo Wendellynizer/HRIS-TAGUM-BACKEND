@@ -209,4 +209,60 @@ class RenewalController extends Controller
             'count' => count($records),
         ]);
     }
+
+    public function getExpiringCountByStatus()
+    {
+        $types = array_column(PlantCodeType::cases(), 'value');
+
+        $counts = Service::query()
+            ->expiringWithinMonths(2)
+            ->selectRaw('UPPER(TRIM(Status)) as status, COUNT(ControlNo) as total')
+            ->groupByRaw('UPPER(TRIM(Status))')
+            ->pluck('total', 'status');
+
+        $data = collect($types)->mapWithKeys(fn(string $type) => [
+            strtolower($type) => (int) $counts->get($type, 0),
+        ]);
+
+        return response()->json([
+            'data' => $data->put('total', $data->sum()),
+        ]);
+    }
+
+    public function getExpiringEmployeesByStatus(Request $request)
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::enum(PlantCodeType::class)],
+        ]);
+
+        $status = PlantCodeType::from($validated['status']);
+
+        $employees = ActiveEmployee::query()
+            ->select([
+                'ControlNo',
+                'Name3',
+                'Office',
+                'Designation',
+                'FromDate',
+                'ToDate',
+                'Status',
+            ])
+            ->whereHas('services', fn($query) => $query->expiringWithinMonths(2, $status))
+            ->get()
+            ->map(function (ActiveEmployee $employee) {
+                return [
+                    'control_no' => $employee->ControlNo,
+                    'fullname' => $employee->Name3,
+                    'office' => $employee->Office,
+                    'designation' => $employee->Designation,
+                    'date_from' => $employee->FromDate?->format('m/d/y'),
+                    'date_to' => $employee->ToDate?->format('m/d/y'),
+                    'status' => $employee->Status,
+                ];
+            });
+
+        return response()->json([
+            'data' => $employees,
+        ]);
+    }
 }

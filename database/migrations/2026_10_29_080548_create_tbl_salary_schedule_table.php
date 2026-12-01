@@ -11,14 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('tblSalarySchedule', function (Blueprint $table) {
-            $table->id('ID');
-            $table->string('Status', 255)->nullable();
-            $table->string('Grade', 255)->nullable();
-            $table->string('Steps', 50)->nullable();
-            $table->decimal('Salary', 18, 2)->default(0.00);
+        Schema::table('tblSalarySchedule', function (Blueprint $table) {
             $table->smallInteger('Tranche')->nullable();
             $table->date('EffectivityDate')->nullable();
+            $table->text('IssuanceReference')->nullable();
         });
     }
 
@@ -27,7 +23,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tblSalarySchedule');
+        Schema::table('tblSalarySchedule', function (Blueprint $table) {
+            $table->dropColumn(['Tranche', 'EffectivityDate', 'IssuanceReference']);
+        });
     }
 };
 

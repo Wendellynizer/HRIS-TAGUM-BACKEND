@@ -24,6 +24,7 @@ class ServiceSeeder extends Seeder
         if ($personals->isEmpty()) {
             return;
         }
+
         $offices = Office::get(['Codes', 'Descriptions'])->toArray();
         $designations = [];
         try {
@@ -45,7 +46,7 @@ class ServiceSeeder extends Seeder
         } catch (\Throwable $e) {
         }
 
-        $generalStatuses = ['PERMANENT', 'CASUAL', 'HONORARIUM', 'JOB ORDER'];
+        $generalStatuses = ['PERMANENT', 'CASUAL', 'HONORARIUM', 'CONTRACTUAL'];
         $specialStatuses = [
             'ELECTIVE',
             'ELECTIVE',

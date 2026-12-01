@@ -29,6 +29,11 @@ class ServiceChangeRequestRepository
             ->exists();
     }
 
+    public function clearServiceReference(int|string $serviceId): int
+    {
+        return ServiceChangeRequest::where('service_id', $serviceId)->update(['service_id' => null]);
+    }
+
     public function countPendingRequests(): int
     {
         return ServiceChangeRequest::where('status', ApprovalStatus::Pending->value)->count();

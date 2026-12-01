@@ -63,6 +63,10 @@ class ServiceRecordService
             throw new UnprocessableEntityHttpException('Cannot delete service record with an active pending change request. Review or reject the change request first.');
         }
 
-        return $this->repository->delete($service);
+        return DB::transaction(function () use ($service): bool {
+            $this->serviceChangeRequestRepository->clearServiceReference($service->PMID);
+
+            return $this->repository->delete($service);
+        });
     }
 }

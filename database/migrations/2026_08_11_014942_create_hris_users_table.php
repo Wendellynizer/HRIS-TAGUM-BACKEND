@@ -25,15 +25,16 @@ return new class extends Migration
             $table->string('profile_pic')->nullable();
             $table->string('user_position')->nullable();
             $table->timestamp('last_login_at')->nullable();
+            // $table->boolean('must_change_password')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });
 
-        Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
-        });
+        // Schema::create('password_reset_tokens', function (Blueprint $table) {
+        //     $table->string('email')->primary();
+        //     $table->string('token');
+        //     $table->timestamp('created_at')->nullable();
+        // });
 
         Schema::create('hris_sessions', function (Blueprint $table) {
             $table->string('id')->primary();

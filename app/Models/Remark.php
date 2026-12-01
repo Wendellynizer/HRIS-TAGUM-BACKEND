@@ -8,7 +8,7 @@ use Override;
 
 class Remark extends Model
 {
-    protected $table = 'xRemarks';
+    protected $table = 'tblRemarks';
 
     protected $primaryKey = 'ID';
 

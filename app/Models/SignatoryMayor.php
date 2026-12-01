@@ -10,8 +10,6 @@ class SignatoryMayor extends Model
 {
     use LogsActivity;
 
-    protected $connection = 'prod_db';
-
     protected $table = 'libSignatoryMayor';
 
     protected $primaryKey = 'id';

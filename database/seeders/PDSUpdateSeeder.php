@@ -158,7 +158,7 @@ class PDSUpdateSeeder extends Seeder
                 'Controlno' => $controlNo,
                 'Name' => $faker->name,
                 'Address' => $faker->address,
-                'Telno' => $faker->phoneNumber,
+                'Telno' => $faker->numerify('(0##) ###-####'),
                 'status' => ApprovalStatus::Pending->value,
                 'RequestDate' => now(),
                 'remarks' => '',

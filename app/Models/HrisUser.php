@@ -36,7 +36,7 @@ class HrisUser extends Authenticatable
         'status',
         'role',
         'profile_pic',
-        'must_change_password',
+        // 'must_change_password',
     ];
 
     protected $hidden = [
@@ -51,7 +51,7 @@ class HrisUser extends Authenticatable
             'password' => 'hashed',
             'role' => UserType::class,
             'status' => UserStatus::class,
-            'must_change_password' => 'boolean',
+            // 'must_change_password' => 'boolean',
         ];
     }
 
@@ -65,7 +65,7 @@ class HrisUser extends Authenticatable
                 'username',
                 'role',
                 'profile_pic',
-                'must_change_password',
+                // 'must_change_password',
             ])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs()
@@ -135,7 +135,7 @@ class HrisUser extends Authenticatable
 
         $terms = array_filter(
             array_map(
-                fn ($term) => trim($term, ",. \t\n\r\0\x0B"),
+                fn($term) => trim($term, ",. \t\n\r\0\x0B"),
                 preg_split('/[\s,]+/', $search) ?: []
             )
         );
@@ -213,12 +213,12 @@ class HrisUser extends Authenticatable
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         return $query
-            ->when($filters['search'] ?? null, fn (Builder $q, $search) => $q->search($search))
-            ->when($filters['username'] ?? null, fn (Builder $q, $username) => $q->username($username))
-            ->when($filters['firstname'] ?? null, fn (Builder $q, $firstname) => $q->firstname($firstname))
-            ->when($filters['lastname'] ?? null, fn (Builder $q, $lastname) => $q->lastname($lastname))
-            ->when($filters['role'] ?? null, fn (Builder $q, $role) => $q->role($role))
-            ->when($filters['status'] ?? null, fn (Builder $q, $status) => $q->status($status));
+            ->when($filters['search'] ?? null, fn(Builder $q, $search) => $q->search($search))
+            ->when($filters['username'] ?? null, fn(Builder $q, $username) => $q->username($username))
+            ->when($filters['firstname'] ?? null, fn(Builder $q, $firstname) => $q->firstname($firstname))
+            ->when($filters['lastname'] ?? null, fn(Builder $q, $lastname) => $q->lastname($lastname))
+            ->when($filters['role'] ?? null, fn(Builder $q, $role) => $q->role($role))
+            ->when($filters['status'] ?? null, fn(Builder $q, $status) => $q->status($status));
     }
 
     public function activeEmployee(): HasOne

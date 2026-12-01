@@ -114,20 +114,6 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
-        'prod_db' => [
-            'driver' => env('PROD_DB_CONNECTION', 'sqlsrv'),
-            'host' => env('PROD_DB_HOST', 'localhost'),
-            'port' => env('PROD_DB_PORT', '1433'),
-            'database' => env('PROD_DB_DATABASE', 'pmis2003_local'),
-            'username' => env('PROD_DB_USERNAME', 'root'),
-            'password' => env('PROD_DB_PASSWORD', ''),
-            'charset' => 'utf8',
-            'prefix' => '',
-            'prefix_indexes' => true,
-            // 'encrypt' => env('DB_ENCRYPT', 'yes'),
-            // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
-        ],
-
         'lms_db' => [
             'driver' => env('LMS_DB_CONNECTION', 'sqlsrv'),
             'host' => env('LMS_DB_HOST', '192.168.2.205'),

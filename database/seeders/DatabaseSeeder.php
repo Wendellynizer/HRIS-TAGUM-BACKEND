@@ -2,8 +2,6 @@
 
 namespace Database\Seeders;
 
-// use App\Models\User;
-
 use App\Models\PersonalInfo;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -12,7 +10,7 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    // ! REMOVE OTHER SEEDERS IN PRODUCTION!!!
+    // TODO: Remove other seeders in production
 
     /**
      * Seed the application's database.
@@ -21,22 +19,12 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
-            BranchSeeder::class,
-            BarangaySeeder::class,
-            CivilServiceSeeder::class,
-            EducationSeeder::class,
-            MunicipalitySeeder::class,
-            OfficeSeeder::class,
-            ProvinceSeeder::class,
-            RegionSeeder::class,
-            SalarySeeder::class,
             SalaryScheduleSeeder::class,
         ]);
 
         PersonalInfo::factory()->count(50)->withRelations()->create();
 
         $this->call(PDSUpdateSeeder::class);
-
         $this->call(ServiceSeeder::class);
     }
 }

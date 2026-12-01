@@ -10,8 +10,6 @@ class SignatoryBudget extends Model
 {
     use LogsActivity;
 
-    protected $connection = 'prod_db';
-
     protected $table = 'libSignatoryBudget';
 
     protected $primaryKey = 'id';

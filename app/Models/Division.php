@@ -11,8 +11,6 @@ class Division extends Model
 {
     use LogsActivity;
 
-    protected $connection = 'prod_db';
-
     protected $table = 'yDivision';
 
     protected $primaryKey = 'PMID';

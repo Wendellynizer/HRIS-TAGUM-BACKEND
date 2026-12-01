@@ -24,7 +24,7 @@ class UpdateUserAccessRequest extends FormRequest
     {
         return [
             'permissions' => ['required', 'array', 'min:1'],
-            'permissions.*.key' => ['required', 'string', 'max:100', 'exists:prod_db.libAccess,mkey'],
+            'permissions.*.key' => ['required', 'string', 'max:100', 'exists:libAccess,mkey'],
             'permissions.*.view' => ['required', 'boolean'],
             'permissions.*.add' => ['required', 'boolean'],
             'permissions.*.edit' => ['required', 'boolean'],

@@ -20,6 +20,9 @@ return new class extends Migration
             $table->json('new_values')->nullable();
             $table->string('status');
             $table->string('remarks')->nullable();
+            $table->foreignId('requested_by')->constrained('tblHrisUser');
+            $table->foreignId('reviewed_by')->nullable()->constrained('tblHrisUser');
+            $table->timestamp('reviewed_at')->nullable();
             $table->timestamps();
         });
     }

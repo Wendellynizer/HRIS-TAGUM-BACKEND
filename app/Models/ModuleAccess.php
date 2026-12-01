@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class ModuleAccess extends Model
 {
-    protected $connection = 'prod_db';
-
     protected $table = 'libAccess';
 
     protected $primaryKey = 'id';

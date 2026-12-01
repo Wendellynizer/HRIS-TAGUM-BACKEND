@@ -11,8 +11,6 @@ class Section extends Model
 {
     use LogsActivity;
 
-    protected $connection = 'prod_db';
-
     protected $table = 'ySection';
 
     protected $primaryKey = 'PMID';

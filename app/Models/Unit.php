@@ -11,8 +11,6 @@ class Unit extends Model
 {
     use LogsActivity;
 
-    protected $connection = 'prod_db';
-
     protected $table = 'yUnit';
 
     protected $primaryKey = 'PMID';

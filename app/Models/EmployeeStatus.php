@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EmployeeStatus extends Model
 {
-    protected $connection = 'prod_db';
-
     protected $table = 'yStatus';
 
     protected $primaryKey = 'PMID';

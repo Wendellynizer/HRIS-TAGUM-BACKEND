@@ -10,8 +10,6 @@ class Designation extends Model
 {
     use LogsActivity;
 
-    protected $connection = 'prod_db';
-
     protected $table = 'yDesignation';
 
     protected $primaryKey = 'PMID';

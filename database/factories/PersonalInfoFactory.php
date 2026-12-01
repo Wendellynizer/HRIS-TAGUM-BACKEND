@@ -73,7 +73,7 @@ class PersonalInfoFactory extends Factory
             ]),
 
             'Address' => $this->faker->address(),
-            'TelNo' => $this->faker->phoneNumber(),
+            'TelNo' => $this->faker->numerify('(0##) ###-####'),
 
             'FatherName' => $familyLastName,
             'FatherBirth' => $this->faker->date(),
@@ -148,13 +148,13 @@ class PersonalInfoFactory extends Factory
                 $personalInfo->personalInfoAdditional()->create([
                     'ControlNo' => $controlNo,
                     'EmailAdd' => $this->faker->safeEmail(),
-                    'CellphoneNo' => $this->faker->phoneNumber(),
+                    'CellphoneNo' => $this->faker->numerify('09#########'),
 
                     'SpouseFirstname' => $this->faker->optional()->firstName(),
                     'SpouseMiddlename' => $this->faker->optional()->lastName(),
                     'SpouseEmployer' => $this->faker->optional()->company(),
                     'SpouseEmpAddress' => $this->faker->optional()->address(),
-                    'SpouseEmpTel' => $this->faker->optional()->phoneNumber(),
+                    'SpouseEmpTel' => $this->faker->optional()->numerify('(0##) ###-####'),
 
                     'FatherFirstname' => $this->faker->optional()->firstName('male'),
                     'FatherMiddlename' => $this->faker->optional()->lastName(),
@@ -432,7 +432,7 @@ class PersonalInfoFactory extends Factory
                         'ControlNo' => $controlNo,
                         'Names' => $this->faker->name(),
                         'Address' => $this->faker->address(),
-                        'TelNo' => $this->faker->phoneNumber(),
+                        'TelNo' => $this->faker->numerify('(0##) ###-####'),
                     ];
                 }
 

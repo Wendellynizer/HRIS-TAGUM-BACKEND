@@ -10,8 +10,6 @@ class SignatoryAppointment extends Model
 {
     use LogsActivity;
 
-    protected $connection = 'prod_db';
-
     protected $table = 'libSignatoryAppointment';
 
     protected $primaryKey = 'ID';

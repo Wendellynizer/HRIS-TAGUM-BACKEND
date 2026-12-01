@@ -10,8 +10,6 @@ class SignatoryAccountant extends Model
 {
     use LogsActivity;
 
-    protected $connection = 'prod_db';
-
     protected $table = 'libSignatoryAcctg';
 
     protected $primaryKey = 'id';

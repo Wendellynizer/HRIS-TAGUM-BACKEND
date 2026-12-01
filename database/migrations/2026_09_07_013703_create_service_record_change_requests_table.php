@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('tblServiceChangeRequest', function (Blueprint $table) {
             $table->id();
             $table->string('control_no')->index();
-            $table->foreignId('service_id')->nullable()->constrained('xService', 'PMID')->nullOnDelete();
+            $table->unsignedBigInteger('service_id')->nullable()->index();
             $table->string('type');
             $table->json('old_values')->nullable();
             $table->json('new_values')->nullable();

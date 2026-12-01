@@ -19,8 +19,8 @@ class UserSeeder extends Seeder
             'control_no' => '',
             'firstname' => 'HRIS',
             'lastname' => 'Superadmin',
-            'username' => config('SUPERADMIN_USERNAME'),
-            'password' => config('SUPERADMIN_PASSWORD'),
+            'username' => env('SUPERADMIN_USERNAME'),
+            'password' => env('SUPERADMIN_PASSWORD'),
             'role' => UserType::SuperAdmin,
             'user_position' => 'System Administrator',
         ]);

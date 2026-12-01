@@ -39,7 +39,7 @@ class HrisUserService
 
             if ($dashboardModuleIds->isNotEmpty()) {
                 $now = now();
-                $permissions = $dashboardModuleIds->map(fn ($moduleId) => [
+                $permissions = $dashboardModuleIds->map(fn($moduleId) => [
                     'user_id' => $user->id,
                     'module_id' => $moduleId,
                     'tview' => true,
@@ -103,10 +103,10 @@ class HrisUserService
         $personalInfo = PersonalInfo::where('ControlNo', $user->control_no)->first();
         $password = $personalInfo?->BirthDate ? $personalInfo->BirthDate->format('mdy') : env('FALLBACK_PASSWORD');
 
-        $user->update([
-            'password' => $password,
-            'must_change_password' => true,
-        ]);
+        // $user->update([
+        //     'password' => $password,
+        //     'must_change_password' => true,
+        // ]);
 
         if (config('session.driver') === 'database') {
             DB::table(config('session.table', 'hris_sessions'))

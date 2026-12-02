@@ -9,13 +9,26 @@ Route::prefix('/pds')
         // 'isActive',
     ])
     ->group(function () {
-        // pds update request approval
-        Route::get('/request-updates/employees', [PDSUpdateController::class, 'getEmployeesWithPendingUpdates'])
+        Route::get('/request-updates/employees', [PDSUpdateController::class, 'index'])
             ->middleware('module:employeesPDS,view')
             ->name('updates.index');
+        Route::get('/request-updates/history', [PDSUpdateController::class, 'history'])
+            ->name('updates.history');
+
+        Route::get('/request-updates/history/employees', [PDSUpdateController::class, 'getUpdatedEmployees'])
+            ->middleware('module:employeesPDS,view')
+            ->name('updates.history.employees');
+
+        Route::get('/request-updates/history/employees/{controlNo}', [PDSUpdateController::class, 'getEmployeeUpdateHistory'])
+            ->middleware('module:employeesPDS,view')
+            ->name('updates.history.employees.controlNo');
+
+
+            
         Route::get('/request-updates/{employee}', [PDSUpdateController::class, 'show'])
             ->middleware('module:employeesPDS,view')
             ->name('updates.show');
+
         Route::post('/request-updates/{section}/{id}/approve', [PDSUpdateController::class, 'approve'])
             ->middleware('module:employeesPDS,edit')
             ->name('updates.approve');

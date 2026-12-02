@@ -4,39 +4,47 @@ namespace App\Services;
 
 use App\Models\ActiveEmployee;
 use App\Models\Announcement;
+use App\Models\Service;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\CursorPaginator;
 
 class DashboardService
 {
-    /**
-     * Fetch complete dashboard statistics and lists.
-     *
-     * @return array<string, mixed>
-     */
-    public function getDashboardData(?string $asOfDate = null): array
+    private const LIST_LIMIT = 5;
+
+    private const EMPLOYEE_LIST_COLUMNS = [
+        'ControlNo',
+        'Status',
+        'Designation',
+        'Office',
+        'Name1',
+        'Name3',
+        'Surname',
+        'Firstname',
+    ];
+
+    public function getDashboardData(?string $asOfDate = null, ?int $perPage = null): array
     {
         $refDate = $asOfDate ? Carbon::parse($asOfDate) : Carbon::today();
-
-        $statusData = $this->getStatusCounts();
-        $genderData = $this->getGenderCounts($statusData['total_active']);
-        $contractData = $this->getContractMonitoring($refDate);
-        $approachingRetirement = $this->getApproachingRetirement($refDate);
-        $seniorEmployees = $this->getSeniorEmployees($refDate);
-        $announcements = $this->getRecentAnnouncements(5);
+        $listLimit = $perPage ?? self::LIST_LIMIT;
+        $counts = $this->getWorkforceCounts($refDate);
+        $contractData = $this->getContractMonitoring($refDate, $listLimit);
+        $approachingRetirement = $this->getApproachingRetirement($refDate, $listLimit);
+        $seniorEmployees = $this->getSeniorEmployees($refDate, $listLimit);
+        $announcements = $this->getRecentAnnouncements(self::LIST_LIMIT);
 
         return [
             'as_of_date' => $refDate->toDateString(),
-            'total_active_employees' => $statusData['total_active'],
-            'total_active_elective' => $statusData['elective'],
-            'total_active_appointed' => $statusData['appointed'],
-            'total_active_coterminous' => $statusData['coterminous'],
-            'total_active_permanent' => $statusData['permanent'],
-            'total_active_casual' => $statusData['casual'],
-            'total_active_job_order' => $statusData['job_order'],
-            'total_active_honorarium' => $statusData['honorarium'],
-            // 'active_counts_by_type' => $statusData['active_counts_by_type'],
-            'gender_counts' => $genderData,
+            'total_active_employees' => $counts['total_active'],
+            'total_active_elective' => $counts['elective'],
+            'total_active_appointed' => $counts['appointed'],
+            'total_active_coterminous' => $counts['coterminous'],
+            'total_active_permanent' => $counts['permanent'],
+            'total_active_casual' => $counts['casual'],
+            'total_active_contractual' => $counts['contractual'],
+            'total_active_honorarium' => $counts['honorarium'],
+            'gender_counts' => $counts['gender_counts'],
+            'age_distribution' => $counts['age_distribution'],
             'contract_monitoring' => $contractData['summary'],
             'contracts_ending_soon' => $contractData['ending_soon'],
             'approaching_retirement' => $approachingRetirement,
@@ -45,100 +53,87 @@ class DashboardService
         ];
     }
 
-    /**
-     * Compute active employee totals grouped by employment status.
-     *
-     * @return array{
-     *     total_active: int,
-     *     elective: int,
-     *     appointed: int,
-     *     coterminous: int,
-     *     permanent: int,
-     *     casual: int,
-     *     job_order: int,
-     *     honorarium: int,
-     *     active_counts_by_type: array<string, int>
-     * }
-     */
-    private function getStatusCounts(): array
+    private function getWorkforceCounts(Carbon $refDate): array
     {
-        $statusCounts = ActiveEmployee::query()
-            ->selectRaw('UPPER(TRIM(Status)) as status, count(*) as total')
-            ->groupByRaw('UPPER(TRIM(Status))')
-            ->pluck('total', 'status')
-            ->map(fn($val) => (int) $val)
-            ->toArray();
+        $asOfDate = $refDate->toDateString();
+        $nextDay = $refDate->copy()->addDay()->toDateString();
+        $cutoff = fn(int $years): string => $refDate->copy()->subYears($years)->addDay()->toDateString();
 
-        $totalActive = ActiveEmployee::query()->count();
+        $ageRanges = [
+            '18_below' => [$cutoff(18), $nextDay],
+            '18_30' => [$cutoff(31), $cutoff(18)],
+            '31_40' => [$cutoff(41), $cutoff(31)],
+            '41_50' => [$cutoff(51), $cutoff(41)],
+            '51_60' => [$cutoff(61), $cutoff(51)],
+            '61_64' => [$cutoff(65), $cutoff(61)],
+            '65_68' => [$cutoff(69), $cutoff(65)],
+        ];
 
-        $coTerminousCount = 0;
-        foreach ($statusCounts as $status => $count) {
-            if (in_array($status, ['CO-TERMINOUS', 'COTERMINOUS', 'CO-TERMINUS', 'CO TERMINOUS'], true)) {
-                $coTerminousCount += $count;
-            }
+        $ageSelects = [];
+        $bindings = [];
+
+        foreach ($ageRanges as $key => [$start, $end]) {
+            $ageSelects[] = "SUM(CASE WHEN xPersonal.BirthDate IS NOT NULL AND xPersonal.BirthDate >= ? AND xPersonal.BirthDate < ? THEN 1 ELSE 0 END) as age_{$key}";
+            $bindings[] = $start;
+            $bindings[] = $end;
         }
 
-        $permanentCount = ($statusCounts['PERMANENT'] ?? 0) + ($statusCounts['REGULAR'] ?? 0);
-        $casualCount = $statusCounts['CASUAL'] ?? 0;
-        $jobOrderCount = $statusCounts['JOB ORDER'] ?? 0;
-        $electiveCount = $statusCounts['ELECTIVE'] ?? 0;
-        $appointedCount = $statusCounts['APPOINTED'] ?? 0;
-        $honorariumCount = $statusCounts['HONORARIUM'] ?? 0;
+        $ageSelects[] = 'SUM(CASE WHEN xPersonal.BirthDate IS NOT NULL AND xPersonal.BirthDate < ? THEN 1 ELSE 0 END) as age_69_plus';
+        $bindings[] = $cutoff(69);
 
-        // $activeCountsByType = [
-        //     'elective' => $electiveCount,
-        //     'appointed' => $appointedCount,
-        //     'coterminous' => $coTerminousCount,
-        //     'permanent' => $permanentCount,
-        //     'casual' => $casualCount,
-        //     'job_order' => $jobOrderCount,
-        //     'honorarium' => $honorariumCount,
-        // ] + $statusCounts;
+        $row = Service::query()
+            ->toBase()
+            ->leftJoin('xPersonal', 'xPersonal.ControlNo', '=', 'xService.ControlNo')
+            ->selectRaw("
+                COUNT(xService.ControlNo) as total_active,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(xService.Status))) = 'ELECTIVE' THEN 1 ELSE 0 END) as elective,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(xService.Status))) = 'APPOINTED' THEN 1 ELSE 0 END) as appointed,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(xService.Status))) = 'CO-TERMINOUS' THEN 1 ELSE 0 END) as coterminous,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(xService.Status))) = 'REGULAR' THEN 1 ELSE 0 END) as permanent,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(xService.Status))) = 'CASUAL' THEN 1 ELSE 0 END) as casual,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(xService.Status))) IN ('CONTRACTUAL', 'JOB ORDER') THEN 1 ELSE 0 END) as contractual,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(xService.Status))) = 'HONORARIUM' THEN 1 ELSE 0 END) as honorarium,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(xPersonal.Sex))) = 'MALE' THEN 1 ELSE 0 END) as male,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(xPersonal.Sex))) = 'FEMALE' THEN 1 ELSE 0 END) as female,
+                " . implode(",\n                ", $ageSelects) . '
+            ', $bindings)
+            ->where('xService.FromDate', '<', $nextDay)
+            ->where('xService.ToDate', '>=', $asOfDate)
+            ->whereIn('xService.BranCode', ['1', '00001', '00065'])
+            ->whereColumn('xService.FromDate', '<>', 'xService.ToDate')
+            ->first();
+
+        $totalActive = (int) ($row->total_active ?? 0);
+        $maleCount = (int) ($row->male ?? 0);
+        $femaleCount = (int) ($row->female ?? 0);
 
         return [
             'total_active' => $totalActive,
-            'elective' => $electiveCount,
-            'appointed' => $appointedCount,
-            'coterminous' => $coTerminousCount,
-            'permanent' => $permanentCount,
-            'casual' => $casualCount,
-            'job_order' => $jobOrderCount,
-            'honorarium' => $honorariumCount,
-            // 'active_counts_by_type' => $activeCountsByType,
+            'elective' => (int) ($row->elective ?? 0),
+            'appointed' => (int) ($row->appointed ?? 0),
+            'coterminous' => (int) ($row->coterminous ?? 0),
+            'permanent' => (int) ($row->permanent ?? 0),
+            'casual' => (int) ($row->casual ?? 0),
+            'contractual' => (int) ($row->contractual ?? 0),
+            'honorarium' => (int) ($row->honorarium ?? 0),
+            'gender_counts' => [
+                'male' => $maleCount,
+                'female' => $femaleCount,
+            ],
+            'age_distribution' => [
+                'age_18_below' => (int) ($row->age_18_below ?? 0),
+                'age_18_30' => (int) ($row->age_18_30 ?? 0),
+                'age_31_40' => (int) ($row->age_31_40 ?? 0),
+                'age_41_50' => (int) ($row->age_41_50 ?? 0),
+                'age_51_60' => (int) ($row->age_51_60 ?? 0),
+                'age_61_64' => (int) ($row->age_61_64 ?? 0),
+                'age_65_68' => (int) ($row->age_65_68 ?? 0),
+                'age_69_above' => (int) ($row->age_69_plus ?? 0),
+            ],
         ];
     }
 
-    /**
-     * Compute gender distribution among active employees.
-     *
-     * @return array{male: int, female: int, unspecified: int}
-     */
-    private function getGenderCounts(int $totalActive): array
-    {
-        $genderCounts = ActiveEmployee::query()
-            ->selectRaw('UPPER(TRIM(Sex)) as sex, count(*) as total')
-            ->groupByRaw('UPPER(TRIM(Sex))')
-            ->pluck('total', 'sex')
-            ->map(fn($val) => (int) $val)
-            ->toArray();
-
-        $maleCount = $genderCounts['MALE'] ?? 0;
-        $femaleCount = $genderCounts['FEMALE'] ?? 0;
-        $unspecifiedCount = max(0, $totalActive - ($maleCount + $femaleCount));
-
-        return [
-            'male' => $maleCount,
-            'female' => $femaleCount,
-            'unspecified' => $unspecifiedCount,
-        ];
-    }
-
-    /**
-     * Fetch recent announcements up to the specified limit.
-     *
-     * @return Collection<int, Announcement>
-     */
-    private function getRecentAnnouncements(int $limit = 5): Collection
+    private function getRecentAnnouncements(int $limit = 5): array
     {
         return Announcement::query()
             ->select([
@@ -148,131 +143,145 @@ class DashboardService
             ])
             ->latest('ID')
             ->limit($limit)
-            ->get();
+            ->toBase()
+            ->get()
+            ->map(fn(object $row): array => (array) $row)
+            ->all();
     }
 
-    /**
-     * Fetch contract monitoring counts and contracts ending within 2 months.
-     *
-     * @return array{
-     *     summary: array{casual: int, job_order: int, total: int},
-     *     ending_soon: array<int, array<string, mixed>>
-     * }
-     */
-    private function getContractMonitoring(Carbon $refDate): array
+    private function getContractMonitoring(Carbon $refDate, int $limit = self::LIST_LIMIT): array
     {
         $startDate = $refDate->toDateString();
         $endDate = $refDate->copy()->addMonths(2)->endOfDay()->toDateString();
 
-        $employees = ActiveEmployee::query()
+        $baseQuery = ActiveEmployee::query()
+            ->toBase()
             ->whereNotNull('ToDate')
-            ->whereBetween('ToDate', [$startDate, $endDate])
+            ->whereBetween('ToDate', [$startDate, $endDate]);
+
+        $summaryRow = (clone $baseQuery)
+            ->selectRaw("
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(Status))) = 'CASUAL' THEN 1 ELSE 0 END) as casual,
+                SUM(CASE WHEN UPPER(LTRIM(RTRIM(Status))) IN ('CONTRACTUAL', 'JOB ORDER') AND Charges LIKE 'PROG - %' THEN 1 ELSE 0 END) as contractual
+            ")
+            ->first();
+
+        $paginator = (clone $baseQuery)
+            ->where(function ($query): void {
+                $query->whereRaw("UPPER(LTRIM(RTRIM(Status))) = 'CASUAL'")
+                    ->orWhere(function ($sub): void {
+                        $sub->whereRaw("UPPER(LTRIM(RTRIM(Status))) IN ('CONTRACTUAL', 'JOB ORDER')")
+                            ->where('Charges', 'like', 'PROG - %');
+                    });
+            })
             ->orderBy('ToDate', 'asc')
-            ->get();
+            ->orderBy('ControlNo', 'asc')
+            ->cursorPaginate($limit, [...self::EMPLOYEE_LIST_COLUMNS, 'FromDate', 'ToDate'], 'contracts_cursor');
 
-        $casualCount = $employees
-            ->filter(fn($emp) => strtoupper(trim((string) $emp->Status)) === 'CASUAL')
-            ->count();
+        $endingSoon = $this->formatCursorPage($paginator, fn(object $emp): array => [
+            'control_no' => (string) $emp->ControlNo,
+            'name' => $this->formatEmployeeName($emp),
+            'status' => (string) $emp->Status,
+            'designation' => (string) ($emp->Designation ?? ''),
+            'office' => (string) ($emp->Office ?? ''),
+            'from_date' => $this->formatDate($emp->FromDate),
+            'to_date' => $this->formatDate($emp->ToDate),
+        ]);
 
-        $jobOrderCount = $employees
-            ->filter(fn($emp) => strtoupper(trim((string) $emp->Status)) === 'JOB ORDER')
-            ->count();
-
-        $endingSoon = $employees->map(function (ActiveEmployee $emp) {
-            $toDate = $emp->ToDate ? Carbon::parse($emp->ToDate)->toDateString() : null;
-            $fromDate = $emp->FromDate ? Carbon::parse($emp->FromDate)->toDateString() : null;
-
-            return [
-                'control_no' => (string) $emp->ControlNo,
-                'name' => $this->formatEmployeeName($emp),
-                'status' => (string) $emp->Status,
-                'designation' => (string) ($emp->Designation ?? ''),
-                'office' => (string) ($emp->Office ?? ''),
-                'from_date' => $fromDate,
-                'to_date' => $toDate,
-            ];
-        })->values()->all();
+        $casualCount = (int) ($summaryRow->casual ?? 0);
+        $contractualCount = (int) ($summaryRow->contractual ?? 0);
 
         return [
             'summary' => [
                 'casual' => $casualCount,
-                'job_order' => $jobOrderCount,
-                'total' => $casualCount + $jobOrderCount,
+                'contractual' => $contractualCount,
+                'total' => $casualCount + $contractualCount,
             ],
             'ending_soon' => $endingSoon,
         ];
     }
 
-    /**
-     * Fetch active employees turning 65 within 6 months.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    private function getApproachingRetirement(Carbon $refDate): array
+    private function getApproachingRetirement(Carbon $refDate, int $limit = self::LIST_LIMIT): array
     {
         $minBirth = $refDate->copy()->subYears(65)->toDateString();
         $maxBirth = $refDate->copy()->subYears(65)->addMonths(6)->toDateString();
 
-        $employees = ActiveEmployee::query()
+        $paginator = ActiveEmployee::query()
+            ->toBase()
             ->whereNotNull('BirthDate')
             ->whereBetween('BirthDate', [$minBirth, $maxBirth])
             ->orderBy('BirthDate', 'asc')
-            ->get();
+            ->orderBy('ControlNo', 'asc')
+            ->cursorPaginate($limit, [...self::EMPLOYEE_LIST_COLUMNS, 'BirthDate'], 'retirement_cursor');
 
-        return $employees->map(function (ActiveEmployee $emp) use ($refDate) {
-            $birthDate = Carbon::parse($emp->BirthDate);
-            $retirementDate = $birthDate->copy()->addYears(65);
-            $currentAge = $birthDate->diffInYears($refDate);
+        return $this->formatCursorPage($paginator, function (object $emp) use ($refDate): array {
+            $birthDate = Carbon::parse((string) $emp->BirthDate);
 
             return [
                 'control_no' => (string) $emp->ControlNo,
                 'name' => $this->formatEmployeeName($emp),
                 'birth_date' => $birthDate->toDateString(),
-                'retirement_date' => $retirementDate->toDateString(),
-                'current_age' => (int) $currentAge,
+                'retirement_date' => $birthDate->copy()->addYears(65)->toDateString(),
+                'current_age' => (int) $birthDate->diffInYears($refDate),
                 'status' => (string) $emp->Status,
                 'designation' => (string) ($emp->Designation ?? ''),
                 'office' => (string) ($emp->Office ?? ''),
             ];
-        })->values()->all();
+        });
     }
 
-    /**
-     * Fetch active employees aged 65 and above.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    private function getSeniorEmployees(Carbon $refDate): array
+    private function getSeniorEmployees(Carbon $refDate, int $limit = self::LIST_LIMIT): array
     {
         $maxBirth = $refDate->copy()->subYears(65)->toDateString();
 
-        $records = ActiveEmployee::query()
+        $paginator = ActiveEmployee::query()
+            ->toBase()
             ->whereNotNull('BirthDate')
             ->where('BirthDate', '<=', $maxBirth)
             ->orderBy('BirthDate', 'asc')
-            ->get();
+            ->orderBy('ControlNo', 'asc')
+            ->cursorPaginate($limit, [...self::EMPLOYEE_LIST_COLUMNS, 'BirthDate'], 'seniors_cursor');
 
-        return $records->map(function (ActiveEmployee $emp) use ($refDate) {
-            $birthDate = Carbon::parse($emp->BirthDate);
-            $age = $birthDate->diffInYears($refDate);
+        return $this->formatCursorPage($paginator, function (object $emp) use ($refDate): array {
+            $birthDate = Carbon::parse((string) $emp->BirthDate);
 
             return [
                 'control_no' => (string) $emp->ControlNo,
                 'name' => $this->formatEmployeeName($emp),
                 'birth_date' => $birthDate->toDateString(),
-                'age' => (int) $age,
+                'age' => (int) $birthDate->diffInYears($refDate),
                 'status' => (string) $emp->Status,
                 'designation' => (string) ($emp->Designation ?? ''),
                 'office' => (string) ($emp->Office ?? ''),
             ];
-        })->values()->all();
+        });
     }
 
-    /**
-     * Resolve best display name for an active employee.
-     */
-    private function formatEmployeeName(ActiveEmployee $emp): string
+    private function formatCursorPage(CursorPaginator $paginator, callable $mapper): array
+    {
+        $payload = $paginator->toArray();
+        $payload['data'] = $paginator->getCollection()->map($mapper)->values()->all();
+
+        return $payload;
+    }
+
+    private function formatEmployeeName(object $emp): string
     {
         return (string) ($emp->Name1 ?: ($emp->Name3 ?: trim("{$emp->Surname}, {$emp->Firstname}")));
+    }
+
+    private function formatDate(mixed $value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        $str = (string) $value;
+
+        if (preg_match('/^\d{4}-\d{2}-\d{2}/', $str) === 1) {
+            return substr($str, 0, 10);
+        }
+
+        return Carbon::parse($str)->toDateString();
     }
 }

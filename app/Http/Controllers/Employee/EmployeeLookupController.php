@@ -27,9 +27,10 @@ class EmployeeLookupController extends Controller
                 'Surname',
                 'Firstname',
                 'Middlename',
+                'BirthDate',
             ])
             ->with('latestService:xService.PMID,xService.ControlNo,xService.FromDate,xService.Designation')
-            ->when($search !== '', fn (Builder $query) => $this->applySearch($query, $search))
+            ->when($search !== '', fn(Builder $query) => $this->applySearch($query, $search))
             ->orderBy('Surname')
             ->orderBy('Firstname')
             ->orderBy('ControlNo')
@@ -43,8 +44,8 @@ class EmployeeLookupController extends Controller
         if (str_contains($search, ',')) {
             [$surname, $firstname] = array_map('trim', explode(',', $search, 2));
 
-            $query->when($surname !== '', fn (Builder $q) => $q->where('Surname', 'like', "%{$surname}%"))
-                ->when($firstname !== '', fn (Builder $q) => $q->where('Firstname', 'like', "%{$firstname}%"));
+            $query->when($surname !== '', fn(Builder $q) => $q->where('Surname', 'like', "%{$surname}%"))
+                ->when($firstname !== '', fn(Builder $q) => $q->where('Firstname', 'like', "%{$firstname}%"));
 
             return;
         }

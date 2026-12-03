@@ -26,6 +26,7 @@ class ModuleAccessLookupController extends Controller
                 'librarybranch',
                 'libraryeligibility',
                 'libraryidcategory',
+                'librarysalary',
                 'salaryschedule',
                 'librarydesignation',
                 'signatorymayor',

@@ -50,6 +50,18 @@ class LibAccessSeeder extends Seeder
                 'tprint' => 1,
             ],
             [
+                'ordr' => 3.53,
+                'mparent' => 'library',
+                'mkey' => 'librarysalary',
+                'mtext' => 'List of Salaries',
+                'mimage' => 4,
+                'tview' => 1,
+                'tadd' => 1,
+                'tedit' => 1,
+                'tdelete' => 1,
+                'tprint' => 1,
+            ],
+            [
                 'ordr' => 12.01,
                 'mparent' => 'dashboard',
                 'mkey' => 'dashTotalActive',

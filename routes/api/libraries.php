@@ -6,6 +6,7 @@ use App\Http\Controllers\Libraries\DivisionController;
 use App\Http\Controllers\Libraries\EligibilityController;
 use App\Http\Controllers\Libraries\EmployeeStatusController;
 use App\Http\Controllers\Libraries\OfficeController;
+use App\Http\Controllers\Libraries\SalaryController;
 use App\Http\Controllers\Libraries\SalaryScheduleController;
 use App\Http\Controllers\Libraries\SectionController;
 use App\Http\Controllers\Libraries\SignatoryAccountantController;
@@ -66,6 +67,12 @@ Route::prefix('libraries')
         Route::get('/designations/{designation}', [DesignationController::class, 'show'])->name('designations.show');
         Route::post('/designations/{designation}', [DesignationController::class, 'update'])->name('designations.update');
         Route::post('/designations/{designation}/delete', [DesignationController::class, 'destroy'])->name('designations.destroy');
+
+        Route::get('/salaries', [SalaryController::class, 'index'])->name('salaries.index');
+        Route::post('/salaries', [SalaryController::class, 'store'])->name('salaries.store');
+        Route::get('/salaries/{salary}', [SalaryController::class, 'show'])->name('salaries.show');
+        Route::post('/salaries/{salary}', [SalaryController::class, 'update'])->name('salaries.update');
+        Route::post('/salaries/{salary}/delete', [SalaryController::class, 'destroy'])->name('salaries.destroy');
 
         Route::get('/salary-schedules', [SalaryScheduleController::class, 'index'])->name('salary-schedules.index');
         Route::post('/salary-schedules', [SalaryScheduleController::class, 'store'])->name('salary-schedules.store');

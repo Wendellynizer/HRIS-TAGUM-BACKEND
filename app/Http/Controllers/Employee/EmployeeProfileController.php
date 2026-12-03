@@ -52,6 +52,14 @@ class EmployeeProfileController extends Controller
                 ]);
             }])
             ->filter($request->only(['search', 'control_no', 'surname', 'firstname']))
+            ->when($request->boolean('is_active'), function ($query) {
+                $today = now()->toDateString();
+
+                $query->whereHas('services', fn($q) => $q
+                    ->whereColumn('FromDate', '<>', 'ToDate')
+                    ->where('FromDate', '<=', $today)
+                    ->where('ToDate', '>=', $today));
+            })
             ->when($request->input('status'), function ($query, $status) {
                 $query->whereHas('latestService', function ($q) use ($status) {
                     $q->where('Status', $status);
@@ -76,14 +84,6 @@ class EmployeeProfileController extends Controller
             });
 
         return response()->json($employeeProfiles);
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        // ! no for now
     }
 
     /**

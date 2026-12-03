@@ -10,7 +10,7 @@ final class PersonalInfoFieldMap
     public const PERSONAL_INFO_MAP = [
         'surname' => 'Surname',
         'firstname' => 'Firstname',
-        'middlename' => 'Middlename',
+        'middlename' => 'MIddlename',
         'sex' => 'Sex',
         'civil_status' => 'CivilStatus',
         'maidenname' => 'MaidenName',

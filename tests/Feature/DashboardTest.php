@@ -105,7 +105,7 @@ test('it accurately identifies employees approaching retirement and aged 65 and 
         'ControlNo' => 'DASH_RET_01',
         'Surname' => 'Retiree',
         'Firstname' => 'Soon',
-        'Middlename' => 'Test',
+        'MIddlename' => 'Test',
         'BirthDate' => $turning65Birth,
         'Sex' => 'MALE',
     ]);
@@ -139,7 +139,7 @@ test('it accurately identifies employees approaching retirement and aged 65 and 
         'ControlNo' => 'DASH_SEN_02',
         'Surname' => 'Elder',
         'Firstname' => 'Senior',
-        'Middlename' => 'Test',
+        'MIddlename' => 'Test',
         'BirthDate' => $seniorBirth,
         'Sex' => 'FEMALE',
     ]);
@@ -194,7 +194,7 @@ test('it tracks casual and job order contracts ending within 2 months', function
         'ControlNo' => 'DASH_CAS_01',
         'Surname' => 'CasualGuy',
         'Firstname' => 'Bob',
-        'Middlename' => 'Test',
+        'MIddlename' => 'Test',
         'BirthDate' => '1990-01-01',
         'Sex' => 'MALE',
     ]);
@@ -228,7 +228,7 @@ test('it tracks casual and job order contracts ending within 2 months', function
         'ControlNo' => 'DASH_JO_02',
         'Surname' => 'JobWorker',
         'Firstname' => 'Alice',
-        'Middlename' => 'Test',
+        'MIddlename' => 'Test',
         'BirthDate' => '1995-05-05',
         'Sex' => 'FEMALE',
     ]);

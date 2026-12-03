@@ -23,7 +23,7 @@ abstract class PlantCode extends Model
                 'xService.*',
                 'xPersonal.Surname',
                 'xPersonal.Firstname',
-                'xPersonal.Middlename',
+                'xPersonal.MIddlename',
             ]);
     }
 

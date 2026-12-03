@@ -50,7 +50,7 @@ beforeEach(function () {
         $table->string('ControlNo')->primary();
         $table->string('Surname');
         $table->string('Firstname');
-        $table->string('Middlename')->nullable();
+        $table->string('MIddlename')->nullable();
     });
 
     Schema::connection('prod_db')->create('libSignatoryBudget', function (Blueprint $table): void {
@@ -84,8 +84,8 @@ beforeEach(function () {
     ]);
 
     DB::connection('prod_db')->table('xPersonal')->insert([
-        ['ControlNo' => 'EMP-01', 'Surname' => 'Dela Cruz', 'Firstname' => 'Juan', 'Middlename' => 'A'],
-        ['ControlNo' => 'EMP-02', 'Surname' => 'Santos', 'Firstname' => 'Maria', 'Middlename' => null],
+        ['ControlNo' => 'EMP-01', 'Surname' => 'Dela Cruz', 'Firstname' => 'Juan', 'MIddlename' => 'A'],
+        ['ControlNo' => 'EMP-02', 'Surname' => 'Santos', 'Firstname' => 'Maria', 'MIddlename' => null],
     ]);
 
     DB::connection('prod_db')->table('yFund')->insert(['Codes' => 'F01', 'Descriptions' => 'GENERAL FUND']);

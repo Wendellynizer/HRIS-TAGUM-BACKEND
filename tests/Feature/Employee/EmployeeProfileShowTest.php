@@ -17,7 +17,7 @@ beforeEach(function () {
         'ControlNo' => 'EMP-SHOW-001',
         'Surname' => 'Dela Cruz',
         'Firstname' => 'Juan',
-        'Middlename' => 'Protacio',
+        'MIddlename' => 'Protacio',
         'Pics' => 'pds-profile-photo/emp_show.jpg',
         'Sex' => 'Male',
         'CivilStatus' => 'Single',

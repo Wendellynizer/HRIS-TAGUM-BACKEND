@@ -204,7 +204,7 @@ class ReportController extends Controller
                 'Name4' => (string) $emp->name4,
                 'surname' => (string) ($emp->Surname ?? ''),
                 'firstname' => (string) ($emp->Firstname ?? ''),
-                'middlename' => (string) ($emp->Middlename ?? ''),
+                'middlename' => (string) ($emp->MIddlename ?? ''),
                 'sex' => (string) ($emp->Sex ?? ''),
                 'civil_status' => (string) ($emp->CivilStatus ?? ''),
                 'birth_date' => $emp->BirthDate ? $emp->BirthDate->format('d/m/Y') : '',

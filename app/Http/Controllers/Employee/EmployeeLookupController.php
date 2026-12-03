@@ -26,7 +26,7 @@ class EmployeeLookupController extends Controller
                 'ControlNo',
                 'Surname',
                 'Firstname',
-                'Middlename',
+                'MIddlename',
                 'BirthDate',
             ])
             ->with('latestService:xService.PMID,xService.ControlNo,xService.FromDate,xService.Designation')
@@ -57,7 +57,7 @@ class EmployeeLookupController extends Controller
                 $q->where('ControlNo', 'like', "%{$term}%")
                     ->orWhere('Surname', 'like', "%{$term}%")
                     ->orWhere('Firstname', 'like', "%{$term}%")
-                    ->orWhere('Middlename', 'like', "%{$term}%");
+                    ->orWhere('MIddlename', 'like', "%{$term}%");
             });
         }
     }

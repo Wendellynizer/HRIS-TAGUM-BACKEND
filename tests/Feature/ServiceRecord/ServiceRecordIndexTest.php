@@ -20,7 +20,7 @@ beforeEach(function () {
         'ControlNo' => 'SR-001',
         'Surname' => 'Dela Cruz',
         'Firstname' => 'Juan',
-        'Middlename' => 'Protacio',
+        'MIddlename' => 'Protacio',
         'Pics' => 'pds-profile-photo/sr1.jpg',
     ]);
 
@@ -28,7 +28,7 @@ beforeEach(function () {
         'ControlNo' => 'SR-002',
         'Surname' => 'Santos',
         'Firstname' => 'Maria',
-        'Middlename' => 'Clara',
+        'MIddlename' => 'Clara',
         'Pics' => null,
     ]);
 
@@ -36,7 +36,7 @@ beforeEach(function () {
         'ControlNo' => 'SR-003',
         'Surname' => 'Aquino',
         'Firstname' => 'Corazon',
-        'Middlename' => 'Sumulong',
+        'MIddlename' => 'Sumulong',
         'Pics' => null,
     ]);
 });

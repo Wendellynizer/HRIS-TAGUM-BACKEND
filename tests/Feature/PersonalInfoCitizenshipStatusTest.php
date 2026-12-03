@@ -44,7 +44,7 @@ test('PersonalInfoResource normalizes citizenship_status correctly in resource r
     $personalInfo->ControlNo = '000001';
     $personalInfo->Surname = 'Dela Cruz';
     $personalInfo->Firstname = 'Juan';
-    $personalInfo->Middlename = 'Santos';
+    $personalInfo->MIddlename = 'Santos';
     $personalInfo->Sex = 'MALE';
     $personalInfo->CivilStatus = 'SINGLE';
     $personalInfo->Citizenship = 'FILIPINO';

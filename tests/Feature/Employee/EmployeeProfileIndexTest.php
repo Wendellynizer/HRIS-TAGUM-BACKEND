@@ -11,7 +11,7 @@ beforeEach(function () {
         'ControlNo' => 'EMP-001',
         'Surname' => 'Dela Cruz',
         'Firstname' => 'Juan',
-        'Middlename' => 'Protacio',
+        'MIddlename' => 'Protacio',
         'Pics' => 'pds-profile-photo/emp1.jpg',
     ]);
 
@@ -19,7 +19,7 @@ beforeEach(function () {
         'ControlNo' => 'EMP-002',
         'Surname' => 'Santos',
         'Firstname' => 'Maria',
-        'Middlename' => 'Clara',
+        'MIddlename' => 'Clara',
         'Pics' => null,
     ]);
 
@@ -27,7 +27,7 @@ beforeEach(function () {
         'ControlNo' => 'EMP-003',
         'Surname' => 'Aquino',
         'Firstname' => 'Corazon',
-        'Middlename' => 'Sumulong',
+        'MIddlename' => 'Sumulong',
         'Pics' => null,
     ]);
 });

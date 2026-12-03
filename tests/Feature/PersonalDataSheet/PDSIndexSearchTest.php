@@ -21,21 +21,21 @@ beforeEach(function () {
         'ControlNo' => 'CTRL-001',
         'Surname' => 'Dela Cruz',
         'Firstname' => 'Juan',
-        'Middlename' => 'Protacio',
+        'MIddlename' => 'Protacio',
     ]);
 
     $this->person2 = PersonalInfo::factory()->create([
         'ControlNo' => 'CTRL-002',
         'Surname' => 'Santos',
         'Firstname' => 'Maria',
-        'Middlename' => 'Clara',
+        'MIddlename' => 'Clara',
     ]);
 
     $this->person3 = PersonalInfo::factory()->create([
         'ControlNo' => 'CTRL-003',
         'Surname' => 'Aquino',
         'Firstname' => 'Corazon',
-        'Middlename' => 'Sumulong',
+        'MIddlename' => 'Sumulong',
     ]);
 });
 

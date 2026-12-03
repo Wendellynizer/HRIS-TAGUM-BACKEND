@@ -33,7 +33,7 @@ beforeEach(function () {
         $table->string('ControlNo')->primary();
         $table->string('Surname');
         $table->string('Firstname');
-        $table->string('Middlename')->nullable();
+        $table->string('MIddlename')->nullable();
     });
 
     Schema::connection('prod_db')->create('libSignatoryBudget', function (Blueprint $table): void {
@@ -69,8 +69,8 @@ beforeEach(function () {
     }
 
     DB::connection('prod_db')->table('xPersonal')->insert([
-        ['ControlNo' => 'A', 'Surname' => 'Zulu', 'Firstname' => 'Zoe', 'Middlename' => 'Rose'],
-        ['ControlNo' => 'B', 'Surname' => 'Alpha', 'Firstname' => 'Amy', 'Middlename' => null],
+        ['ControlNo' => 'A', 'Surname' => 'Zulu', 'Firstname' => 'Zoe', 'MIddlename' => 'Rose'],
+        ['ControlNo' => 'B', 'Surname' => 'Alpha', 'Firstname' => 'Amy', 'MIddlename' => null],
     ]);
 
     $serviceId = 0;

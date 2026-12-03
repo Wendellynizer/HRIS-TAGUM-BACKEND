@@ -40,7 +40,7 @@ class PDSController extends Controller
                 'ControlNo as control_no',
                 'Surname as surname',
                 'Firstname as firstname',
-                'Middlename as middlename',
+                'MIddlename as middlename',
                 'Pics as profile_picture',
             ])
             ->with(['latestService' => function ($query) {

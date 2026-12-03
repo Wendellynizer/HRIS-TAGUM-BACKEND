@@ -24,7 +24,7 @@ class PersonalInfo extends Model
         'ControlNo',
         'Surname',
         'Firstname',
-        'Middlename',
+        'MIddlename',
         'Sex',
         'CivilStatus',
         'MaidenName',
@@ -118,7 +118,7 @@ class PersonalInfo extends Model
     {
         $surname = trim((string) ($this->Surname ?? ''));
         $firstname = trim((string) ($this->Firstname ?? ''));
-        $middlename = trim((string) ($this->Middlename ?? ''));
+        $middlename = trim((string) ($this->MIddlename ?? ''));
 
         $lastFirst = trim("{$surname}, {$firstname}", " ,\t\n\r\0\x0B");
 
@@ -129,7 +129,7 @@ class PersonalInfo extends Model
     {
         $surname = trim((string) ($this->Surname ?? ''));
         $firstname = trim((string) ($this->Firstname ?? ''));
-        $middlename = trim((string) ($this->Middlename ?? ''));
+        $middlename = trim((string) ($this->MIddlename ?? ''));
 
         $firstMiddle = $middlename !== '' ? "{$firstname} {$middlename}" : $firstname;
 
@@ -140,7 +140,7 @@ class PersonalInfo extends Model
     {
         $surname = trim((string) ($this->Surname ?? ''));
         $firstname = trim((string) ($this->Firstname ?? ''));
-        $middlename = trim((string) ($this->Middlename ?? ''));
+        $middlename = trim((string) ($this->MIddlename ?? ''));
 
         $lastFirst = trim("{$surname}, {$firstname}", " ,\t\n\r\0\x0B");
         $mi = $middlename !== '' ? ' ' . mb_substr($middlename, 0, 1) . '.' : '';
@@ -152,7 +152,7 @@ class PersonalInfo extends Model
     {
         $surname = trim((string) ($this->Surname ?? ''));
         $firstname = trim((string) ($this->Firstname ?? ''));
-        $middlename = trim((string) ($this->Middlename ?? ''));
+        $middlename = trim((string) ($this->MIddlename ?? ''));
 
         $mi = $middlename !== '' ? ' ' . mb_substr($middlename, 0, 1) . '.' : '';
 
@@ -266,7 +266,7 @@ class PersonalInfo extends Model
                     $t->where('ControlNo', 'like', "{$term}%")
                         ->orWhere('Surname', 'like', "{$term}%")
                         ->orWhere('Firstname', 'like', "{$term}%")
-                        ->orWhere('Middlename', 'like', "{$term}%");
+                        ->orWhere('MIddlename', 'like', "{$term}%");
                 });
             }
         });

@@ -15,12 +15,12 @@ class CasualPlantCodeResource extends BasePlantCodeResource
                 ->map(fn($service) => [
                     'id' => $service->PMID,
                     'control_no' => $service->ControlNo,
-                    'fullname1' => "{$service->Surname}, {$service->Firstname} {$service->Middlename}",
+                    'fullname1' => "{$service->Surname}, {$service->Firstname} {$service->MIddlename}",
                     'designation' => $service->Designation,
 
                     'lastname' => $service->Surname,
                     'firstname' => $service->Firstname,
-                    'middlename' => $service->Middlename,
+                    'middlename' => $service->MIddlename,
                     'salary_grade' => $service->Grades,
                     'daily_wage' => $service->RateDay,
                     'period_from' => $service->FromDate?->format('d F Y'),

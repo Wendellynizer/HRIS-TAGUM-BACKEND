@@ -45,7 +45,7 @@ class PersonalInfoFactory extends Factory
             // xPersonal
             'Surname' => $familyLastName,
             'Firstname' => $this->faker->firstName(),
-            'Middlename' => $this->faker->lastName(),
+            'MIddlename' => $this->faker->lastName(),
             'Sex' => $gender,
             'CivilStatus' => $this->faker->randomElement(CivilStatus::cases())->value,
             'MaidenName' => $this->faker->optional()->lastName(),

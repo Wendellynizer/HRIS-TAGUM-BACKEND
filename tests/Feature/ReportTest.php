@@ -69,7 +69,7 @@ test('it formats name1 through name4 according to vwActive specifications', func
     $emp = new PersonalInfo([
         'Surname' => 'Lynch',
         'Firstname' => 'Audra',
-        'Middlename' => 'Graham',
+        'MIddlename' => 'Graham',
     ]);
 
     expect($emp->name1)->toBe('Lynch, Audra Graham')
@@ -80,7 +80,7 @@ test('it formats name1 through name4 according to vwActive specifications', func
     $emp2 = new PersonalInfo([
         'Surname' => 'Bogan',
         'Firstname' => 'Catalina',
-        'Middlename' => 'Howe',
+        'MIddlename' => 'Howe',
     ]);
 
     expect($emp2->name1)->toBe('Bogan, Catalina Howe')
@@ -91,7 +91,7 @@ test('it formats name1 through name4 according to vwActive specifications', func
     $empNoMiddle = new PersonalInfo([
         'Surname' => 'Doe',
         'Firstname' => 'John',
-        'Middlename' => null,
+        'MIddlename' => null,
     ]);
 
     expect($empNoMiddle->name1)->toBe('Doe, John')

@@ -41,7 +41,7 @@ class ServiceController extends Controller
                 'ControlNo as control_no',
                 'Surname as surname',
                 'Firstname as firstname',
-                'Middlename as middlename',
+                'MIddlename as middlename',
                 'Pics as profile_picture',
             ])
             ->with(['latestService' => function ($query) {
@@ -89,7 +89,7 @@ class ServiceController extends Controller
                 'control_no' => $employee->ControlNo,
                 'surname' => $employee->Surname,
                 'firstname' => $employee->Firstname,
-                'middlename' => $employee->Middlename,
+                'middlename' => $employee->MIddlename,
                 'maidenname' => $employee->MaidenName,
                 'birthdate' => $employee->BirthDate?->format('Y-m-d'),
                 'birth_place' => $employee->BirthPlace,

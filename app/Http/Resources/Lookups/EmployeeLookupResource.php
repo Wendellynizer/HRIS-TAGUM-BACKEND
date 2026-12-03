@@ -18,7 +18,7 @@ class EmployeeLookupResource extends JsonResource
             'control_no' => $this->ControlNo,
             'surname' => $this->Surname,
             'firstname' => $this->Firstname,
-            'middlename' => $this->Middlename,
+            'middlename' => $this->MIddlename,
             'fullname' => $this->Name3,
             'name1' => $this->Name1,
             'name2' => $this->Name2,

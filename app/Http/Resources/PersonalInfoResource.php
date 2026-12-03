@@ -20,7 +20,7 @@ class PersonalInfoResource extends JsonResource
             'control_no' => $this->ControlNo,
             'surname' => $this->Surname,
             'firstname' => $this->Firstname,
-            'middlename' => $this->Middlename,
+            'middlename' => $this->MIddlename,
             'sex' => $this->Sex,
             'civil_status' => $this->CivilStatus,
             'maidenname' => $this->MaidenName,
@@ -75,7 +75,7 @@ class PersonalInfoResource extends JsonResource
             // xPersonalAddt
             'personal_addt' => $this->whenLoaded(
                 'personalInfoAdditional',
-                fn () => $this->personalInfoAdditional
+                fn() => $this->personalInfoAdditional
                     ? [
                         'email_add' => $this->personalInfoAdditional->EmailAdd,
                         'mobile_no' => $this->personalInfoAdditional->CellphoneNo,
@@ -125,7 +125,7 @@ class PersonalInfoResource extends JsonResource
             // xChildren
             'children' => $this->whenLoaded(
                 'children',
-                fn () => $this->children->map(fn ($child) => [
+                fn() => $this->children->map(fn($child) => [
                     'id' => $child->PMID,
                     'child_name' => $child->ChildName,
                     'birthdate' => $child->BirthDate,
@@ -135,7 +135,7 @@ class PersonalInfoResource extends JsonResource
             // xEducation
             'education' => $this->whenLoaded(
                 'educations',
-                fn () => $this->educations->map(fn ($education) => [
+                fn() => $this->educations->map(fn($education) => [
                     'id' => $education->PMID,
                     'education' => $education->Education,
                     'school' => $education->School,
@@ -153,7 +153,7 @@ class PersonalInfoResource extends JsonResource
             // xCivilService
             'civil_service' => $this->whenLoaded(
                 'civilServices',
-                fn () => $this->civilServices->map(fn ($item) => [
+                fn() => $this->civilServices->map(fn($item) => [
                     'id' => $item->PMID,
                     'code' => $item->Codes,
                     'service' => $item->CivilServe,
@@ -168,7 +168,7 @@ class PersonalInfoResource extends JsonResource
             // xExperience
             'experience' => $this->whenLoaded(
                 'workExperiences',
-                fn () => $this->workExperiences->map(fn ($item) => [
+                fn() => $this->workExperiences->map(fn($item) => [
                     'id' => $item->ID,
                     'date_from' => $item->WFrom,
                     'date_to' => ($item->WFrom && $item->WTo && now()->between($item->WFrom, $item->WTo)) ? 'PRESENT' : $item->WTo,
@@ -184,7 +184,7 @@ class PersonalInfoResource extends JsonResource
             // xNGO
             'ngo' => $this->whenLoaded(
                 'ngos',
-                fn () => $this->ngos->map(fn ($item) => [
+                fn() => $this->ngos->map(fn($item) => [
                     'id' => $item->ID,
                     'org_name' => $item->OrgName,
                     'date_from' => $item->DateFrom,
@@ -197,7 +197,7 @@ class PersonalInfoResource extends JsonResource
             // xNonAcademic
             'non_academic' => $this->whenLoaded(
                 'nonAcademics',
-                fn () => $this->nonAcademics->map(fn ($item) => [
+                fn() => $this->nonAcademics->map(fn($item) => [
                     'id' => $item->ID,
                     'non_academic_name' => $item->NonAcademic,
                 ])->values()
@@ -206,7 +206,7 @@ class PersonalInfoResource extends JsonResource
             // xOrganization
             'organization' => $this->whenLoaded(
                 'organizations',
-                fn () => $this->organizations->map(fn ($item) => [
+                fn() => $this->organizations->map(fn($item) => [
                     'id' => $item->ID,
                     'org_name' => $item->Organization,
                 ])->values()
@@ -215,7 +215,7 @@ class PersonalInfoResource extends JsonResource
             // xReference
             'references' => $this->whenLoaded(
                 'references',
-                fn () => $this->references->map(fn ($item) => [
+                fn() => $this->references->map(fn($item) => [
                     'id' => $item->PMID,
                     'name' => $item->Names,
                     'address' => $item->Address,
@@ -226,7 +226,7 @@ class PersonalInfoResource extends JsonResource
             // xSkills
             'skills_list' => $this->whenLoaded(
                 'skills',
-                fn () => $this->skills->map(fn ($item) => [
+                fn() => $this->skills->map(fn($item) => [
                     'id' => $item->ID,
                     'skill_name' => $item->Skills,
                 ])->values()
@@ -235,7 +235,7 @@ class PersonalInfoResource extends JsonResource
             // xTrainings
             'trainings' => $this->whenLoaded(
                 'trainings',
-                fn () => $this->trainings->map(fn ($item) => [
+                fn() => $this->trainings->map(fn($item) => [
                     'id' => $item->PMID,
                     'training_name' => $item->Training,
                     'dates' => $item->Dates,
@@ -250,7 +250,7 @@ class PersonalInfoResource extends JsonResource
             // xPWD
             'pwd' => $this->whenLoaded(
                 'pwd',
-                fn () => $this->pwd
+                fn() => $this->pwd
                     ? [
                         'id' => $this->pwd->ID,
                         'chronic' => $this->pwd->chronic,

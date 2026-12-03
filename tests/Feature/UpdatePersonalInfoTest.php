@@ -80,13 +80,13 @@ test('it updates single scalar field while leaving others unchanged', function (
 
     expect($updated->Surname)->toBe('Reyes');
     expect($updated->Firstname)->toBe('Juan');
-    expect($updated->Middlename)->toBe('Santos');
+    expect($updated->MIddlename)->toBe('Santos');
 
     $this->assertDatabaseHas('xPersonal', [
         'ControlNo' => $person->ControlNo,
         'Surname' => 'Reyes',
         'Firstname' => 'Juan',
-        'Middlename' => 'Santos',
+        'MIddlename' => 'Santos',
     ]);
 });
 
@@ -146,14 +146,14 @@ test('it overwrites nullable scalar fields with null when null is explicitly pas
     ]);
 
     expect($updated->Surname)->toBe('NewSurname');
-    expect($updated->Middlename)->toBeNull();
+    expect($updated->MIddlename)->toBeNull();
     expect($updated->Religion)->toBeNull();
     expect($updated->BloodType)->toBeNull();
 
     $this->assertDatabaseHas('xPersonal', [
         'ControlNo' => $person->ControlNo,
         'Surname' => 'NewSurname',
-        'Middlename' => null,
+        'MIddlename' => null,
         'Religion' => null,
         'BloodType' => null,
     ]);

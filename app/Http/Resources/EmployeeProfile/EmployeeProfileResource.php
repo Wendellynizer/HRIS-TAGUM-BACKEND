@@ -16,7 +16,7 @@ class EmployeeProfileResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $fullname = $this->formatFullName($this->Firstname, $this->Middlename, $this->Surname);
+        $fullname = $this->formatFullName($this->Firstname, $this->MIddlename, $this->Surname);
 
         $fatherFullname = $this->formatFullName(
             $this->personalInfoAdditional?->FatherFirstname,

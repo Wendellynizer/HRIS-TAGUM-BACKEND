@@ -23,7 +23,7 @@ beforeEach(function () {
         $table->string('ControlNo', 10)->nullable();
         $table->string('Surname')->nullable();
         $table->string('Firstname')->nullable();
-        $table->string('Middlename')->nullable();
+        $table->string('MIddlename')->nullable();
     });
 
     Schema::create('tblERMSAdmin', function (Blueprint $table) {
@@ -67,13 +67,13 @@ test('history paginates PDSUpdateHistory records with pds update data and status
             'ControlNo' => '016200',
             'Surname' => 'Admin',
             'Firstname' => 'User',
-            'Middlename' => null,
+            'MIddlename' => null,
         ],
         [
             'ControlNo' => '000123',
             'Surname' => 'Doe',
             'Firstname' => 'Jane',
-            'Middlename' => 'M',
+            'MIddlename' => 'M',
         ],
     ]);
 
@@ -164,25 +164,25 @@ test('getUpdatedEmployees paginates employees whose PDS updates were approved or
             'ControlNo' => '000123',
             'Surname' => 'Doe',
             'Firstname' => 'Jane',
-            'Middlename' => 'M',
+            'MIddlename' => 'M',
         ],
         [
             'ControlNo' => '000321',
             'Surname' => 'Roe',
             'Firstname' => 'Alex',
-            'Middlename' => null,
+            'MIddlename' => null,
         ],
         [
             'ControlNo' => '000456',
             'Surname' => 'Smith',
             'Firstname' => 'John',
-            'Middlename' => null,
+            'MIddlename' => null,
         ],
         [
             'ControlNo' => '000789',
             'Surname' => 'Pending',
             'Firstname' => 'Pat',
-            'Middlename' => null,
+            'MIddlename' => null,
         ],
     ]);
 
@@ -324,7 +324,7 @@ test('getUpdatedEmployees defaults to 016200 when no user is authenticated', fun
         'ControlNo' => '000123',
         'Surname' => 'Doe',
         'Firstname' => 'Jane',
-        'Middlename' => 'M',
+        'MIddlename' => 'M',
     ]);
 
     $acceptedPersonal = PersonalInfoUpdate::create([

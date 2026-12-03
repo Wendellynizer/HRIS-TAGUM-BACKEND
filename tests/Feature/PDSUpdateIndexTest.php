@@ -16,7 +16,7 @@ test('index returns days from earliest pending request date up to now', function
             'ControlNo' => 'IDX-001',
             'Surname' => 'Doe',
             'Firstname' => 'Jane',
-            'Middlename' => 'A',
+            'MIddlename' => 'A',
         ]);
 
         // Accepted record with earlier date should be ignored
@@ -77,7 +77,7 @@ test('index returns zero days when earliest pending request date is today', func
             'ControlNo' => 'IDX-002',
             'Surname' => 'Roe',
             'Firstname' => 'John',
-            'Middlename' => '',
+            'MIddlename' => '',
         ]);
 
         PersonalInfoUpdate::create([

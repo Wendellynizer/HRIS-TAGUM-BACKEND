@@ -110,7 +110,7 @@ class PDSUpdateController extends Controller
 
                 return [
                     'control_no' => $employee->ControlNo,
-                    'fullname' => trim("{$employee->Surname}, {$employee->Firstname} {$employee->Middlename}"),
+                    'fullname' => trim("{$employee->Surname}, {$employee->Firstname} {$employee->MIddlename}"),
                     'designation' => $employee->latestService?->Designation,
                     'status' => $employee->latestService?->Status,
                     'aging_in_days' => $earliestDate !== null
@@ -233,7 +233,7 @@ class PDSUpdateController extends Controller
 
         $employees = $employeeControlNos->isNotEmpty()
             ? PersonalInfo::whereIn('ControlNo', $employeeControlNos)
-            ->get(['ControlNo', 'Surname', 'Firstname', 'Middlename'])
+            ->get(['ControlNo', 'Surname', 'Firstname', 'MIddlename'])
             ->keyBy('ControlNo')
             : collect();
 
@@ -310,7 +310,7 @@ class PDSUpdateController extends Controller
                 'xPersonal.ControlNo',
                 'xPersonal.Surname',
                 'xPersonal.Firstname',
-                'xPersonal.Middlename',
+                'xPersonal.MIddlename',
                 'ue.latest_action_date',
                 'ue.latest_id',
                 'ue.total_updates',

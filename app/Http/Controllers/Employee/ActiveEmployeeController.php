@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Employee;
 use App\Enums\PlantCodeType;
 use App\Http\Controllers\Controller;
 use App\Models\ActiveEmployee;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -32,15 +33,36 @@ class ActiveEmployeeController extends Controller
     {
         $validated = $request->validate([
             'status' => ['nullable', Rule::enum(PlantCodeType::class)],
+            'search' => ['nullable', 'string', 'max:100'],
         ]);
 
         $status = $validated['status'] ?? null;
+        $search = trim((string) ($validated['search'] ?? ''));
 
         $activeEmployees = ActiveEmployee::query()
-            ->when($status, fn($query) => $query->where('Status', $status))
+            ->select([
+                'ControlNo',
+                'Surname',
+                'Firstname',
+                'Middlename',
+                'Name1',
+                'Name2',
+                'Name3',
+                'Name4',
+                'Designation',
+                'BirthDate',
+            ])
+            ->when($status, fn(Builder $query) => $query->where('Status', $status))
+            ->when($search !== '', fn(Builder $query) => $query->where(fn(Builder $q) => $q
+                ->where('ControlNo', 'like', "%{$search}%")
+                ->orWhere('Name1', 'like', "%{$search}%")))
+            ->orderBy('Surname')
+            ->limit(10)
             ->get();
 
         return response()->json($activeEmployees->map(function ($employee) {
+            $age = $employee->BirthDate?->age;
+
             return [
                 'control_no' => $employee->ControlNo,
                 'surname' => $employee->Surname,
@@ -51,11 +73,8 @@ class ActiveEmployeeController extends Controller
                 'name2' => $employee->Name2,
                 'name3' => $employee->Name3,
                 'name4' => $employee->Name4,
-                'Name1' => $employee->Name1,
-                'Name2' => $employee->Name2,
-                'Name3' => $employee->Name3,
-                'Name4' => $employee->Name4,
                 'designation' => $employee->Designation,
+                'age' => $age,
             ];
         }));
     }

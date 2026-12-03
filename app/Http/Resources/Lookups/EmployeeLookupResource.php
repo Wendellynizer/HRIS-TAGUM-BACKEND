@@ -12,6 +12,8 @@ class EmployeeLookupResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $age = $this->BirthDate?->age;
+
         return [
             'control_no' => $this->ControlNo,
             'surname' => $this->Surname,
@@ -23,6 +25,7 @@ class EmployeeLookupResource extends JsonResource
             'name3' => $this->Name3,
             'name4' => $this->Name4,
             'designation' => $this->latestService?->Designation,
+            'age' => $age !== null && $age >= 65 ? $age : null,
         ];
     }
 }

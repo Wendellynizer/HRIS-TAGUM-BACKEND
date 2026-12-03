@@ -19,8 +19,12 @@ class DashboardController extends Controller
     public function __invoke(Request $request): JsonResponse
     {
         $asOfDate = $request->query('as_of_date') ?? $request->query('date');
+        $perPage = $request->query('per_page');
 
-        $data = $this->dashboardService->getDashboardData($asOfDate !== null ? (string) $asOfDate : null);
+        $data = $this->dashboardService->getDashboardData(
+            $asOfDate !== null ? (string) $asOfDate : null,
+            $perPage !== null ? max(1, min(100, (int) $perPage)) : null,
+        );
 
         return response()->json([
             'success' => true,

@@ -118,7 +118,6 @@ class ReportController extends Controller
         $mode = $request->input('mode', 'preview'); // 'preview' (capped at 50) or 'export' (full matching)
 
         $query = PersonalInfo::query()
-            ->with(['latestService', 'personalInfoAdditional'])
             ->when($request->filled('search'), function (Builder $q) use ($request) {
                 $q->search($request->input('search'));
             })
@@ -183,6 +182,11 @@ class ReportController extends Controller
         } else {
             $records = $query->get();
         }
+
+        // SQL Server limits prepared statements to 2100 bound parameters per query.
+        $records->chunk(1000)->each(function ($chunk): void {
+            $chunk->load(['latestService', 'personalInfoAdditional']);
+        });
 
         $rows = $records->values()->map(function (PersonalInfo $emp, int $index) {
             $latest = $emp->latestService;

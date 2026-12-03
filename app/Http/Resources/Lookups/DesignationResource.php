@@ -20,6 +20,10 @@ class DesignationResource extends JsonResource
             'description' => $this->Descriptions,
             'status' => $this->Status,
             'grade' => $this->Grade,
+            'monthly_salary' => $this->when(
+                array_key_exists('monthly_salary', $this->resource->getAttributes()),
+                fn () => $this->monthly_salary
+            ),
         ];
     }
 }

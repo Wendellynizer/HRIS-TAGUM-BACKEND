@@ -8,7 +8,10 @@ use App\Http\Requests\Libraries\Designations\UpdateDesignationRequest;
 use App\Http\Requests\PaginationRequest;
 use App\Http\Resources\Lookups\DesignationResource;
 use App\Models\Designation;
+use App\Models\Salary;
+use App\Models\SalarySchedule;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Collection;
 
 class DesignationController extends Controller
 {
@@ -25,8 +28,11 @@ class DesignationController extends Controller
                 'grade' => 'Grade',
                 'id' => 'PMID',
             ], 'Descriptions')
-            ->apiPaginate($request)
-            ->through(fn (Designation $item) => DesignationResource::make($item));
+            ->apiPaginate($request);
+
+        $this->attachMonthlySalaries($designations->getCollection());
+
+        $designations->through(fn(Designation $item) => DesignationResource::make($item));
 
         return response()->json($designations);
     }
@@ -83,5 +89,49 @@ class DesignationController extends Controller
         $designation->delete();
 
         return response()->noContent();
+    }
+
+    private function attachMonthlySalaries(Collection $designations): void
+    {
+        $statuses = $designations->map(fn(Designation $item) => strtoupper(trim((string) $item->Status)));
+
+        $casualSalaries = $statuses->contains('CASUAL') ? $this->casualSalaryMap() : collect();
+        $salaryRates = $statuses->intersect(['CONTRACTUAL', 'HONORARIUM'])->isNotEmpty()
+            ? $this->salaryRateMap()
+            : collect();
+
+        foreach ($designations as $designation) {
+            $status = strtoupper(trim((string) $designation->Status));
+            $grade = strtoupper(trim((string) $designation->Grade));
+
+            $monthlySalary = match ($status) {
+                'CASUAL' => $casualSalaries->get($grade, 0),
+                'CONTRACTUAL', 'HONORARIUM' => $salaryRates->get($grade, 0),
+                default => 0,
+            };
+
+            $designation->setAttribute('monthly_salary', $monthlySalary);
+        }
+    }
+
+    private function casualSalaryMap(): Collection
+    {
+        return SalarySchedule::query()
+            ->where('Status', 'CASUAL')
+            ->where('Steps', 1)
+            ->orderBy('EffectivityDate')
+            ->orderBy('Tranche')
+            ->orderBy('ID')
+            ->pluck('Salary', 'Grade')
+            ->mapWithKeys(fn($salary, $grade) => [strtoupper(trim((string) $grade)) => (float) $salary]);
+    }
+
+    private function salaryRateMap(): Collection
+    {
+        return Salary::query()
+            ->orderByDesc('Step')
+            ->orderBy('PMID')
+            ->pluck('Rate', 'Grade')
+            ->mapWithKeys(fn($rate, $grade) => [strtoupper(trim((string) $grade)) => (float) $rate]);
     }
 }

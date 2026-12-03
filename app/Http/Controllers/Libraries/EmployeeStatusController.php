@@ -12,12 +12,18 @@ use Illuminate\Http\JsonResponse;
 
 class EmployeeStatusController extends Controller
 {
+
+    const EXCLUDED_STATUS = [
+        'JOB ORDER',
+    ];
+
     /**
      * employee-statuses.index
      */
     public function index(PaginationRequest $request): JsonResponse
     {
         $statuses = EmployeeStatus::query()
+            ->whereNotIn('Descriptions', self::EXCLUDED_STATUS)
             ->apiSort($request, [
                 'code' => 'Codes',
                 'codes' => 'Codes',
@@ -27,7 +33,7 @@ class EmployeeStatusController extends Controller
                 'pmid' => 'PMID',
             ], 'description')
             ->apiPaginate($request)
-            ->through(fn (EmployeeStatus $item) => EmployeeStatusResource::make($item));
+            ->through(fn(EmployeeStatus $item) => EmployeeStatusResource::make($item));
 
         return response()->json($statuses);
     }

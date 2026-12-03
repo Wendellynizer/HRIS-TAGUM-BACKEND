@@ -36,6 +36,6 @@
         <env name="DB_CONNECTION" value="sqlsrv"/>
         <env name="DB_HOST" value="DESKTOP-719G1OU\SQLEXPRESS"/>
         <env name="DB_PORT" value="1433"/>
-        <env name="DB_DATABASE" value="pmis2003_local"/>
+        <env name="DB_DATABASE" value="pmis2027-local"/>
     </php>
 </phpunit>

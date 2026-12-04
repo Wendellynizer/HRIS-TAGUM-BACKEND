@@ -61,3 +61,103 @@ test('increase step creates new service and closes previous service with step in
         ->and($previousService->SepCause)->toBe('STEP INCREMENT');
 });
 
+test('index accepts m-Y filter_date and rejects Y-m-d format', function () {
+    $this->getJson('/api/nosi?filter_date=12-2026')->assertOk();
+
+    $this->getJson('/api/nosi?filter_date=2026-12-04')
+        ->assertStatus(422)
+        ->assertJsonValidationErrors(['filter_date']);
+});
+
+test('increase step allows increment when employee reaches 3 years within the effectivity month', function () {
+    $employee = ActiveEmployee::with('latestService')
+        ->whereIn('Status', \App\Services\StepIncrementNoticeService::ELIGIBLE_STATUS)
+        ->where('Steps', '<', 8)
+        ->whereHas('latestService')
+        ->firstOrFail();
+
+    $controlNo = $employee->ControlNo;
+    $previousService = $employee->latestService;
+    $newStep = (int) $previousService->Steps + 1;
+
+    Service::where('ControlNo', $controlNo)
+        ->where('PMID', '!=', $previousService->PMID)
+        ->delete();
+
+    $previousService->update([
+        'FromDate' => '2023-12-20',
+        'ToDate' => '2027-12-01',
+        'SepCause' => '',
+    ]);
+
+    $response = $this->postJson("/api/nosi/increase-step/{$controlNo}", [
+        'new_step' => $newStep,
+        'previous_date' => '2026-12-03',
+        'effectivity_date' => '2026-12-04',
+    ]);
+
+    $response->assertOk()
+        ->assertJson([
+            'message' => 'Step increment processed successfully.',
+        ]);
+});
+
+test('increase step rejects increment when employee does not reach 3 years within the effectivity month', function () {
+    $employee = ActiveEmployee::with('latestService')
+        ->whereIn('Status', \App\Services\StepIncrementNoticeService::ELIGIBLE_STATUS)
+        ->where('Steps', '<', 8)
+        ->whereHas('latestService')
+        ->firstOrFail();
+
+    $controlNo = $employee->ControlNo;
+    $previousService = $employee->latestService;
+    $newStep = (int) $previousService->Steps + 1;
+
+    Service::where('ControlNo', $controlNo)
+        ->where('PMID', '!=', $previousService->PMID)
+        ->delete();
+
+    $previousService->update([
+        'FromDate' => '2024-01-15',
+        'ToDate' => '2027-12-01',
+        'SepCause' => '',
+    ]);
+
+    $response = $this->postJson("/api/nosi/increase-step/{$controlNo}", [
+        'new_step' => $newStep,
+        'previous_date' => '2026-12-03',
+        'effectivity_date' => '2026-12-04',
+    ]);
+
+    $response->assertStatus(422)
+        ->assertJson([
+            'message' => 'This employee is not eligible for a step increment.',
+        ]);
+});
+
+test('increase step rejects increment when employee is already at step 8', function () {
+    $employee = ActiveEmployee::with('latestService')
+        ->whereIn('Status', \App\Services\StepIncrementNoticeService::ELIGIBLE_STATUS)
+        ->whereHas('latestService')
+        ->firstOrFail();
+
+    $controlNo = $employee->ControlNo;
+    $previousService = $employee->latestService;
+
+    $previousService->update([
+        'Steps' => '8',
+    ]);
+
+    $response = $this->postJson("/api/nosi/increase-step/{$controlNo}", [
+        'new_step' => 8,
+        'previous_date' => '2026-12-03',
+        'effectivity_date' => '2026-12-04',
+    ]);
+
+    $response->assertStatus(422)
+        ->assertJson([
+            'message' => 'This employee is already at step 8.',
+        ]);
+});
+
+

@@ -26,7 +26,7 @@ class StepIncrementNoticeController extends Controller
     public function index(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'filter_date' => ['nullable', 'date_format:m-Y,Y-m-d'],
+            'filter_date' => ['nullable', 'date_format:m-Y'],
         ]);
 
         $results = $this->stepIncrementNoticeService->getEligibleEmployees(
@@ -71,8 +71,9 @@ class StepIncrementNoticeController extends Controller
             'salary_grade' => $employee->Grades,
             'step' => $employee->Steps,
             'status' => $employee->Status,
+            'current_salary' => (float) $employee->RateMon,
             'next_step' => $nextStep,
-            'next_step_salary' => $nextStepSalary !== null ? (float) $nextStepSalary : null,
+            'next_step_salary' => $nextStepSalary,
         ]);
     }
 
@@ -98,12 +99,17 @@ class StepIncrementNoticeController extends Controller
             ], 422);
         }
 
-        // TODO: Check eligibility of the employee
-
-        // TODO: Prevent step increment if Step is 8 
-        if ($previousService->Step === 8) {
+        if ((int) $previousService->Steps >= 8) {
             return response()->json([
                 'message' => 'This employee is already at step 8.',
+            ], 422);
+        }
+
+        $effectivityMonth = Carbon::parse($validated['effectivity_date'])->format('m-Y');
+
+        if (! $this->stepIncrementNoticeService->isEmployeeEligible($controlNo, $effectivityMonth)) {
+            return response()->json([
+                'message' => 'This employee is not eligible for a step increment.',
             ], 422);
         }
 

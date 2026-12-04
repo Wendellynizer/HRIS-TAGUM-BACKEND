@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Employee;
 
+use App\Constants\Constants;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Lookups\EmployeeLookupResource;
 use App\Models\PersonalInfo;
@@ -18,7 +19,7 @@ class EmployeeLookupController extends Controller
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
 
-        $perPage = (int) ($validated['per_page'] ?? 20);
+        $perPage = (int) ($validated['per_page'] ?? Constants::RECORDS_PER_PAGE);
         $search = trim((string) ($validated['search'] ?? ''));
 
         $employees = PersonalInfo::query()
@@ -34,7 +35,7 @@ class EmployeeLookupController extends Controller
             ->orderBy('Surname')
             ->orderBy('Firstname')
             ->orderBy('ControlNo')
-            ->simplePaginate($perPage);
+            ->cursorPaginate($perPage);
 
         return EmployeeLookupResource::collection($employees);
     }

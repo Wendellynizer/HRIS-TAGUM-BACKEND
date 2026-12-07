@@ -29,6 +29,11 @@ class ActiveEmployee extends Model
         ];
     }
 
+    public static function totalActiveEmployeeCount()
+    {
+        return self::count();
+    }
+
     public function getName1Attribute(): ?string
     {
         return $this->attributes['Name1'] ?? null;

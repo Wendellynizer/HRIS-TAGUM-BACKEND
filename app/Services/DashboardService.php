@@ -2,8 +2,11 @@
 
 namespace App\Services;
 
+use App\Enums\DailyTimeRecordType;
 use App\Models\ActiveEmployee;
 use App\Models\Announcement;
+use App\Models\AttendanceRawLog;
+use App\Models\DailyTimeRecord;
 use App\Models\Service;
 use Carbon\Carbon;
 use Illuminate\Pagination\CursorPaginator;
@@ -32,9 +35,11 @@ class DashboardService
         $approachingRetirement = $this->getApproachingRetirement($refDate, $listLimit);
         $seniorEmployees = $this->getSeniorEmployees($refDate, $listLimit);
         $announcements = $this->getRecentAnnouncements(self::LIST_LIMIT);
+        $dtrToday = $this->getDailyWorkforce($refDate);
 
         return [
             'as_of_date' => $refDate->toDateString(),
+            'dtr_today' => $dtrToday,
             'total_active_employees' => $counts['total_active'],
             'total_active_elective' => $counts['elective'],
             'total_active_appointed' => $counts['appointed'],
@@ -255,6 +260,79 @@ class DashboardService
                 'office' => (string) ($emp->Office ?? ''),
             ];
         });
+    }
+
+    private function getDailyWorkforce(Carbon $asOfDate)
+    {
+        $totalActive = ActiveEmployee::totalActiveEmployeeCount();
+
+        $toEmployeeKey = static function (?string $controlNo): string {
+            $raw = trim((string) ($controlNo ?? ''));
+            if ($raw === '') {
+                return '';
+            }
+
+            $unpadded = ltrim($raw, '0');
+
+            return $unpadded !== '' ? $unpadded : '0';
+        };
+
+        $onLeaveKeys = [];
+        $presentKeys = [];
+        try {
+            $todayDtrs = DailyTimeRecord::query()
+                ->where('record_date', $asOfDate)
+                ->get(['employee_control_no', 'status', 'am_arrival', 'am_departure', 'pm_arrival', 'pm_departure']);
+
+
+            foreach ($todayDtrs as $dtr) {
+                $key = $toEmployeeKey($dtr->employee_control_no);
+                if ($key === '') {
+                    continue;
+                }
+
+                $hasPunches = $dtr->am_arrival !== null
+                    || $dtr->am_departure !== null
+                    || $dtr->pm_arrival !== null
+                    || $dtr->pm_departure !== null;
+
+                if ($hasPunches || in_array($dtr->status, DailyTimeRecordType::getPresentStatuses(), true)) {
+                    $presentKeys[$key] = true;
+                } elseif (in_array($dtr->status, DailyTimeRecordType::getLeaveStatuses(), true)) {
+                    $onLeaveKeys[$key] = true;
+                }
+            }
+
+            $rawTodayLogs = AttendanceRawLog::query()
+                ->active()
+                ->whereDate('punch_time', $asOfDate)
+                ->get(['employee_control_no', 'biometric_pin']);
+
+            foreach ($rawTodayLogs as $rawLog) {
+                $key = $toEmployeeKey($rawLog->employee_control_no ?: $rawLog->biometric_pin);
+                if ($key !== '') {
+                    $presentKeys[$key] = true;
+                }
+            }
+        } catch (\Throwable) {
+            // Keep approved leave snapshot if BIO_DB is unavailable
+        }
+
+        $presentCount = count($presentKeys);
+        $onLeaveOnlyKeys = array_diff_key($onLeaveKeys, $presentKeys);
+        $onLeaveCount = min(count($onLeaveOnlyKeys), max($totalActive - $presentCount, 0));
+        $absentCount = max($totalActive - $presentCount - $onLeaveCount, 0);
+
+        return [
+            'date' => $asOfDate,
+            // 'total_active' => $totalActive,
+            'present_count' => $presentCount,
+            'absent_count' => $absentCount,
+            'on_leave_count' => $onLeaveCount,
+            'present_percentage' => $totalActive > 0 ? round(($presentCount / $totalActive) * 100, 2) : 0.0,
+            'absent_percentage' => $totalActive > 0 ? round(($absentCount / $totalActive) * 100, 2) : 0.0,
+            'on_leave_percentage' => $totalActive > 0 ? round(($onLeaveCount / $totalActive) * 100, 2) : 0.0,
+        ];
     }
 
     private function formatCursorPage(CursorPaginator $paginator, callable $mapper): array

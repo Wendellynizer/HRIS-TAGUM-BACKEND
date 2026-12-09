@@ -129,6 +129,7 @@ class StorePDSRequest extends FormRequest
             'personal_addt.gender' => ['nullable', 'string', 'max:20'],
             'personal_addt.citizenship_status' => ['nullable', 'string', 'max:100'],
             'personal_addt.birth_country' => ['nullable', 'string', 'max:100'],
+            'personal_addt.philsys_no' => ['nullable', 'string', 'max:50'],
 
             // * xChildren
             'children' => ['nullable', 'array'],

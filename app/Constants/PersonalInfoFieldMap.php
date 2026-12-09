@@ -105,6 +105,7 @@ final class PersonalInfoFieldMap
         'gender' => 'gender',
         'citizenship_status' => 'citizenshipStatus',
         'birth_country' => 'birthcountry',
+        'philsys_no' => 'PhilSysNo',
     ];
 
     /**

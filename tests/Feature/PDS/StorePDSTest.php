@@ -30,7 +30,8 @@ class StorePDSTest extends TestCase
             ->assertJsonPath('message', 'Personal Data Sheet created successfully.')
             ->assertJsonPath('data.surname', 'Kuphal')
             ->assertJsonPath('data.firstname', 'Rigoberto')
-            ->assertJsonPath('data.address', 'ea, New Eleanora, Robinmouth, Arizona');
+            ->assertJsonPath('data.address', 'ea, New Eleanora, Robinmouth, Arizona')
+            ->assertJsonPath('data.personal_addt.philsys_no', '1234-5678-9012-3456');
 
         $controlNo = $response->json('data.control_no');
         $this->assertMatchesRegularExpression('/^\d{6}$/', (string) $controlNo);
@@ -45,6 +46,7 @@ class StorePDSTest extends TestCase
         $this->assertDatabaseHas('xPersonalAddt', [
             'ControlNo' => $controlNo,
             'EmailAdd' => 'otilia.connelly@example.org',
+            'PhilSysNo' => '1234-5678-9012-3456',
         ]);
 
         $this->assertDatabaseHas('xPWD', [

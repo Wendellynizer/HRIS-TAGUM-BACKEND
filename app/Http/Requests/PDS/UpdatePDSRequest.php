@@ -171,6 +171,7 @@ class UpdatePDSRequest extends FormRequest
             'personal_addt.gender' => ['sometimes', 'required', 'string', 'max:20'],
             'personal_addt.citizenship_status' => ['sometimes', 'nullable', 'string', 'max:100'],
             'personal_addt.birth_country' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'personal_addt.philsys_no' => ['sometimes', 'nullable', 'string', 'max:50'],
         ];
     }
 

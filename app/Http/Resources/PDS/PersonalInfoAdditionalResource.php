@@ -57,6 +57,7 @@ class PersonalInfoAdditionalResource extends JsonResource
             'gender' => $this->gender,
             'citizenship_status' => CitizenshipStatus::tryFromValue($this->citizenshipStatus)?->value,
             'birth_country' => $this->birthcountry,
+            'philsys_no' => $this->PhilSysNo,
         ];
     }
 }

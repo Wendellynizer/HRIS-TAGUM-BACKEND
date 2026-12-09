@@ -6,22 +6,14 @@ use App\Constants\PersonalInfoFieldMap;
 use App\Models\PersonalInfo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class PersonalInfoRepository
+class PDSRepository
 {
-    /**
-     * @var array<string, array{relation: string, primaryKey: string}>
-     */
-    public function create(
-        array $personalData,
-        array $relatedData = []
-    ): PersonalInfo {
+    public function create(array $personalData, array $relatedData = [])
+    {
 
         $personalInfo = PersonalInfo::create($personalData);
 
-        // ! TODO: all are required (review later)
-        if (! empty($relatedData['personal_addt'])) {
-            $personalInfo->personalInfoAdditional()->create($relatedData['personal_addt']);
-        }
+        $personalInfo->personalInfoAdditional()->create($relatedData['personal_addt']);
 
         if (! empty($relatedData['pwd'])) {
             $personalInfo->pwd()->create($relatedData['pwd']);
@@ -49,12 +41,7 @@ class PersonalInfoRepository
         ]);
     }
 
-    /**
-     * Update personal info record and sync all related relations.
-     *
-     * @param  array<string, mixed>  $personalData
-     * @param  array<string, mixed>  $relatedData
-     */
+
     public function update(
         PersonalInfo $personalInfo,
         array $personalData,
@@ -120,11 +107,6 @@ class PersonalInfoRepository
      */
     public function delete(PersonalInfo $personalInfo): bool
     {
-        // ! must be handled in formrequest or policy (authorization)
-        // if (blank($personalInfo->ControlNo)) {
-        //     abort(422, 'Cannot delete PersonalInfo with missing or empty ControlNo.');
-        // }
-
         $personalInfo->personalInfoAdditional()->delete();
         $personalInfo->pwd()->delete();
 

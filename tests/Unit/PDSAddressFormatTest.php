@@ -3,23 +3,23 @@
 namespace Tests\Unit;
 
 use App\Mappers\PersonalInfoMapper;
-use App\Repositories\PersonalInfoRepository;
-use App\Services\PersonalInfoService;
+use App\Repositories\PDSRepository;
+use App\Services\PDSService;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
-class PersonalInfoAddressFormatTest extends TestCase
+class PDSAddressFormatTest extends TestCase
 {
-    private PersonalInfoService $service;
+    private PDSService $service;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $repository = $this->createMock(PersonalInfoRepository::class);
+        $repository = $this->createMock(PDSRepository::class);
         $mapper = new PersonalInfoMapper;
 
-        $this->service = new PersonalInfoService($repository, $mapper);
+        $this->service = new PDSService($repository, $mapper);
     }
 
     private function callFormatResidentialAddress(array $addt): ?string

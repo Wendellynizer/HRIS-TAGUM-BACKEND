@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests\PersonalInfo;
+namespace App\Http\Requests\PDS;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdatePersonalInfoRequest extends FormRequest
+class UpdatePDSRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.

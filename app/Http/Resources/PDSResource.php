@@ -2,12 +2,23 @@
 
 namespace App\Http\Resources;
 
-use App\Enums\CitizenshipStatus;
+use App\Http\Resources\PDS\ChildrenResource;
+use App\Http\Resources\PDS\CivilServiceResource;
+use App\Http\Resources\PDS\EducationResource;
+use App\Http\Resources\PDS\NGOResource;
+use App\Http\Resources\PDS\NonAcademicResource;
+use App\Http\Resources\PDS\OrganizationResource;
+use App\Http\Resources\PDS\PersonalInfoAdditionalResource;
+use App\Http\Resources\PDS\PWDResource;
+use App\Http\Resources\PDS\ReferenceResource;
+use App\Http\Resources\PDS\SkillResource;
+use App\Http\Resources\PDS\TrainingResource;
+use App\Http\Resources\PDS\WorkExperienceResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
 
-class PersonalInfoResource extends JsonResource
+class PDSResource extends JsonResource
 {
     /**
      * @return array<string, mixed>
@@ -72,197 +83,21 @@ class PersonalInfoResource extends JsonResource
             'issued_on' => $this->IssuedOn,
             'date_accomplished' => $this->DateAccom,
             'profile_pic' => $this->Pics ? Storage::disk('public')->url($this->Pics) : null,
-            // xPersonalAddt
-            'personal_addt' => $this->whenLoaded(
-                'personalInfoAdditional',
-                fn() => $this->personalInfoAdditional
-                    ? [
-                        'email_add' => $this->personalInfoAdditional->EmailAdd,
-                        'mobile_no' => $this->personalInfoAdditional->CellphoneNo,
-                        'spouse_firstname' => $this->personalInfoAdditional->SpouseFirstname,
-                        'spouse_middlename' => $this->personalInfoAdditional->SpouseMiddlename,
-                        'spouse_employer' => $this->personalInfoAdditional->SpouseEmployer,
-                        'spouse_employer_address' => $this->personalInfoAdditional->SpouseEmpAddress,
-                        'spouse_telephone_no' => $this->personalInfoAdditional->SpouseEmpTel,
-                        'father_firstname' => $this->personalInfoAdditional->FatherFirstname,
-                        'father_middlename' => $this->personalInfoAdditional->FatherMiddlename,
-                        'mother_firstname' => $this->personalInfoAdditional->MotherFirstname,
-                        'mother_middlename' => $this->personalInfoAdditional->MotherMiddlename,
-                        'ip' => $this->personalInfoAdditional->IP,
-                        'ipr' => $this->personalInfoAdditional->IPR,
-                        'pwd' => $this->personalInfoAdditional->PWD,
-                        'pwdr' => $this->personalInfoAdditional->PWDR,
-                        'solo_p' => $this->personalInfoAdditional->SoloP,
-                        'solo_pr' => $this->personalInfoAdditional->SoloPR,
-                        'rhouse' => $this->personalInfoAdditional->Rhouse,
-                        'rstreet' => $this->personalInfoAdditional->Rstreet,
-                        'rsubdivision' => $this->personalInfoAdditional->Rsubdivision,
-                        'rbarangay' => $this->personalInfoAdditional->Rbarangay,
-                        'rcity' => $this->personalInfoAdditional->Rcity,
-                        'rprovince' => $this->personalInfoAdditional->Rprovince,
-                        'rregion' => $this->personalInfoAdditional->Rregion,
-                        'rzip' => $this->personalInfoAdditional->Rzip,
-                        'phouse' => $this->personalInfoAdditional->Phouse,
-                        'pstreet' => $this->personalInfoAdditional->Pstreet,
-                        'psubdivision' => $this->personalInfoAdditional->Psubdivision,
-                        'pbarangay' => $this->personalInfoAdditional->Pbarangay,
-                        'pcity' => $this->personalInfoAdditional->Pcity,
-                        'pprovince' => $this->personalInfoAdditional->Pprovince,
-                        'pregion' => $this->personalInfoAdditional->Pregion,
-                        'pzip' => $this->personalInfoAdditional->Pzip,
-                        'local' => $this->personalInfoAdditional->local,
-                        'localdetails' => $this->personalInfoAdditional->localdetails,
-                        'country' => $this->personalInfoAdditional->country,
-                        'countrydetails' => $this->personalInfoAdditional->countrydetails,
-                        'date_filed' => $this->personalInfoAdditional->datefiled,
-                        'gender' => $this->personalInfoAdditional->gender,
-                        'citizenship_status' => CitizenshipStatus::tryFromValue($this->personalInfoAdditional->citizenshipStatus)?->value,
-                        'birth_country' => $this->personalInfoAdditional->birthcountry,
-                    ]
-                    : null
-            ),
 
-            // xChildren
-            'children' => $this->whenLoaded(
-                'children',
-                fn() => $this->children->map(fn($child) => [
-                    'id' => $child->PMID,
-                    'child_name' => $child->ChildName,
-                    'birthdate' => $child->BirthDate,
-                ])->values()
-            ),
+            'personal_addt' => PersonalInfoAdditionalResource::make($this->whenLoaded('personalInfoAdditional')),
 
-            // xEducation
-            'education' => $this->whenLoaded(
-                'educations',
-                fn() => $this->educations->map(fn($education) => [
-                    'id' => $education->PMID,
-                    'education' => $education->Education,
-                    'school' => $education->School,
-                    'code' => $education->Codes,
-                    'degree' => $education->Degree,
-                    'num_units' => $education->NumUnits,
-                    'year_level' => $education->YearLevel,
-                    'date_attended' => $education->DateAttend,
-                    'honors' => $education->Honors,
-                    'graduated' => $education->Graduated,
-                    'orders' => $education->Orders,
-                ])->values()
-            ),
+            'children' => ChildrenResource::collection($this->whenLoaded('children')),
+            'education' => EducationResource::collection($this->whenLoaded('educations')),
+            'civil_service' => CivilServiceResource::collection($this->whenLoaded('civilServices')),
+            'experience' => WorkExperienceResource::collection($this->whenLoaded('workExperiences')),
+            'ngo' => NGOResource::collection($this->whenLoaded('ngos')),
+            'non_academic' => NonAcademicResource::collection($this->whenLoaded('nonAcademics')),
+            'organization' => OrganizationResource::collection($this->whenLoaded('organizations')),
+            'references' => ReferenceResource::collection($this->whenLoaded('references')),
+            'skills_list' => SkillResource::collection($this->whenLoaded('skills')),
+            'trainings' => TrainingResource::collection($this->whenLoaded('trainings')),
 
-            // xCivilService
-            'civil_service' => $this->whenLoaded(
-                'civilServices',
-                fn() => $this->civilServices->map(fn($item) => [
-                    'id' => $item->PMID,
-                    'code' => $item->Codes,
-                    'service' => $item->CivilServe,
-                    'dates' => $item->Dates,
-                    'rates' => $item->Rates,
-                    'place' => $item->Place,
-                    'license_no' => $item->LNumber,
-                    'license_date' => $item->LDate,
-                ])->values()
-            ),
-
-            // xExperience
-            'experience' => $this->whenLoaded(
-                'workExperiences',
-                fn() => $this->workExperiences->map(fn($item) => [
-                    'id' => $item->ID,
-                    'date_from' => $item->WFrom,
-                    'date_to' => ($item->WFrom && $item->WTo && now()->between($item->WFrom, $item->WTo)) ? 'PRESENT' : $item->WTo,
-                    'position' => $item->WPosition,
-                    'company' => $item->WCompany,
-                    'salary' => $item->WSalary,
-                    'grade' => $item->WGrade,
-                    'status' => $item->Status,
-                    'is_government' => $item->WGov,
-                ])->values()
-            ),
-
-            // xNGO
-            'ngo' => $this->whenLoaded(
-                'ngos',
-                fn() => $this->ngos->map(fn($item) => [
-                    'id' => $item->ID,
-                    'org_name' => $item->OrgName,
-                    'date_from' => $item->DateFrom,
-                    'date_to' => $item->DateTo,
-                    'no_hours' => $item->NoHours,
-                    'org_position' => $item->OrgPosition,
-                ])->values()
-            ),
-
-            // xNonAcademic
-            'non_academic' => $this->whenLoaded(
-                'nonAcademics',
-                fn() => $this->nonAcademics->map(fn($item) => [
-                    'id' => $item->ID,
-                    'non_academic_name' => $item->NonAcademic,
-                ])->values()
-            ),
-
-            // xOrganization
-            'organization' => $this->whenLoaded(
-                'organizations',
-                fn() => $this->organizations->map(fn($item) => [
-                    'id' => $item->ID,
-                    'org_name' => $item->Organization,
-                ])->values()
-            ),
-
-            // xReference
-            'references' => $this->whenLoaded(
-                'references',
-                fn() => $this->references->map(fn($item) => [
-                    'id' => $item->PMID,
-                    'name' => $item->Names,
-                    'address' => $item->Address,
-                    'tel_no' => $item->TelNo,
-                ])->values()
-            ),
-
-            // xSkills
-            'skills_list' => $this->whenLoaded(
-                'skills',
-                fn() => $this->skills->map(fn($item) => [
-                    'id' => $item->ID,
-                    'skill_name' => $item->Skills,
-                ])->values()
-            ),
-
-            // xTrainings
-            'trainings' => $this->whenLoaded(
-                'trainings',
-                fn() => $this->trainings->map(fn($item) => [
-                    'id' => $item->PMID,
-                    'training_name' => $item->Training,
-                    'dates' => $item->Dates,
-                    'num_hours' => $item->NumHours,
-                    'conductor' => $item->Conductor,
-                    'date_from' => $item->DateFrom,
-                    'date_to' => $item->DateTo,
-                    'type' => $item->type,
-                ])->values()
-            ),
-
-            // xPWD
-            'pwd' => $this->whenLoaded(
-                'pwd',
-                fn() => $this->pwd
-                    ? [
-                        'id' => $this->pwd->ID,
-                        'chronic' => $this->pwd->chronic,
-                        'psychosocial' => $this->pwd->Psychosocial,
-                        'orthopedic' => $this->pwd->Orthopedic,
-                        'communication' => $this->pwd->Communication,
-                        'learning' => $this->pwd->Learning,
-                        'mental' => $this->pwd->Mental,
-                        'visual' => $this->pwd->Visual,
-                    ]
-                    : null
-            ),
+            'pwd' => PWDResource::make($this->whenLoaded('pwd')),
         ];
     }
 }

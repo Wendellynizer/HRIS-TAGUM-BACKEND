@@ -1,93 +1,30 @@
 <?php
 
-namespace Tests\Feature\PersonalInfo;
+namespace Tests\Feature\PDS;
 
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserType;
+use App\Models\HrisUser;
 use App\Models\PersonalInfo;
-use App\Services\PersonalInfoService;
+use App\Services\PDSService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Symfony\Component\HttpKernel\Exception\HttpException;
+use Laravel\Sanctum\Sanctum;
+use Tests\Fixtures\PDSPayload;
 use Tests\TestCase;
 
-class DeletePersonalInfoTest extends TestCase
+class DeletePDSTest extends TestCase
 {
     use DatabaseTransactions;
 
     public function test_it_deletes_personal_info_and_all_related_records(): void
     {
-        $service = app(PersonalInfoService::class);
-
-        $created = $service->create([
-            'surname' => 'DeleteTestSurname',
-            'firstname' => 'John',
-            'sex' => 'Male',
-            'civil_status' => 'Single',
-            'birthdate' => '1990-01-01',
-            'personal_addt' => [
-                'email_add' => 'delete.test@example.com',
-                'gender' => 'Male',
-            ],
-
-            'children' => [
-                [
-                    'child_name' => 'Child To Delete',
-                    'birthdate' => '2015-05-10',
-                ],
-            ],
-            'education' => [
-                [
-                    'school' => 'Delete University',
-                    'degree' => 'BS Computer Science',
-                ],
-            ],
-            'civil_service' => [
-                [
-                    'service' => 'CS Professional',
-                ],
-            ],
-            'experience' => [
-                [
-                    'position' => 'Software Engineer',
-                    'company' => 'Delete Tech',
-                ],
-            ],
-            'ngo' => [
-                [
-                    'org_name' => 'Delete NGO',
-                ],
-            ],
-            'non_academic' => [
-                [
-                    'non_academic_name' => 'Delete Award',
-                ],
-            ],
-            'organization' => [
-                [
-                    'org_name' => 'Delete Club',
-                ],
-            ],
-            'references' => [
-                [
-                    'name' => 'Delete Reference',
-                    'tel_no' => '09123456789',
-                ],
-            ],
-            'skills_list' => [
-                [
-                    'skill_name' => 'PHP',
-                ],
-            ],
-            'trainings' => [
-                [
-                    'training_name' => 'Delete Training',
-                ],
-            ],
-        ]);
-
+        $created = $this->createPersonalInfo();
         $controlNo = $created->ControlNo;
 
         // Verify all 13 tables have records before deletion
         $this->assertDatabaseHas('xPersonal', ['ControlNo' => $controlNo]);
         $this->assertDatabaseHas('xPersonalAddt', ['ControlNo' => $controlNo]);
+        $this->assertDatabaseHas('xPWD', ['Controlno' => $controlNo]);
         $this->assertDatabaseHas('xChildren', ['ControlNo' => $controlNo]);
         $this->assertDatabaseHas('xEducation', ['ControlNo' => $controlNo]);
         $this->assertDatabaseHas('xCivilService', ['ControlNo' => $controlNo]);
@@ -99,13 +36,14 @@ class DeletePersonalInfoTest extends TestCase
         $this->assertDatabaseHas('xSkills', ['ControlNo' => $controlNo]);
         $this->assertDatabaseHas('xTrainings', ['ControlNo' => $controlNo]);
 
-        $result = $service->delete($created);
+        $result = app(PDSService::class)->delete($created);
 
         $this->assertTrue($result);
 
         // Verify all 13 tables are cleared after deletion
         $this->assertDatabaseMissing('xPersonal', ['ControlNo' => $controlNo]);
         $this->assertDatabaseMissing('xPersonalAddt', ['ControlNo' => $controlNo]);
+        $this->assertDatabaseMissing('xPWD', ['Controlno' => $controlNo]);
         $this->assertDatabaseMissing('xChildren', ['ControlNo' => $controlNo]);
         $this->assertDatabaseMissing('xEducation', ['ControlNo' => $controlNo]);
         $this->assertDatabaseMissing('xCivilService', ['ControlNo' => $controlNo]);
@@ -120,22 +58,9 @@ class DeletePersonalInfoTest extends TestCase
 
     public function test_it_deletes_personal_info_via_http_delete_endpoint(): void
     {
-        $service = app(PersonalInfoService::class);
+        $this->actingAsSuperAdmin();
 
-        $created = $service->create([
-            'surname' => 'HttpDeleteSurname',
-            'firstname' => 'Jane',
-            'sex' => 'Female',
-            'civil_status' => 'Single',
-            'birthdate' => '1992-02-02',
-            'children' => [
-                [
-                    'child_name' => 'Child Http Delete',
-                    'birthdate' => '2020-01-01',
-                ],
-            ],
-        ]);
-
+        $created = $this->createPersonalInfo(['surname' => 'HttpDeleteSurname']);
         $controlNo = $created->ControlNo;
 
         $response = $this->deleteJson(route('destroy', $created));
@@ -154,22 +79,9 @@ class DeletePersonalInfoTest extends TestCase
 
     public function test_it_deletes_personal_info_via_http_post_delete_endpoint(): void
     {
-        $service = app(PersonalInfoService::class);
+        $this->actingAsSuperAdmin();
 
-        $created = $service->create([
-            'surname' => 'HttpPostDeleteSurname',
-            'firstname' => 'Alex',
-            'sex' => 'Male',
-            'civil_status' => 'Single',
-            'birthdate' => '1995-03-03',
-            'education' => [
-                [
-                    'school' => 'Post Delete College',
-                    'degree' => 'Associate',
-                ],
-            ],
-        ]);
-
+        $created = $this->createPersonalInfo(['surname' => 'HttpPostDeleteSurname']);
         $controlNo = $created->ControlNo;
 
         $response = $this->postJson(route('destroy.post', $created));
@@ -199,23 +111,27 @@ class DeletePersonalInfoTest extends TestCase
             'BirthDate' => '1990-01-01',
         ]);
 
-        $service = app(PersonalInfoService::class);
-        $result = $service->delete($personalInfo);
+        $result = app(PDSService::class)->delete($personalInfo);
 
         $this->assertTrue($result);
         $this->assertDatabaseMissing('xPersonal', ['ControlNo' => $controlNo]);
     }
 
-    public function test_it_aborts_deletion_when_control_no_is_blank(): void
+    /**
+     * @param  array<string, mixed>  $overrides
+     */
+    private function createPersonalInfo(array $overrides = []): PersonalInfo
     {
-        $this->expectException(HttpException::class);
+        return app(PDSService::class)->createPDS(PDSPayload::make($overrides));
+    }
 
-        $personalInfo = new PersonalInfo([
-            'ControlNo' => '',
-            'Surname' => 'BlankControlNo',
+    private function actingAsSuperAdmin(): void
+    {
+        $admin = HrisUser::factory()->make([
+            'role' => UserType::SuperAdmin,
+            'status' => UserStatus::Active,
         ]);
 
-        $service = app(PersonalInfoService::class);
-        $service->delete($personalInfo);
+        Sanctum::actingAs($admin, ['*']);
     }
 }

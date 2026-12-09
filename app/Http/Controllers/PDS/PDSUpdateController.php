@@ -77,8 +77,13 @@ class PDSUpdateController extends Controller
         'work-experience' => WorkExperience::class,
     ];
 
-    public function index()
+    public function index(Request $request)
     {
+        $perPage = max(1, min(100, $request->integer(
+            'per_page',
+            $request->integer('perPage', Constants::RECORDS_PER_PAGE)
+        )));
+
         $pendingQuery = collect($this->updateModels)
             ->unique()
             ->map(fn($model) => $model::query()
@@ -87,27 +92,34 @@ class PDSUpdateController extends Controller
                 ->whereNotNull('ControlNo'))
             ->reduce(fn($carry, $query) => $carry ? $carry->unionAll($query) : $query);
 
-        $pendingStats = $pendingQuery
-            ? DB::query()
+        $pendingStatsQuery = DB::query()
             ->fromSub($pendingQuery, 'pending_updates')
             ->selectRaw('control_no, MIN(request_date) as earliest_request_date, COUNT(*) as pending_count')
-            ->groupBy('control_no')
-            ->get()
-            ->keyBy('control_no')
-            : collect();
-
-        if ($pendingStats->isEmpty()) {
-            return response()->json([]);
-        }
+            ->groupBy('control_no');
 
         $today = Carbon::today();
 
-        $employees = PersonalInfo::with('latestService')
-            ->whereIn('ControlNo', $pendingStats->keys())
-            ->get()
-            ->map(function ($employee) use ($pendingStats, $today) {
-                $stat = $pendingStats->get($employee->ControlNo);
-                $earliestDate = $stat?->earliest_request_date;
+        $employees = PersonalInfo::query()
+            ->joinSub($pendingStatsQuery, 'pending_stats', 'xPersonal.ControlNo', '=', 'pending_stats.control_no')
+            ->select([
+                'xPersonal.ControlNo',
+                'xPersonal.Surname',
+                'xPersonal.Firstname',
+                'xPersonal.MIddlename',
+                'xPersonal.Pics',
+                'pending_stats.earliest_request_date',
+                'pending_stats.pending_count',
+            ])
+            ->with('latestService:xService.PMID,xService.ControlNo,xService.FromDate,xService.Office,xService.Designation,xService.Status')
+            ->orderBy('xPersonal.Surname')
+            ->orderBy('xPersonal.Firstname')
+            ->orderBy('xPersonal.ControlNo')
+            ->cursorPaginate($perPage);
+
+        return response()->json([
+            ...$employees->toArray(),
+            'data' => $employees->getCollection()->map(function (PersonalInfo $employee) use ($today) {
+                $earliestDate = $employee->earliest_request_date;
                 $oldestRequestDate = $earliestDate !== null ? Carbon::parse($earliestDate) : null;
 
                 return [
@@ -121,11 +133,10 @@ class PDSUpdateController extends Controller
                     'aging_in_days' => $oldestRequestDate !== null
                         ? max(0, (int) $oldestRequestDate->copy()->startOfDay()->diffInDays($today))
                         : null,
-                    'pending_count' => (int) ($stat?->pending_count ?? 0),
+                    'pending_count' => (int) ($employee->pending_count ?? 0),
                 ];
-            });
-
-        return response()->json($employees);
+            })->values(),
+        ]);
     }
 
     public function show(string $controlNo)

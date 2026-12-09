@@ -34,6 +34,7 @@ use App\Services\ActivityLoggerService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PDSUpdateController extends Controller
@@ -107,14 +108,18 @@ class PDSUpdateController extends Controller
             ->map(function ($employee) use ($pendingStats, $today) {
                 $stat = $pendingStats->get($employee->ControlNo);
                 $earliestDate = $stat?->earliest_request_date;
+                $oldestRequestDate = $earliestDate !== null ? Carbon::parse($earliestDate) : null;
 
                 return [
                     'control_no' => $employee->ControlNo,
                     'fullname' => trim("{$employee->Surname}, {$employee->Firstname} {$employee->MIddlename}"),
+                    'profile_pic' => $employee->Pics ? Storage::disk('public')->url($employee->Pics) : null,
+                    'office' => $employee->latestService?->Office,
                     'designation' => $employee->latestService?->Designation,
                     'status' => $employee->latestService?->Status,
-                    'aging_in_days' => $earliestDate !== null
-                        ? max(0, (int) Carbon::parse($earliestDate)->startOfDay()->diffInDays($today))
+                    'oldest_request_date' => $oldestRequestDate?->toDateString(),
+                    'aging_in_days' => $oldestRequestDate !== null
+                        ? max(0, (int) $oldestRequestDate->copy()->startOfDay()->diffInDays($today))
                         : null,
                     'pending_count' => (int) ($stat?->pending_count ?? 0),
                 ];
@@ -139,9 +144,7 @@ class PDSUpdateController extends Controller
         }
 
         return response()->json($data);
-    }
-
-
+    }   
 
     public function approve(string $section, string|int $id)
     {
@@ -347,19 +350,6 @@ class PDSUpdateController extends Controller
 
         return response()->json($data);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     private function formatUpdateItem(string $key, $item): array

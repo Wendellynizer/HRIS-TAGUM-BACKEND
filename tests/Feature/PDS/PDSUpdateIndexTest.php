@@ -8,6 +8,30 @@ use App\Models\Service;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 
+function findPendingEmployee($test, string $controlNo): ?array
+{
+    $cursor = null;
+
+    do {
+        $params = ['per_page' => 100];
+        if ($cursor !== null) {
+            $params['cursor'] = $cursor;
+        }
+
+        $response = $test->getJson(route('updates.index', $params));
+        $response->assertOk();
+
+        $employee = collect($response->json('data'))->firstWhere('control_no', $controlNo);
+        if ($employee !== null) {
+            return $employee;
+        }
+
+        $cursor = $response->json('next_cursor');
+    } while ($cursor !== null);
+
+    return null;
+}
+
 test('index returns days from earliest pending request date up to now', function () {
     $this->withoutMiddleware();
 
@@ -86,11 +110,7 @@ test('index returns days from earliest pending request date up to now', function
             'remarks' => '',
         ]);
 
-        $response = $this->getJson(route('updates.index'));
-
-        $response->assertOk();
-
-        $employee = collect($response->json())->firstWhere('control_no', 'IDX-001');
+        $employee = findPendingEmployee($this, 'IDX-001');
 
         expect($employee)->not->toBeNull()
             ->and($employee['profile_pic'])->toBe(Storage::disk('public')->url('pds/photos/idx-001.jpg'))
@@ -127,11 +147,7 @@ test('index returns zero days when earliest pending request date is today', func
             'RequestDate' => '2026-11-27',
         ]);
 
-        $response = $this->getJson(route('updates.index'));
-
-        $response->assertOk();
-
-        $employee = collect($response->json())->firstWhere('control_no', 'IDX-002');
+        $employee = findPendingEmployee($this, 'IDX-002');
 
         expect($employee)->not->toBeNull()
             ->and($employee['profile_pic'])->toBeNull()
@@ -142,4 +158,42 @@ test('index returns zero days when earliest pending request date is today', func
     } finally {
         Carbon::setTestNow();
     }
+});
+
+test('index cursor paginates pending employees', function () {
+    $this->withoutMiddleware();
+
+    foreach (['IDX-C1' => 'Aaa', 'IDX-C2' => 'Aab'] as $controlNo => $surname) {
+        PersonalInfo::create([
+            'ControlNo' => $controlNo,
+            'Surname' => $surname,
+            'Firstname' => 'Test',
+            'MIddlename' => '',
+        ]);
+
+        PersonalInfoUpdate::create([
+            'ControlNo' => $controlNo,
+            'sessionId' => 1,
+            'type' => 'Edit',
+            'col' => 'Surname',
+            'label' => 'Surname',
+            'Dto' => $surname,
+            'status' => ApprovalStatus::Pending->value,
+            'RequestDate' => '2026-11-27',
+        ]);
+    }
+
+    $page1 = $this->getJson(route('updates.index', ['per_page' => 1]));
+
+    $page1->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonStructure(['data', 'per_page', 'next_cursor', 'prev_cursor']);
+
+    $nextCursor = $page1->json('next_cursor');
+    expect($nextCursor)->not->toBeNull();
+
+    $page2 = $this->getJson(route('updates.index', ['per_page' => 1, 'cursor' => $nextCursor]));
+
+    $page2->assertOk()->assertJsonCount(1, 'data');
+    expect($page2->json('data.0.control_no'))->not->toBe($page1->json('data.0.control_no'));
 });

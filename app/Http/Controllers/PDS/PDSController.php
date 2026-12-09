@@ -4,11 +4,11 @@ namespace App\Http\Controllers\PDS;
 
 use App\Constants\Constants;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\PersonalInfo\StorePersonalInfoRequest;
-use App\Http\Requests\PersonalInfo\UpdatePersonalInfoRequest;
-use App\Http\Resources\PersonalInfoResource;
+use App\Http\Requests\PDS\StorePDSRequest;
+use App\Http\Requests\PDS\UpdatePDSRequest;
+use App\Http\Resources\PDSResource;
 use App\Models\PersonalInfo;
-use App\Services\PersonalInfoService;
+use App\Services\PDSService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -16,6 +16,11 @@ use Illuminate\Support\Facades\Storage;
 
 class PDSController extends Controller
 {
+
+    public function __construct(
+        private readonly PDSService $service
+    ) {}
+
     /**
      * Display a listing of the resource.
      */
@@ -40,7 +45,7 @@ class PDSController extends Controller
                 'ControlNo as control_no',
                 'Surname as surname',
                 'Firstname as firstname',
-                'MIddlename as middlename',
+                'Middlename as middlename',
                 'Pics as profile_picture',
             ])
             ->with(['latestService' => function ($query) {
@@ -68,7 +73,6 @@ class PDSController extends Controller
             ->orderBy($sortColumn, $sortDirection)
             ->paginate($perPage)
             ->through(function ($item) {
-                // ! wont work in prod db
                 $item->profile_picture = $item->profile_picture
                     ? Storage::disk('public')->url($item->profile_picture)
                     : null;
@@ -83,25 +87,24 @@ class PDSController extends Controller
     }
 
     public function store(
-        StorePersonalInfoRequest $request,
-        PersonalInfoService $service,
+        StorePDSRequest $request,
     ): JsonResponse {
 
-        $personalInfo = $service->create(
+        $personalInfo = $this->service->createPDS(
             $request->validated()
         );
 
         return response()->json([
             'success' => true,
-            'message' => 'Personal information created successfully.',
-            'data' => PersonalInfoResource::make($personalInfo),
+            'message' => 'Personal Data Sheet created successfully.',
+            'data' => PDSResource::make($personalInfo),
             'errors' => null,
         ], Response::HTTP_CREATED);
     }
 
-    public function show(PersonalInfo $personalInfo): PersonalInfoResource
+    public function show(PersonalInfo $personalInfo): PDSResource
     {
-        $data = $personalInfo->load([
+        $personalInfo->load([
             'personalInfoAdditional',
             'pwd',
             'children',
@@ -116,26 +119,25 @@ class PDSController extends Controller
             'references',
         ]);
 
-        return PersonalInfoResource::make($data);
+        return PDSResource::make($personalInfo);
     }
 
     /**
-     * @response array{success: bool, message: string, data: PersonalInfoResource, errors: null}
+     * @response array{success: bool, message: string, data: PDSResource, errors: null}
      */
     public function update(
-        UpdatePersonalInfoRequest $request,
+        UpdatePDSRequest $request,
         PersonalInfo $personalInfo,
-        PersonalInfoService $service,
     ): JsonResponse {
-        $personalInfo = $service->update(
+        $personalInfo = $this->service->update(
             $personalInfo,
             $request->validated(),
         );
 
         return response()->json([
             'success' => true,
-            'message' => 'Personal information updated successfully.',
-            'data' => new PersonalInfoResource($personalInfo),
+            'message' => 'Personal Data Sheet updated successfully.',
+            'data' => new PDSResource($personalInfo),
             'errors' => null,
         ], Response::HTTP_OK);
     }
@@ -145,9 +147,8 @@ class PDSController extends Controller
      */
     public function destroy(
         PersonalInfo $personalInfo,
-        PersonalInfoService $service,
     ): JsonResponse {
-        $service->delete($personalInfo);
+        $this->service->delete($personalInfo);
 
         return response()->json([
             'success' => true,

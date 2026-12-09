@@ -3,7 +3,7 @@
 use App\Enums\User\UserStatus;
 use App\Enums\User\UserType;
 use App\Models\HrisUser;
-use App\Services\PersonalInfoService;
+use App\Services\PDSService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
@@ -19,7 +19,7 @@ beforeEach(function () {
 });
 
 test('show returns all relations except personalDiversity and runs efficiently', function () {
-    $service = app(PersonalInfoService::class);
+    $service = app(PDSService::class);
 
     $person = $service->create([
         'surname' => 'EfficiencySurname',

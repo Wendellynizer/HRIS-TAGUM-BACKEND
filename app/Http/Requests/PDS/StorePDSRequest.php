@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests\PersonalInfo;
+namespace App\Http\Requests\PDS;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StorePersonalInfoRequest extends FormRequest
+class StorePDSRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -80,7 +80,7 @@ class StorePersonalInfoRequest extends FormRequest
             'profile_pic' => ['nullable', 'string', 'max:255'],
 
             // * xPersonalAddt
-            'personal_addt' => ['nullable', 'array'],
+            'personal_addt' => ['required', 'array'],
 
             'personal_addt.email_add' => ['nullable', 'email', 'max:255'],
             'personal_addt.mobile_no' => ['nullable', 'string', 'max:20'],
@@ -129,6 +129,7 @@ class StorePersonalInfoRequest extends FormRequest
             'personal_addt.gender' => ['nullable', 'string', 'max:20'],
             'personal_addt.citizenship_status' => ['nullable', 'string', 'max:100'],
             'personal_addt.birth_country' => ['nullable', 'string', 'max:100'],
+            'personal_addt.philsys_no' => ['nullable', 'string', 'max:50'],
 
             // * xChildren
             'children' => ['nullable', 'array'],

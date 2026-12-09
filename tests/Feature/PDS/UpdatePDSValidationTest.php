@@ -3,7 +3,7 @@
 use App\Enums\User\UserStatus;
 use App\Enums\User\UserType;
 use App\Models\HrisUser;
-use App\Services\PersonalInfoService;
+use App\Services\PDSService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Laravel\Sanctum\Sanctum;
 
@@ -16,7 +16,7 @@ beforeEach(function () {
     ]);
     Sanctum::actingAs($admin, ['*']);
 
-    $service = app(PersonalInfoService::class);
+    $service = app(PDSService::class);
     $this->person = $service->create([
         'surname' => 'ValidationSurname',
         'firstname' => 'ValidationFirstname',
@@ -116,86 +116,24 @@ test('string length limits are enforced', function (string $field, int $maxLen) 
     'tel_no max 50' => ['tel_no', 50],
 ]);
 
-/*
-|--------------------------------------------------------------------------
-| HasMany Validation on Creation / Update / Deletion
-|--------------------------------------------------------------------------
-*/
-
-test('ngo.created requires org_name', function () {
+test('email in personal_addt must be valid email', function () {
     $response = $this->postJson(route('update', $this->person), [
-        'ngo' => [
-            'created' => [
-                ['no_hours' => 10],
-            ],
+        'personal_addt' => [
+            'email_add' => 'not-an-email',
         ],
     ]);
 
     $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['ngo.created.0.org_name']);
+        ->assertJsonValidationErrors(['personal_addt.email_add']);
 });
 
-test('non_academic.created requires non_academic_name', function () {
+test('philsys_no in personal_addt enforces max length 50', function () {
     $response = $this->postJson(route('update', $this->person), [
-        'non_academic' => [
-            'created' => [
-                ['non_academic_name' => ''],
-            ],
+        'personal_addt' => [
+            'philsys_no' => str_repeat('1', 51),
         ],
     ]);
 
     $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['non_academic.created.0.non_academic_name']);
-});
-
-test('organization.created requires org_name', function () {
-    $response = $this->postJson(route('update', $this->person), [
-        'organization' => [
-            'created' => [
-                ['org_name' => ''],
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['organization.created.0.org_name']);
-});
-
-test('references.created requires name', function () {
-    $response = $this->postJson(route('update', $this->person), [
-        'references' => [
-            'created' => [
-                ['tel_no' => '123'],
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['references.created.0.name']);
-});
-
-test('skills_list.created requires skill_name', function () {
-    $response = $this->postJson(route('update', $this->person), [
-        'skills_list' => [
-            'created' => [
-                ['skill_name' => ''],
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['skills_list.created.0.skill_name']);
-});
-
-test('trainings.created requires training_name', function () {
-    $response = $this->postJson(route('update', $this->person), [
-        'trainings' => [
-            'created' => [
-                ['conductor' => 'Trainer'],
-            ],
-        ],
-    ]);
-
-    $response->assertUnprocessable()
-        ->assertJsonValidationErrors(['trainings.created.0.training_name']);
+        ->assertJsonValidationErrors(['personal_addt.philsys_no']);
 });

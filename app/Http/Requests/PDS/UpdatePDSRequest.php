@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests\PersonalInfo;
+namespace App\Http\Requests\PDS;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdatePersonalInfoRequest extends FormRequest
+class UpdatePDSRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -171,6 +171,7 @@ class UpdatePersonalInfoRequest extends FormRequest
             'personal_addt.gender' => ['sometimes', 'required', 'string', 'max:20'],
             'personal_addt.citizenship_status' => ['sometimes', 'nullable', 'string', 'max:100'],
             'personal_addt.birth_country' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'personal_addt.philsys_no' => ['sometimes', 'nullable', 'string', 'max:50'],
         ];
     }
 

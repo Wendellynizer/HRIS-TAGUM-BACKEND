@@ -201,6 +201,7 @@ class PersonalInfoFactory extends Factory
                     ]),
                     'citizenshipStatus' => '',
                     'birthcountry' => '',
+                    'PhilSysNo' => $this->faker->optional()->numerify('####-####-####-####'),
                 ]);
             }
 

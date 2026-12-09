@@ -60,6 +60,7 @@ class PersonalInfoAdditional extends Model
         'gender',
         'citizenshipStatus',
         'birthcountry',
+        'PhilSysNo',
     ];
 
     public function personalInfo(): BelongsTo

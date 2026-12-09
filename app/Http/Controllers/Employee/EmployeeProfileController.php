@@ -18,7 +18,10 @@ class EmployeeProfileController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $perPage = $request->input('perPage', Constants::RECORDS_PER_PAGE);
+        $perPage = max(1, min(100, $request->integer(
+            'perPage',
+            $request->integer('per_page', Constants::RECORDS_PER_PAGE)
+        )));
 
         $sortBy = $request->input('sortBy', 'Surname');
         $sortColumn = match (strtolower((string) $sortBy)) {
@@ -32,13 +35,12 @@ class EmployeeProfileController extends Controller
 
         $employeeProfiles = PersonalInfo::query()
             ->select([
-                'PMID as id',
+                'PMID',
                 'ControlNo',
-                'ControlNo as control_no',
-                'Surname as surname',
-                'Firstname as firstname',
-                'MIddlename as middlename',
-                'Pics as profile_picture',
+                'Surname',
+                'Firstname',
+                'MIddlename',
+                'Pics',
             ])
             ->with(['latestService' => function ($query) {
                 $query->select([
@@ -71,19 +73,24 @@ class EmployeeProfileController extends Controller
                 });
             })
             ->orderBy($sortColumn, $sortDirection)
-            ->paginate($perPage)
-            ->through(function ($item) {
-                $item->profile_picture = $item->profile_picture
-                    ? Storage::disk('public')->url($item->profile_picture)
-                    : null;
+            ->orderBy('PMID', $sortDirection)
+            ->cursorPaginate($perPage);
 
-                $item->setRelation('services', $item->latestService);
-                unset($item->latestService);
+        $payload = $employeeProfiles->toArray();
+        $payload['data'] = $employeeProfiles->getCollection()->map(fn(PersonalInfo $item) => [
+            'id' => $item->PMID,
+            'ControlNo' => $item->ControlNo,
+            'control_no' => $item->ControlNo,
+            'surname' => $item->Surname,
+            'firstname' => $item->Firstname,
+            'middlename' => $item->MIddlename,
+            'profile_picture' => $item->Pics
+                ? Storage::disk('public')->url($item->Pics)
+                : null,
+            'services' => $item->latestService,
+        ])->values();
 
-                return $item;
-            });
-
-        return response()->json($employeeProfiles);
+        return response()->json($payload);
     }
 
     /**
@@ -98,21 +105,5 @@ class EmployeeProfileController extends Controller
         $employeeDetails->government_record_summary = $service->getGovernmentRecordSummary($employeeDetails->services);
 
         return response()->json(EmployeeProfileResource::make($employeeDetails));
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        // ! hell nah
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        // ! hell nah
     }
 }

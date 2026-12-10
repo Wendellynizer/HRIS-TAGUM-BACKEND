@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Superadmin;
 
 use App\Constants\Constants;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PaginationRequest;
 use App\Http\Resources\ActivityLogResource;
 use App\Models\Activity;
 use App\Models\HrisUser;
@@ -15,10 +16,8 @@ class ActivityLogController extends Controller
     /**
      * Display a listing of activity logs.
      */
-    public function index(Request $request): JsonResponse
+    public function index(PaginationRequest $request): JsonResponse
     {
-        $perPage = max(1, min((int) $request->input('perPage', Constants::RECORDS_PER_PAGE), 100));
-
         $query = Activity::query()
             ->with(['causer'])
             ->latest('id');
@@ -44,12 +43,13 @@ class ActivityLogController extends Controller
             $query->whereDate('created_at', '<=', $request->input('date_to'));
         }
 
-        if ($request->filled('search')) {
-            $search = $request->string('search')->toString();
-            $query->where('description', 'like', "%{$search}%");
-        }
+        $query->applySearch([
+            'log_name',
+            'event',
+            'description',
+        ], $request->validated('search'));
 
-        $logs = $query->paginate($perPage);
+        $logs = $query->smartPaginate();
 
         return response()->json([
             'data' => ActivityLogResource::collection($logs->items()),

@@ -224,7 +224,7 @@ class PersonalInfo extends Model
         return $this->hasMany(Service::class, 'ControlNo', 'ControlNo');
     }
 
-    // TODO: update this to use today is between FromDate and ToDate
+
     public function latestService(): HasOne
     {
         return $this->hasOne(Service::class, 'ControlNo', 'ControlNo')->ofMany('FromDate', 'max');

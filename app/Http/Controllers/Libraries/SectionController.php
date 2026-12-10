@@ -18,22 +18,25 @@ class SectionController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $sections = Section::query()
-            ->apiSort($request, [
-                'office_code' => 'OffCodes',
-                'offcodes' => 'OffCodes',
-                'division_code' => 'DivCodes',
-                'divcodes' => 'DivCodes',
-                'section_code' => 'Codes',
-                'code' => 'Codes',
-                'codes' => 'Codes',
-                'description' => 'Descriptions',
-                'descriptions' => 'Descriptions',
-                'abbr' => 'Abbr',
-                'id' => 'PMID',
-                'pmid' => 'PMID',
-            ], 'description')
-            ->apiPaginate($request)
-            ->through(fn (Section $item) => SectionResource::make($item));
+            ->applySearch([
+                'Codes',
+                'Descriptions',
+            ])
+            ->applySort(
+                allowedColumns: [
+                    'office_code' => 'OffCodes',
+                    'division_code' => 'DivCodes',
+                    'code' => 'Codes',
+                    'description' => 'Descriptions',
+                    'abbr' => 'Abbr',
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Descriptions' => 'asc',
+                ]
+            )
+            ->smartPaginate()
+            ->through(fn(Section $item) => SectionResource::make($item));
 
         return response()->json($sections);
     }

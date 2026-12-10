@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Employee;
 
-use App\Constants\Constants;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PaginationRequest;
 use App\Http\Resources\EmployeeProfile\EmployeeProfileResource;
 use App\Models\PersonalInfo;
 use App\Services\EmployeeProfileService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class EmployeeProfileController extends Controller
@@ -16,23 +15,8 @@ class EmployeeProfileController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): JsonResponse
+    public function index(PaginationRequest $request): JsonResponse
     {
-        $perPage = max(1, min(100, $request->integer(
-            'perPage',
-            $request->integer('per_page', Constants::RECORDS_PER_PAGE)
-        )));
-
-        $sortBy = $request->input('sortBy', 'Surname');
-        $sortColumn = match (strtolower((string) $sortBy)) {
-            'control_no', 'controlno' => 'ControlNo',
-            'firstname' => 'Firstname',
-            default => 'Surname',
-        };
-
-        $sortDirection = strtolower((string) $request->input('sortDirection', 'asc'));
-        $sortDirection = in_array($sortDirection, ['asc', 'desc'], true) ? $sortDirection : 'asc';
-
         $employeeProfiles = PersonalInfo::query()
             ->select([
                 'PMID',
@@ -53,7 +37,6 @@ class EmployeeProfileController extends Controller
                     'xService.ToDate as to_date',
                 ]);
             }])
-            ->filter($request->only(['search', 'control_no', 'surname', 'firstname']))
             ->when($request->boolean('is_active'), function ($query) {
                 $today = now()->toDateString();
 
@@ -72,14 +55,32 @@ class EmployeeProfileController extends Controller
                     $q->where('Office', $office);
                 });
             })
-            ->orderBy($sortColumn, $sortDirection)
-            ->orderBy('PMID', $sortDirection)
-            ->cursorPaginate($perPage);
+            ->applySearch([
+                'ControlNo',
+                'Surname',
+                'Firstname',
+                'MIddlename',
+            ], $request->validated('search'))
+            ->applySort(
+                allowedColumns: [
+                    'control_no' => 'ControlNo',
+                    'surname' => 'Surname',
+                    'firstname' => 'Firstname',
+                    'middlename' => 'MIddlename',
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Surname' => 'asc',
+                    'Firstname' => 'asc',
+                    'MIddlename' => 'asc',
+                    'PMID' => 'asc',
+                ]
+            )
+            ->smartPaginate();
 
         $payload = $employeeProfiles->toArray();
         $payload['data'] = $employeeProfiles->getCollection()->map(fn(PersonalInfo $item) => [
             'id' => $item->PMID,
-            'ControlNo' => $item->ControlNo,
             'control_no' => $item->ControlNo,
             'surname' => $item->Surname,
             'firstname' => $item->Firstname,

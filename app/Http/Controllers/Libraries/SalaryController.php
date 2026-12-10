@@ -18,15 +18,23 @@ class SalaryController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $salaries = Salary::query()
-            ->apiSort($request, [
-                'grade' => 'Grade',
-                'step' => 'Step',
-                'rate' => 'Rate',
-                'id' => 'PMID',
-                'pmid' => 'PMID',
-            ], 'grade')
-            ->orderBy('Step')
-            ->apiPaginate($request)
+            ->applySearch([
+                'Grade',
+                'Step',
+                'Rate',
+            ])
+            ->applySort(
+                allowedColumns: [
+                    'grade' => 'Grade',
+                    'step' => 'Step',
+                    'rate' => 'Rate',
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Step' => 'asc',
+                ]
+            )
+            ->smartPaginate()
             ->through(fn(Salary $item) => SalaryResource::make($item));
 
         return response()->json($salaries);

@@ -18,19 +18,27 @@ class DivisionController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $divisions = Division::query()
-            ->apiSort($request, [
-                'office_code' => 'OffCodes',
-                'offcodes' => 'OffCodes',
-                'code' => 'Codes',
-                'codes' => 'Codes',
-                'description' => 'Descriptions',
-                'descriptions' => 'Descriptions',
-                'abbr' => 'Abbr',
-                'id' => 'PMID',
-                'pmid' => 'PMID',
-            ], 'description')
-            ->apiPaginate($request)
-            ->through(fn (Division $item) => DivisionResource::make($item));
+            ->applySearch([
+                'OffCodes',
+                'Codes',
+                'Descriptions',
+                'Abbr',
+            ])
+            ->applySort(
+                allowedColumns: [
+                    'office_code' => 'OffCodes',
+                    'code' => 'Codes',
+                    'description' => 'Descriptions',
+                    'abbr' => 'Abbr',
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Descriptions' => 'asc',
+                    'Codes' => 'asc'
+                ]
+            )
+            ->smartPaginate()
+            ->through(fn(Division $item) => DivisionResource::make($item));
 
         return response()->json($divisions);
     }

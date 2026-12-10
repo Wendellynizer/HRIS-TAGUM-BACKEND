@@ -8,13 +8,6 @@ use Illuminate\Support\Collection;
 
 class EmployeeProfileService
 {
-    /**
-     * Create a new class instance.
-     */
-    public function __construct()
-    {
-        //
-    }
 
     public function getEmployeeProfileDetails(PersonalInfo $employee)
     {

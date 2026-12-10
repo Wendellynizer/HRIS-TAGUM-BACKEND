@@ -23,9 +23,9 @@ class PaginationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'perPage' => ['nullable', 'integer', 'min:1', 'max:100'],
-            'sortBy' => ['nullable', 'string'],
-            'sortDirection' => ['nullable', 'in:asc,desc,ASC,DESC'],
+            'search' => ['nullable', 'string'],
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'sort' => ['nullable', 'string'],
         ];
     }
 }

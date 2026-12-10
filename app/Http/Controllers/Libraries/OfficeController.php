@@ -18,16 +18,29 @@ class OfficeController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $offices = Office::query()
-            ->apiSort($request, [
-                'code' => 'Codes',
-                'description' => 'Descriptions',
-                'abbr' => 'Abbr',
-                'ncode' => 'NCode',
-                'active' => 'Active',
-                'id' => 'PMID',
-            ], 'Descriptions')
-            ->apiPaginate($request)
-            ->through(fn (Office $item) => OfficeResource::make($item));
+            ->applySearch([
+                'Codes',
+                'Descriptions',
+                'NCode',
+                'Abbr',
+                'Active'
+            ])
+            ->applySort(
+                allowedColumns: [
+                    'code' => 'Codes',
+                    'description' => 'Descriptions',
+                    'abbr' => 'Abbr',
+                    'ncode' => 'NCode',
+                    'active' => 'Active'
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Descriptions' => 'asc',
+                    'Codes' => 'asc',
+                ]
+            )
+            ->smartPaginate()
+            ->through(fn(Office $item) => OfficeResource::make($item));
 
         return response()->json($offices);
     }

@@ -24,9 +24,9 @@ class AnnouncementController extends Controller
             ])
             ->latest('ID')
             ->when($request->filled('search'), function ($query) use ($request) {
-                $query->where('Announcement', 'like', '%'.$request->query('search').'%');
+                $query->where('Announcement', 'like', '%' . $request->query('search') . '%');
             })
-            ->get();
+            ->smartPaginate();
 
         return response()->json([
             'success' => true,
@@ -84,7 +84,7 @@ class AnnouncementController extends Controller
                 'id' => $announcement->ID,
                 'img' => $announcement->img,
                 'announcement_full' => $raw,
-                'date' => $date ? rescue(fn () => Carbon::parse($date)->format('F d, Y'), $date) : null,
+                'date' => $date ? rescue(fn() => Carbon::parse($date)->format('F d, Y'), $date) : null,
                 'announcement' => $text,
             ],
         ], Response::HTTP_OK);

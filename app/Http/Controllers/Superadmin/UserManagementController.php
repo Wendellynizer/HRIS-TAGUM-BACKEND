@@ -2,16 +2,15 @@
 
 namespace App\Http\Controllers\Superadmin;
 
-use App\Constants\Constants;
 use App\Enums\User\UserType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PaginationRequest;
 use App\Http\Requests\User\StoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Resources\User\HrisUserResource;
 use App\Models\HrisUser;
 use App\Services\HrisUserService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class UserManagementController extends Controller
@@ -20,25 +19,8 @@ class UserManagementController extends Controller
         protected HrisUserService $hrisUserService,
     ) {}
 
-    public function index(Request $request): JsonResponse
+    public function index(PaginationRequest $request): JsonResponse
     {
-        $perPage = max(1, min((int) $request->input('perPage', Constants::RECORDS_PER_PAGE), 100));
-
-        $sortBy = $request->input('sortBy', 'lastname');
-        $sortColumn = match (strtolower((string) $sortBy)) {
-            'firstname' => 'firstname',
-            'username' => 'username',
-            'role' => 'role',
-            'status' => 'status',
-            'user_position', 'position' => 'user_position',
-            'last_login_at', 'last_login' => 'last_login_at',
-            'id' => 'id',
-            default => 'lastname',
-        };
-
-        $sortDirection = strtolower((string) $request->input('sortDirection', 'asc'));
-        $sortDirection = in_array($sortDirection, ['asc', 'desc'], true) ? $sortDirection : 'asc';
-
         $users = HrisUser::query()
             ->select([
                 'id',
@@ -52,10 +34,20 @@ class UserManagementController extends Controller
                 'last_login_at',
             ])
             ->where('role', '!=', UserType::SuperAdmin->value)
-            ->filter($request->only(['search', 'username', 'firstname', 'lastname', 'role', 'status']))
-            ->orderBy($sortColumn, $sortDirection)
-            ->paginate($perPage)
-            ->through(fn (HrisUser $item) => HrisUserResource::make($item));
+            ->applySearch(
+                ['username', 'firstname', 'lastname', 'role', 'status'],
+                $request->validated('search')
+            )
+            ->applySort(
+                allowedColumns: ['username', 'firstname', 'lastname', 'role', 'status'],
+                defaultSort: [
+                    'lastname' => 'asc',
+                    'firstname' => 'asc',
+                ],
+                sortColumnString: $request->validated('sort'),
+            )
+            ->smartPaginate()
+            ->through(fn(HrisUser $item) => HrisUserResource::make($item));
 
         return response()->json($users);
     }

@@ -18,12 +18,22 @@ class BranchController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $branches = Branch::query()
-            ->apiSort($request, [
-                'code' => 'Codes',
-                'description' => 'Descriptions',
-            ], 'Descriptions')
-            ->apiPaginate($request)
-            ->through(fn (Branch $item) => BranchResource::make($item));
+            ->applySearch(
+                ['Codes', 'Descriptions'],
+                $request->validated('search')
+            )
+            ->applySort(
+                allowedColumns: [
+                    'code' => 'Codes',
+                    'description' => 'Descriptions',
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Descriptions' => 'asc',
+                ]
+            )
+            ->smartPaginate()
+            ->through(fn(Branch $item) => BranchResource::make($item));
 
         return response()->json($branches);
     }

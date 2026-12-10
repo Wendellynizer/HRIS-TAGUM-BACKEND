@@ -20,9 +20,9 @@ Route::prefix('/pds')
         'isActive',
     ])
     ->group(function () {
-        Route::get('/', [PDSController::class, 'index'])
-            ->middleware('module:employeesPDS,view')
-            ->name('index');
+        // Route::get('/', [PDSController::class, 'index'])
+        //     ->middleware('module:employeesPDS,view')
+        //     ->name('index');
 
         Route::get('/{personalInfo}', [PDSController::class, 'show'])
             ->middleware('module:employeesPDS,view')

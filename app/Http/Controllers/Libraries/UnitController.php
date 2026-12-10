@@ -18,24 +18,30 @@ class UnitController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $units = Unit::query()
-            ->apiSort($request, [
-                'office_code' => 'OffCodes',
-                'offcodes' => 'OffCodes',
-                'division_code' => 'DivCodes',
-                'divcodes' => 'DivCodes',
-                'section_code' => 'SecCodes',
-                'seccodes' => 'SecCodes',
-                'unit_code' => 'Codes',
-                'code' => 'Codes',
-                'codes' => 'Codes',
-                'description' => 'Descriptions',
-                'descriptions' => 'Descriptions',
-                'abbr' => 'Abbr',
-                'id' => 'PMID',
-                'pmid' => 'PMID',
-            ], 'description')
-            ->apiPaginate($request)
-            ->through(fn (Unit $item) => UnitResource::make($item));
+            ->applySearch([
+                'OffCodes',
+                'DivCodes',
+                'SecCodes',
+                'Codes',
+                'Descriptions',
+                'Abbr'
+            ])
+            ->applySort(
+                allowedColumns: [
+                    'office_code' => 'OffCodes',
+                    'division_code' => 'DivCodes',
+                    'section_code' => 'SecCodes',
+                    'code' => 'Codes',
+                    'description' => 'Descriptions',
+                    'abbr' => 'Abbr',
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Descriptions' => 'asc',
+                ]
+            )
+            ->smartPaginate()
+            ->through(fn(Unit $item) => UnitResource::make($item));
 
         return response()->json($units);
     }

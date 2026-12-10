@@ -18,16 +18,22 @@ class EligibilityController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $eligibilities = CivilService::query()
-            ->apiSort($request, [
-                'code' => 'Codes',
-                'codes' => 'Codes',
-                'description' => 'Descriptions',
-                'descriptions' => 'Descriptions',
-                'id' => 'PMID',
-                'pmid' => 'PMID',
-            ], 'description')
-            ->apiPaginate($request)
-            ->through(fn (CivilService $item) => EligibilityResource::make($item));
+            ->applySearch([
+                'Codes',
+                'Descriptions',
+            ])
+            ->applySort(
+                allowedColumns: [
+                    'code' => 'Codes',
+                    'description' => 'Descriptions',
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Descriptions' => 'asc',
+                ]
+            )
+            ->smartPaginate()
+            ->through(fn(CivilService $item) => EligibilityResource::make($item));
 
         return response()->json($eligibilities);
     }

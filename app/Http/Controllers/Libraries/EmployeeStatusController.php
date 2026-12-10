@@ -24,15 +24,21 @@ class EmployeeStatusController extends Controller
     {
         $statuses = EmployeeStatus::query()
             ->whereNotIn('Descriptions', self::EXCLUDED_STATUS)
-            ->apiSort($request, [
-                'code' => 'Codes',
-                'codes' => 'Codes',
-                'description' => 'Descriptions',
-                'descriptions' => 'Descriptions',
-                'id' => 'PMID',
-                'pmid' => 'PMID',
-            ], 'description')
-            ->apiPaginate($request)
+            ->applySearch([
+                'Codes',
+                'Descriptions',
+            ])
+            ->applySort(
+                allowedColumns: [
+                    'code' => 'Codes',
+                    'description' => 'Descriptions',
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Descriptions' => 'asc',
+                ]
+            )
+            ->smartPaginate()
             ->through(fn(EmployeeStatus $item) => EmployeeStatusResource::make($item));
 
         return response()->json($statuses);

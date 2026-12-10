@@ -23,7 +23,7 @@ class SalaryAdjustmentNoticeController extends Controller
                 'Name1 as fullname',
                 'Designation as designation'
             )
-            ->apiPaginate($request);
+            ->smartPaginate();
 
         return response()->json($employees);
     }

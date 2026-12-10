@@ -21,14 +21,25 @@ class DesignationController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $designations = Designation::query()
-            ->apiSort($request, [
-                'code' => 'Codes',
-                'description' => 'Descriptions',
-                'status' => 'Status',
-                'grade' => 'Grade',
-                'id' => 'PMID',
-            ], 'Descriptions')
-            ->apiPaginate($request);
+            ->applySearch([
+                'Codes',
+                'Descriptions',
+                'Status',
+                'Grade'
+            ], $request->validated('search'))
+            ->applySort(
+                allowedColumns: [
+                    'code' => 'Codes',
+                    'description' => 'Descriptions',
+                    'status' => 'Status',
+                    'grade' => 'Grade',
+                ],
+                sortColumnString: $request->validated('sort'),
+                defaultSort: [
+                    'Descriptions' => 'asc',
+                ]
+            )
+            ->smartPaginate();
 
         $this->attachMonthlySalaries($designations->getCollection());
 

@@ -60,7 +60,7 @@ class SalaryScheduleController extends Controller
             ->groupBy('Status', 'Grade', 'Tranche', 'EffectivityDate', 'IssuanceReference')
             ->orderBy('Grade');
 
-        $paginated = $query->apiPaginate($request);
+        $paginated = $query->smartPaginate($request);
 
         return response()->json([
             'issuance_tranche_filter' => $this->getIssuanceTrancheLookup(),

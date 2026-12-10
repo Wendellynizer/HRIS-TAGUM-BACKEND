@@ -18,26 +18,50 @@ class UnitController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $units = Unit::query()
+            ->leftJoin('yOffice', 'yOffice.Codes', '=', 'yUnit.OffCodes')
+            ->leftJoin('yDivision', function ($join) {
+                $join->on('yDivision.Codes', '=', 'yUnit.DivCodes')
+                    ->on('yDivision.OffCodes', '=', 'yUnit.OffCodes');
+            })
+            ->leftJoin('ySection', function ($join) {
+                $join->on('ySection.Codes', '=', 'yUnit.SecCodes')
+                    ->on('ySection.DivCodes', '=', 'yUnit.DivCodes')
+                    ->on('ySection.OffCodes', '=', 'yUnit.OffCodes');
+            })
+            ->select([
+                'yUnit.*',
+                'yOffice.Descriptions as office_name',
+                'yDivision.Descriptions as division_name',
+                'ySection.Descriptions as section_name',
+            ])
             ->applySearch([
-                'OffCodes',
-                'DivCodes',
-                'SecCodes',
-                'Codes',
-                'Descriptions',
-                'Abbr'
+                'yUnit.OffCodes',
+                'yUnit.DivCodes',
+                'yUnit.SecCodes',
+                'yUnit.Codes',
+                'yUnit.Descriptions',
+                'yUnit.Abbr',
+                'yOffice.Descriptions',
+                'yOffice.Abbr',
+                'yDivision.Descriptions',
+                'ySection.Descriptions',
             ])
             ->applySort(
                 allowedColumns: [
-                    'office_code' => 'OffCodes',
-                    'division_code' => 'DivCodes',
-                    'section_code' => 'SecCodes',
-                    'code' => 'Codes',
-                    'description' => 'Descriptions',
-                    'abbr' => 'Abbr',
+                    'office_code' => 'yUnit.OffCodes',
+                    'office_name' => 'yOffice.Descriptions',
+                    'division_code' => 'yUnit.DivCodes',
+                    'division_name' => 'yDivision.Descriptions',
+                    'section_code' => 'yUnit.SecCodes',
+                    'section_name' => 'ySection.Descriptions',
+                    'code' => 'yUnit.Codes',
+                    'unit_code' => 'yUnit.Codes',
+                    'description' => 'yUnit.Descriptions',
+                    'abbr' => 'yUnit.Abbr',
                 ],
                 sortColumnString: $request->validated('sort'),
                 defaultSort: [
-                    'Descriptions' => 'asc',
+                    'yUnit.Descriptions' => 'asc',
                 ]
             )
             ->smartPaginate()

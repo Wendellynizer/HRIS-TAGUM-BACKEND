@@ -17,7 +17,9 @@ class SectionResource extends JsonResource
         return [
             'id' => $this->PMID,
             'office_code' => $this->OffCodes,
+            'office_name' => $this->office_name ?? $this->office?->Descriptions,
             'division_code' => $this->DivCodes,
+            'division_name' => $this->division_name ?? $this->division?->Descriptions,
             'section_code' => $this->Codes,
             'description' => $this->Descriptions,
             'abbr' => $this->Abbr,

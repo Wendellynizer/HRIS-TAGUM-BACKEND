@@ -36,16 +36,22 @@ class QueryMixins
             if (blank($term) || empty($searchableColumns)) return $this;
 
             return $this->where(function (Builder $query) use ($searchableColumns, $term) {
+                $model = $this->getModel();
+
                 foreach ($searchableColumns as $column) {
                     if (str_contains($column, '.')) {
-                        // Handle relationship search: 'author.name' -> whereHas('author', ...)
                         [$relation, $relColumn] = explode('.', $column, 2);
-                        $query->orWhereHas($relation, function (Builder $q) use ($relColumn, $term) {
-                            $q->where($relColumn, 'LIKE', "{$term}%");
-                        });
-                    } else {
-                        $query->orWhere($column, 'LIKE', "{$term}%");
+
+                        if (method_exists($model, $relation)) {
+                            // Handle relationship search: 'author.name' -> whereHas('author', ...)
+                            $query->orWhereHas($relation, function (Builder $q) use ($relColumn, $term) {
+                                $q->where($relColumn, 'LIKE', "{$term}%");
+                            });
+                            continue;
+                        }
                     }
+
+                    $query->orWhere($column, 'LIKE', "{$term}%");
                 }
             });
         };

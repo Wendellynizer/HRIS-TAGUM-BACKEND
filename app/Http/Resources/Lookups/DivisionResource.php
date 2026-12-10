@@ -17,6 +17,7 @@ class DivisionResource extends JsonResource
         return [
             'id' => $this->PMID,
             'office_code' => $this->OffCodes,
+            'office_name' => $this->office_name ?? $this->office?->Descriptions,
             'code' => $this->Codes,
             'description' => $this->Descriptions,
             'abbr' => $this->Abbr,

@@ -18,21 +18,40 @@ class SectionController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $sections = Section::query()
+            ->leftJoin('yOffice', 'yOffice.Codes', '=', 'ySection.OffCodes')
+            ->leftJoin('yDivision', function ($join) {
+                $join->on('yDivision.Codes', '=', 'ySection.DivCodes')
+                    ->on('yDivision.OffCodes', '=', 'ySection.OffCodes');
+            })
+            ->select([
+                'ySection.*',
+                'yOffice.Descriptions as office_name',
+                'yDivision.Descriptions as division_name',
+            ])
             ->applySearch([
-                'Codes',
-                'Descriptions',
+                'ySection.OffCodes',
+                'ySection.DivCodes',
+                'ySection.Codes',
+                'ySection.Descriptions',
+                'ySection.Abbr',
+                'yOffice.Descriptions',
+                'yOffice.Abbr',
+                'yDivision.Descriptions',
             ])
             ->applySort(
                 allowedColumns: [
-                    'office_code' => 'OffCodes',
-                    'division_code' => 'DivCodes',
-                    'code' => 'Codes',
-                    'description' => 'Descriptions',
-                    'abbr' => 'Abbr',
+                    'office_code' => 'ySection.OffCodes',
+                    'office_name' => 'yOffice.Descriptions',
+                    'division_code' => 'ySection.DivCodes',
+                    'division_name' => 'yDivision.Descriptions',
+                    'code' => 'ySection.Codes',
+                    'section_code' => 'ySection.Codes',
+                    'description' => 'ySection.Descriptions',
+                    'abbr' => 'ySection.Abbr',
                 ],
                 sortColumnString: $request->validated('sort'),
                 defaultSort: [
-                    'Descriptions' => 'asc',
+                    'ySection.Descriptions' => 'asc',
                 ]
             )
             ->smartPaginate()

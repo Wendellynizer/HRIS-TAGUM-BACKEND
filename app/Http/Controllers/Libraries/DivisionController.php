@@ -18,23 +18,31 @@ class DivisionController extends Controller
     public function index(PaginationRequest $request): JsonResponse
     {
         $divisions = Division::query()
+            ->leftJoin('yOffice', 'yOffice.Codes', '=', 'yDivision.OffCodes')
+            ->select([
+                'yDivision.*',
+                'yOffice.Descriptions as office_name',
+            ])
             ->applySearch([
-                'OffCodes',
-                'Codes',
-                'Descriptions',
-                'Abbr',
+                'yDivision.OffCodes',
+                'yDivision.Codes',
+                'yDivision.Descriptions',
+                'yDivision.Abbr',
+                'yOffice.Descriptions',
+                'yOffice.Abbr',
             ])
             ->applySort(
                 allowedColumns: [
-                    'office_code' => 'OffCodes',
-                    'code' => 'Codes',
-                    'description' => 'Descriptions',
-                    'abbr' => 'Abbr',
+                    'office_code' => 'yDivision.OffCodes',
+                    'office_name' => 'yOffice.Descriptions',
+                    'code' => 'yDivision.Codes',
+                    'description' => 'yDivision.Descriptions',
+                    'abbr' => 'yDivision.Abbr',
                 ],
                 sortColumnString: $request->validated('sort'),
                 defaultSort: [
-                    'Descriptions' => 'asc',
-                    'Codes' => 'asc'
+                    'yDivision.Descriptions' => 'asc',
+                    'yDivision.Codes' => 'asc',
                 ]
             )
             ->smartPaginate()

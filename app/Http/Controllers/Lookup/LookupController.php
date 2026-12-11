@@ -20,6 +20,7 @@ use App\Models\Salary;
 use App\Models\SalarySchedule;
 use App\Models\Section;
 use App\Models\Service;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -65,32 +66,40 @@ class LookupController extends Controller
         return response()->json($educations);
     }
 
-    /**
-     * lookups.offices.
-     *
-     * @response array{
-     *      id: int,
-     *      code: string,
-     *      description: string,
-     *      abbr: string,
-     *      ncode: string,
-     *      active: bool,
-     *      divisions: array{
-     *          id: int,
-     *          office_code: string,
-     *          code: string,
-     *          description: string,
-     *          abbr: string
-     *      }
-     * }
-     */
-    public function offices(): JsonResponse
+
+    public function offices(Request $request): JsonResponse
     {
+        $validated = $request->validate($this->serviceFilterRules());
+        $hasFilter = $this->hasServiceFilters($validated);
+
         $offices = Office::query()
-            // ->when($request->has('active'), fn ($query) => $query->where('Active', $request->boolean('active')))
-            ->with(['divisions'])
+            ->when($hasFilter, function ($query) use ($validated) {
+                $serviceOffices = Service::query()
+                    ->whereNotNull('Office')
+                    ->tap(fn($q) => $this->applyServiceFilters($q, $validated))
+                    ->select('Office')
+                    ->distinct();
+
+                $query->whereIn('Descriptions', $serviceOffices);
+            })
+            ->with([
+                'divisions' => function ($query) use ($hasFilter, $validated) {
+                    $query->when($hasFilter, function ($q) use ($validated) {
+                        $q->whereExists(function ($sub) use ($validated) {
+                            $sub->selectRaw(1)
+                                ->from('xService')
+                                ->join('yOffice', 'yOffice.Descriptions', '=', 'xService.Office')
+                                ->whereColumn('yOffice.Codes', 'yDivision.OffCodes')
+                                ->whereNotNull('xService.Divisions')
+                                ->whereColumn('xService.Divisions', 'yDivision.Descriptions')
+                                ->tap(fn($sq) => $this->applyServiceFilters($sq, $validated));
+                        });
+                    })->orderBy('Descriptions');
+                },
+            ])
             ->orderBy('Descriptions')
             ->get();
+
 
         return response()->json(OfficeResource::collection($offices));
     }
@@ -117,15 +126,59 @@ class LookupController extends Controller
     public function sections(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'office_code' => 'nullable|string',
-            'division_code' => 'nullable|string',
+            ...$this->serviceFilterRules(requireStatus: false),
+            'office_code' => ['nullable', 'string'],
+            'division_code' => ['nullable', 'string'],
+            'office' => ['nullable', 'string'],
+            'division' => ['nullable', 'string'],
         ]);
 
         $officeCode = $validated['office_code'] ?? '';
         $divisionCode = $validated['division_code'] ?? '';
+        $hasFilter = $this->hasServiceFilters($validated);
+
+        $officeName = filled($validated['office'] ?? null)
+            ? $validated['office']
+            : (filled($officeCode) ? Office::where('Codes', $officeCode)->value('Descriptions') : null);
+
+        $divisionName = filled($validated['division'] ?? null)
+            ? $validated['division']
+            : (filled($officeCode) && filled($divisionCode)
+                ? Division::where('OffCodes', $officeCode)->where('Codes', $divisionCode)->value('Descriptions')
+                : null);
+
+        if ($hasFilter) {
+            if ((filled($officeCode) && ! filled($officeName)) || (filled($divisionCode) && ! filled($divisionName))) {
+                return response()->json([]);
+            }
+
+            $sections = Service::query()
+                ->select([
+                    'SecCode as section_code',
+                    'Sections as description',
+                ])
+                ->whereNotNull('Sections')
+                ->where('Sections', '!=', '')
+                ->when(filled($officeName), fn($q) => $q->where('Office', $officeName))
+                ->when(filled($divisionName), fn($q) => $q->where('Divisions', $divisionName))
+                ->tap(fn($q) => $this->applyServiceFilters($q, $validated))
+                ->distinct()
+                ->orderBy('Sections')
+                ->get()
+                ->map(fn($row) => [
+                    'office_code' => $officeCode ?: null,
+                    'office_name' => $officeName,
+                    'division_code' => $divisionCode ?: null,
+                    'division_name' => $divisionName,
+                    'section_code' => $row->section_code,
+                    'description' => $row->description,
+                ]);
+
+            return response()->json($sections);
+        }
 
         $sections = Section::query()
-            ->when($officeCode, function ($query) use ($officeCode, $divisionCode) {
+            ->when(filled($officeCode), function ($query) use ($officeCode, $divisionCode) {
                 return $query
                     ->where('OffCodes', $officeCode)
                     ->where('DivCodes', $divisionCode);
@@ -134,6 +187,65 @@ class LookupController extends Controller
             ->get();
 
         return response()->json(SectionResource::collection($sections));
+    }
+
+    /**
+     * @return array<string, array<int, string>>
+     */
+    private function serviceFilterRules(bool $requireStatus = true): array
+    {
+        $statusPrefix = $requireStatus ? ['status'] : [];
+
+        return [
+            'status' => array_values(array_filter([
+                'nullable',
+                $requireStatus ? 'required_with:charge,appointment_from,appointment_to' : null,
+                'in:CONTRACTUAL,HONORARIUM',
+            ])),
+            'charge' => [
+                'nullable',
+                'required_with:' . implode(',', [...$statusPrefix, 'appointment_from', 'appointment_to']),
+                'string',
+            ],
+            'appointment_from' => [
+                'nullable',
+                'required_with:' . implode(',', [...$statusPrefix, 'charge', 'appointment_to']),
+                'date',
+            ],
+            'appointment_to' => [
+                'nullable',
+                'required_with:' . implode(',', [...$statusPrefix, 'charge', 'appointment_from']),
+                'date',
+                'after_or_equal:appointment_from',
+            ],
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $validated
+     */
+    private function hasServiceFilters(array $validated): bool
+    {
+        return filled($validated['status'] ?? null)
+            || filled($validated['charge'] ?? null)
+            || filled($validated['appointment_from'] ?? null)
+            || filled($validated['appointment_to'] ?? null);
+    }
+
+    /**
+     * @param array<string, mixed> $validated
+     */
+    private function applyServiceFilters($query, array $validated): void
+    {
+        $status = $validated['status'] ?? null;
+        $charge = $validated['charge'] ?? null;
+        $appointmentFrom = $validated['appointment_from'] ?? null;
+        $appointmentTo = $validated['appointment_to'] ?? null;
+
+        $query->when(filled($status), fn($q) => $q->where('xService.Status', $status))
+            ->when(filled($charge), fn($q) => $q->where('xService.Charges', $charge))
+            ->when(filled($appointmentFrom), fn($q) => $q->where('xService.FromDate', '>=', $appointmentFrom))
+            ->when(filled($appointmentTo), fn($q) => $q->where('xService.ToDate', '<=', $appointmentTo));
     }
 
     /**
@@ -216,9 +328,9 @@ class LookupController extends Controller
             ->distinct()
             ->orderBy('SepCause')
             ->pluck('SepCause')
-            ->map(fn ($c) => trim((string) $c))
+            ->map(fn($cause) => trim((string) $cause))
             ->unique()
-            ->reject(fn ($c) => strtoupper($c) === 'NONE' || $c === '')
+            ->reject(fn($cause) => strtoupper($cause) === 'NONE' || $cause === '')
             ->prepend('NONE')
             ->values();
 
@@ -235,11 +347,24 @@ class LookupController extends Controller
         return response()->json($funds);
     }
 
-    public function contractualCharges(): JsonResponse
+    public function contractualCharges(Request $request): JsonResponse
     {
+        $validated = $request->validate([
+            'appointment_from' => ['nullable', 'date'],
+            'appointment_to' => ['nullable', 'date'],
+        ]);
+
+
+        $hasFilter = array_filter($validated, fn($value) => filled($value)) !== [];
+
         $charges = Service::query()
+            ->when($hasFilter, function ($query) use ($validated) {
+                $query->where('FromDate', '>=', $validated['appointment_from']);
+                $query->where('ToDate', '<=', $validated['appointment_to']);
+                return $query;
+            })
+            ->whereIn('Charges', ['JOB ORDER', 'CONTRACTUAL'])
             ->whereNotNull('Charges')
-            ->whereNot('Charges', 'like', 'HON%')
             ->select('Charges')
             ->distinct()
             ->orderBy('Charges')

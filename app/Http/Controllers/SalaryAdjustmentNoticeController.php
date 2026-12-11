@@ -15,14 +15,32 @@ use Illuminate\Support\Facades\DB;
 
 class SalaryAdjustmentNoticeController extends Controller
 {
-    public function index(PaginationRequest $request): JsonResponse
+    private const REGULAR_STATUS = ['REGULAR', 'PERMANENT', 'ELECTIVE', 'CO-TERMINOUS', 'APPOINTED', 'TEMPORARY'];
+
+    private const ELIGIBLE_STATUS = [...self::REGULAR_STATUS, 'CASUAL'];
+
+    public function index(Request $request): JsonResponse
     {
+        $validated = $request->validate([
+            'status' => ['nullable', 'string', 'in:all,regular,casual'],
+        ]);
+
+        $status = $validated['status'] ?? 'all';
+
         $employees = ActiveEmployee::query()
             ->select(
                 'ControlNo as control_no',
                 'Name1 as fullname',
                 'Designation as designation'
             )
+            ->whereIn('Status', self::ELIGIBLE_STATUS)
+            ->when($status === 'regular', function ($query) {
+                return $query->whereIn('Status', self::REGULAR_STATUS);
+            })
+            ->when($status === 'casual', function ($query) {
+                return $query->where('Status', 'CASUAL');
+            })
+            ->orderBy('Name1')
             ->smartPaginate();
 
         return response()->json($employees);

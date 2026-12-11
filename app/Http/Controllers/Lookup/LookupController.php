@@ -400,7 +400,8 @@ class LookupController extends Controller
     public function contractualCharges(Request $request): JsonResponse
     {
         $charges = $this->filteredChargesQuery($request)
-            ->whereIn('Charges', ['JOB ORDER', 'CONTRACTUAL'])
+            ->whereIn('Status', ['JOB ORDER', 'CONTRACTUAL'])
+            ->where('Charges', '!=', '')
             ->pluck('Charges');
 
         return response()->json($charges);

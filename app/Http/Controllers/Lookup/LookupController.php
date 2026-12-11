@@ -200,9 +200,10 @@ class LookupController extends Controller
             'status' => array_values(array_filter([
                 'nullable',
                 $requireStatus ? 'required_with:charge,appointment_from,appointment_to' : null,
-                'in:CONTRACTUAL,HONORARIUM',
+                'in:CONTRACTUAL,HONORARIUM,CASUAL',
             ])),
             'charge' => [
+                'exclude_if:status,CASUAL',
                 'nullable',
                 'required_with:' . implode(',', [...$statusPrefix, 'appointment_from', 'appointment_to']),
                 'string',
@@ -349,44 +350,45 @@ class LookupController extends Controller
 
     public function contractualCharges(Request $request): JsonResponse
     {
-        $validated = $request->validate([
-            'appointment_from' => ['nullable', 'date'],
-            'appointment_to' => ['nullable', 'date'],
-        ]);
-
-
-        $hasFilter = array_filter($validated, fn($value) => filled($value)) !== [];
-
-        $charges = Service::query()
-            ->when($hasFilter, function ($query) use ($validated) {
-                $query->where('FromDate', '>=', $validated['appointment_from']);
-                $query->where('ToDate', '<=', $validated['appointment_to']);
-                return $query;
-            })
+        $charges = $this->filteredChargesQuery($request)
             ->whereIn('Charges', ['JOB ORDER', 'CONTRACTUAL'])
-            ->whereNotNull('Charges')
-            ->select('Charges')
-            ->distinct()
-            ->orderBy('Charges')
             ->pluck('Charges');
 
         return response()->json($charges);
     }
 
-    public function honorariumCharges(): JsonResponse
+    public function honorariumCharges(Request $request): JsonResponse
     {
-        $charges = Service::query()
-            ->whereNotNull('Charges')
+        $charges = $this->filteredChargesQuery($request)
             ->where(function ($q) {
                 $q->where('Charges', 'like', 'HON%')
                     ->orWhere('Charges', 'like', 'HMO%');
             })
-            ->select('Charges')
-            ->distinct()
-            ->orderBy('Charges')
             ->pluck('Charges')
             ->prepend('0');
 
         return response()->json($charges);
+    }
+
+    private function filteredChargesQuery(Request $request)
+    {
+        $validated = $request->validate([
+            'appointment_from' => ['nullable', 'date'],
+            'appointment_to' => ['nullable', 'date'],
+        ]);
+
+        return Service::query()
+            ->when(
+                filled($validated['appointment_from'] ?? null),
+                fn($query) => $query->where('FromDate', '>=', $validated['appointment_from'])
+            )
+            ->when(
+                filled($validated['appointment_to'] ?? null),
+                fn($query) => $query->where('ToDate', '<=', $validated['appointment_to'])
+            )
+            ->whereNotNull('Charges')
+            ->select('Charges')
+            ->distinct()
+            ->orderBy('Charges');
     }
 }

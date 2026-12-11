@@ -23,6 +23,7 @@ Route::prefix('lookups')
 
         Route::get('/status', [LookupController::class, 'employeeStatuses'])->name('status');
         Route::get('/offices', [LookupController::class, 'offices'])->name('offices');
+        Route::get('/office-assignments', [LookupController::class, 'officeAssignments'])->name('office-assignments');
         Route::get('/sections', [LookupController::class, 'sections'])->name('sections');
 
         Route::get('/salary-schedules', [LookupController::class, 'salarySchedules'])->name('salary-schedules');

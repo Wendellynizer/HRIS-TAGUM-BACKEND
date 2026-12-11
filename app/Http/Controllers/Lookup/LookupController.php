@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Lookup;
 
+use App\Enums\PlantCodeType;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Lookups\DesignationResource;
 use App\Http\Resources\Lookups\DivisionResource;
@@ -16,13 +17,17 @@ use App\Models\Education;
 use App\Models\EmployeeStatus;
 use App\Models\Fund;
 use App\Models\Office;
+use App\Models\PlantCodeItem\ContractualPlantCode;
+use App\Models\PlantCodeItem\HonorariumPlantCode;
 use App\Models\Salary;
 use App\Models\SalarySchedule;
 use App\Models\Section;
 use App\Models\Service;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class LookupController extends Controller
 {
@@ -336,6 +341,50 @@ class LookupController extends Controller
             ->values();
 
         return response()->json($sepCauses);
+    }
+
+    public function officeAssignments(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'status' => ['nullable', Rule::enum(PlantCodeType::class)],
+        ]);
+
+        $status = isset($validated['status'])
+            ? PlantCodeType::from($validated['status'])
+            : null;
+
+        if ($status === PlantCodeType::Casual) {
+            return response()->json([]);
+        }
+
+        $query = match ($status) {
+            PlantCodeType::Contractual => $this->headingQuery(ContractualPlantCode::class)->distinct(),
+            PlantCodeType::Honorarium => $this->headingQuery(HonorariumPlantCode::class)->distinct(),
+            null => $this->headingQuery(ContractualPlantCode::class)
+                ->union($this->headingQuery(HonorariumPlantCode::class)),
+        };
+
+        $headings = $query
+            ->orderBy('Heading')
+            ->pluck('Heading')
+            ->map(fn($heading) => trim((string) $heading))
+            ->filter(fn($heading) => $heading !== '')
+            ->unique()
+            ->sort(SORT_STRING | SORT_FLAG_CASE)
+            ->values();
+
+        return response()->json($headings);
+    }
+
+    /**
+     * @param class-string<ContractualPlantCode|HonorariumPlantCode> $modelClass
+     */
+    private function headingQuery(string $modelClass): Builder
+    {
+        return $modelClass::query()
+            ->select('Heading')
+            ->whereNotNull('Heading')
+            ->where('Heading', '!=', '');
     }
 
     public function funds(): JsonResponse

@@ -41,10 +41,18 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/') . '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
+        ],
+
+        'external_storage' => [
+            'driver' => 'local',
+            'root' => env('EXTERNAL_FILE_STORAGE_PATH'),
+            'url' => env('APP_URL') . '/documents',
+            'visibility' => 'public',
+            'throw' => true
         ],
 
         's3' => [
@@ -75,6 +83,7 @@ return [
 
     'links' => [
         public_path('storage') => storage_path('app/public'),
+        public_path('documents') => env('EXTERNAL_FILE_STORAGE_PATH'),
     ],
 
 ];

@@ -76,11 +76,11 @@ class PDSService
     public function uploadPhoto(PersonalInfo $personalInfo, UploadedFile $file): PersonalInfo
     {
         // Delete old if exists
-        if ($personalInfo->Pics && Storage::disk('public')->exists($personalInfo->Pics)) {
-            Storage::disk('public')->delete($personalInfo->Pics);
+        if ($personalInfo->Pics && Storage::disk('external_storage')->exists($personalInfo->Pics)) {
+            Storage::disk('external_storage ')->delete($personalInfo->Pics);
         }
 
-        $path = $file->store('pds-profile-photo', 'public');
+        $path = $file->store('pds-profile-photo', 'external_storage');
 
         $this->repository->updatePhoto($personalInfo, $path);
 
@@ -90,8 +90,8 @@ class PDSService
     public function delete(PersonalInfo $personalInfo): bool
     {
         return DB::transaction(function () use ($personalInfo): bool {
-            if ($personalInfo->Pics && Storage::disk('public')->exists($personalInfo->Pics)) {
-                Storage::disk('public')->delete($personalInfo->Pics);
+            if ($personalInfo->Pics && Storage::disk('external_storage')->exists($personalInfo->Pics)) {
+                Storage::disk('external_storage')->delete($personalInfo->Pics);
             }
 
             return $this->repository->delete($personalInfo);
@@ -101,8 +101,8 @@ class PDSService
 
     public function deletePhoto(PersonalInfo $personalInfo): PersonalInfo
     {
-        if ($personalInfo->Pics && Storage::disk('public')->exists($personalInfo->Pics)) {
-            Storage::disk('public')->delete($personalInfo->Pics);
+        if ($personalInfo->Pics && Storage::disk('external_storage')->exists($personalInfo->Pics)) {
+            Storage::disk('external_storage')->delete($personalInfo->Pics);
         }
 
         $this->repository->updatePhoto($personalInfo, null);

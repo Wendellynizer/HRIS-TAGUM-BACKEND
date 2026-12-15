@@ -23,6 +23,7 @@ require __DIR__ . '/api/notices.php';
 require __DIR__ . '/api/renewal.php';
 require __DIR__ . '/api/appointments.php';
 require __DIR__ . '/api/drafts.php';
+require __DIR__ . '/api/documents.php';
 
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1')

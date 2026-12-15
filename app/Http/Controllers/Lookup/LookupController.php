@@ -13,6 +13,7 @@ use App\Models\Branch;
 use App\Models\CivilService;
 use App\Models\Designation;
 use App\Models\Division;
+use App\Models\DocumentCategory;
 use App\Models\Education;
 use App\Models\EmployeeStatus;
 use App\Models\Fund;
@@ -418,6 +419,17 @@ class LookupController extends Controller
             ->prepend('0');
 
         return response()->json($charges);
+    }
+
+    public function documentCategories(): JsonResponse
+    {
+        $categories = DocumentCategory::query()
+            ->where('is_active', true)
+            ->select(['id', 'key_name', 'name'])
+            ->orderBy('name')
+            ->get();
+
+        return response()->json($categories);
     }
 
     private function filteredChargesQuery(Request $request)

@@ -38,7 +38,7 @@ class EmployeeProfileResource extends JsonResource
             'id' => $this->PMID,
             'control_no' => $this->ControlNo,
             'profile_picture' => $this->Pics
-                ? Storage::disk('public')->url($this->Pics)
+                ? Storage::disk('external_storage')->url($this->Pics)
                 : null,
             'fullname' => $fullname,
             'sex' => $this->Sex,
@@ -51,8 +51,8 @@ class EmployeeProfileResource extends JsonResource
             'mother_fullname' => $motherFullname,
             'educations' => $this->whenLoaded(
                 'educations',
-                fn () => $this->educations->map(
-                    fn ($item) => [
+                fn() => $this->educations->map(
+                    fn($item) => [
                         'id' => $item->PMID,
                         'control_no' => $item->ControlNo,
                         'education' => $item->Education,
@@ -65,8 +65,8 @@ class EmployeeProfileResource extends JsonResource
 
             'civil_services' => $this->whenLoaded(
                 'civilServices',
-                fn () => $this->civilServices->map(
-                    fn ($item) => [
+                fn() => $this->civilServices->map(
+                    fn($item) => [
                         'id' => $item->PMID,
                         'control_no' => $item->ControlNo,
                         'civil_serve' => $item->CivilServe,
@@ -78,8 +78,8 @@ class EmployeeProfileResource extends JsonResource
 
             'eligibilities' => $this->whenLoaded(
                 'civilServices',
-                fn () => $this->civilServices->map(
-                    fn ($item) => [
+                fn() => $this->civilServices->map(
+                    fn($item) => [
                         'id' => $item->PMID,
                         'control_no' => $item->ControlNo,
                         'civil_serve' => $item->CivilServe,
@@ -91,8 +91,8 @@ class EmployeeProfileResource extends JsonResource
 
             'trainings' => $this->whenLoaded(
                 'trainings',
-                fn () => $this->trainings->map(
-                    fn ($item) => [
+                fn() => $this->trainings->map(
+                    fn($item) => [
                         'id' => $item->PMID,
                         'control_no' => $item->ControlNo,
                         'training' => $item->Training,
@@ -109,8 +109,8 @@ class EmployeeProfileResource extends JsonResource
 
             'remarks' => $this->whenLoaded(
                 'remarks',
-                fn () => $this->remarks->map(
-                    fn ($item) => [
+                fn() => $this->remarks->map(
+                    fn($item) => [
                         'id' => $item->ID,
                         'control_no' => $item->Controlno,
                         'remarks' => $item->Remarks,
@@ -138,14 +138,14 @@ class EmployeeProfileResource extends JsonResource
     protected function formatFullName(?string $firstName, ?string $middleName, ?string $lastName): ?string
     {
         $middleInitial = filled($middleName)
-            ? strtoupper(mb_substr(trim($middleName), 0, 1)).'.'
+            ? strtoupper(mb_substr(trim($middleName), 0, 1)) . '.'
             : null;
 
         $parts = array_filter([
             trim($firstName ?? ''),
             $middleInitial,
             trim($lastName ?? ''),
-        ], fn (?string $part): bool => filled($part));
+        ], fn(?string $part): bool => filled($part));
 
         return ! empty($parts) ? implode(' ', $parts) : null;
     }
@@ -174,14 +174,14 @@ class EmployeeProfileResource extends JsonResource
             trim((string) ($get('Rhouse') ?? $get('rhouse') ?? '')),
             trim((string) ($get('Rstreet') ?? $get('rstreet') ?? '')),
             trim((string) ($get('Rsubdivision') ?? $get('rsubdivision') ?? '')),
-        ], fn (string $val): bool => filled($val))));
+        ], fn(string $val): bool => filled($val))));
 
         $addressParts = array_filter([
             $streetPart,
             trim((string) ($get('Rbarangay') ?? $get('rbarangay') ?? '')),
             trim((string) ($get('Rcity') ?? $get('rcity') ?? '')),
             trim((string) ($get('Rprovince') ?? $get('rprovince') ?? '')),
-        ], fn (string $val): bool => filled($val));
+        ], fn(string $val): bool => filled($val));
 
         return ! empty($addressParts) ? implode(', ', $addressParts) : null;
     }

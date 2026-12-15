@@ -31,7 +31,7 @@ class HrisUserResource extends JsonResource
             'role' => $role,
             'status' => $this->status,
             'profile_pic' => $this->profile_pic
-                ? Storage::disk('public')->url($this->profile_pic)
+                ? Storage::disk('external_storage')->url($this->profile_pic)
                 : null,
             'user_position' => $this->activeEmployee?->Designation ?? $this->user_position,
             'last_login_at' => $this->last_login_at,

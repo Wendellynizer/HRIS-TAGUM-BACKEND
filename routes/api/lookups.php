@@ -31,6 +31,7 @@ Route::prefix('lookups')
         Route::get('/contractual-charges', [LookupController::class, 'contractualCharges'])->name('contractual-charges');
         Route::get('/honorarium-charges', [LookupController::class, 'honorariumCharges'])->name('honorarium-charges');
         Route::get('/separation-causes', [LookupController::class, 'separationCauses'])->name('separation-causes');
+        Route::get('/document-categories', [LookupController::class, 'documentCategories'])->name('document-categories');
 
         Route::get('/active-employees', [ActiveEmployeeController::class, 'list'])->name('active-employees');
         Route::get('/employees', [EmployeeLookupController::class, 'index'])->name('employees');

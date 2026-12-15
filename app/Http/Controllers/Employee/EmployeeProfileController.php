@@ -81,12 +81,12 @@ class EmployeeProfileController extends Controller
         $payload = $employeeProfiles->toArray();
         $payload['data'] = $employeeProfiles->getCollection()->map(fn(PersonalInfo $item) => [
             'id' => $item->PMID,
-            'control_no' => $item->ControlNo,
+            'control_no' => $item->ControlNo,   
             'surname' => $item->Surname,
             'firstname' => $item->Firstname,
             'middlename' => $item->MIddlename,
             'profile_picture' => $item->Pics
-                ? Storage::disk('public')->url($item->Pics)
+                ? Storage::disk('external_storage')->url($item->Pics)
                 : null,
             'services' => $item->latestService,
         ])->values();

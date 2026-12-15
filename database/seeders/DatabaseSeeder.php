@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\PersonalInfo;
+use Dom\Document;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -20,6 +21,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             SalaryScheduleSeeder::class,
+            DocumentCategorySeeder::class,
         ]);
 
         PersonalInfo::factory()->count(50)->withRelations()->create();

@@ -55,7 +55,7 @@ class AppointmentController extends Controller
             ])
             ->filterPlacement($validated)
             ->orderByDesc('PMID')
-            ->get();
+            ->smartPaginate();
 
         return $resourceClass::collection($plantCodes);
     }

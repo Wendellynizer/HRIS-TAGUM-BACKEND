@@ -2,6 +2,15 @@
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
+use App\Constants\Constants;
+use App\Enums\User\UserType;
+use App\Models\DocumentCategory;
+use App\Models\EmployeeDocument;
+use App\Models\HrisUser;
+use App\Models\PersonalInfo;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\Sanctum;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -17,6 +26,27 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)
     ->use(DatabaseTransactions::class)
     ->in('Feature');
+
+
+// INITIAL beforeEach only on Feature/Documents
+pest()->beforeEach(function () {
+    Storage::fake(Constants::EXTERNAL_DISK_NAME);
+
+    $this->admin = HrisUser::factory()->create(
+        [
+            'control_no' => '000002',
+            'role' => UserType::Admin
+        ],
+    );
+    Sanctum::actingAs($this->admin, ['*']);
+
+    $this->employee = PersonalInfo::where('ControlNo', '000001')->firstOrFail();
+    $this->category = DocumentCategory::firstOrCreate([
+        'key_name' => 'pds',
+        'name' => 'Personal Data Sheet',
+        'is_active' => true
+    ]);
+})->in('Feature/Documents');
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +74,18 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function createEmployeeDocument(array $overrides = []): EmployeeDocument
 {
-    // ..
+    return EmployeeDocument::create(array_merge([
+        'control_no' => test()->employee->ControlNo,
+        'document_category_id' => test()->category->id,
+        'document_group_id' => null,
+        'title' => 'original.pdf',
+        'file_name' => 'hashed-name.pdf',
+        'file_path' => test()->employee->ControlNo . '/pds/hashed-name.pdf',
+        'mime_type' => 'application/pdf',
+        'file_size' => 1024,
+        'created_by' => test()->admin->id,
+        'updated_by' => test()->admin->id,
+    ], $overrides));
 }

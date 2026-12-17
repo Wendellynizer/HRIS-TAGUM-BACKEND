@@ -3,42 +3,113 @@
 namespace App\Http\Controllers\Document;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Documents\StoreBatchDocumentRequest;
+use App\Http\Requests\Documents\StoreDocumentRequest;
+use App\Models\DocumentCategory;
+use App\Models\EmployeeDocument;
+use App\Services\DocumentService;
 use Illuminate\Http\Request;
 
 class EmployeeDocumentController extends Controller
 {
-    public function showAllDocuments(Request $request)
+    public function __construct(
+        private readonly DocumentService $documentService
+    ) {}
+
+    public function showDocumentCategories(string $controlNo)
     {
-        //
+        $documents = $this->documentService->showDocumentCategories($controlNo);
+
+        return response()->json([
+            'success' => true,
+            'data' => $documents
+        ], 200);
     }
 
-    public function showDocument(Request $request)
+    public function showDocuments(string $controlNo, DocumentCategory $documentCategory)
     {
-        //
+        return EmployeeDocument::query()
+            ->where('control_no', $controlNo)
+            ->where('document_category_id', $documentCategory->id)
+            ->get();
     }
 
-    public function upload(Request $request)
+    public function showDocumentDetails(EmployeeDocument $document)
     {
-        //
+        return response()->json([
+            'success' => true,
+            'data' => $document
+        ], 200);
     }
 
-    public function batchUpload(Request $request)
+    public function upload(StoreDocumentRequest $request, string $controlNo)
     {
-        //
+        $validated = $request->validated();
+
+        $result = $this->documentService->upload($controlNo, $validated);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Document uploaded successfully',
+            'data' => $result
+        ], 201);
     }
 
-    public function rename(Request $request)
+    public function batchUpload(StoreBatchDocumentRequest $request, string $controlNo)
     {
-        //
+        $validated = $request->validated();
+
+        $result = $this->documentService->batchUpload($controlNo, $validated);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Document uploaded successfully',
+            'data' => $result
+        ], 201);
     }
 
-    public function delete(Request $request)
+    public function rename(Request $request, EmployeeDocument $document)
     {
-        //
+        $validated = $request->validate([
+            'file_name' => ['required', 'string', 'max:255']
+        ]);
+
+        $document->update([
+            'title' => $validated['file_name'],
+            'updated_by' => $request->user()->id
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Document renamed successfully',
+            'data' => $document->fresh()
+        ], 200);
+    }
+
+    public function delete(EmployeeDocument $document)
+    {
+        $this->documentService->delete($document);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Document deleted successfully',
+            'data' => null
+        ], 200);
     }
 
     public function batchDelete(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'document_ids' => ['required', 'array', 'min:1'],
+            'document_ids.*' => ['required', 'integer', 'distinct', 'exists:tblEmployeeDocument,id']
+        ]);
+
+        $this->documentService->batchDelete($validated['document_ids']);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Documents deleted successfully',
+            'data' => null
+        ], 200);
     }
 }

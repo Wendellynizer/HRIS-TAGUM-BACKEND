@@ -13,10 +13,24 @@ class DocumentCategorySeeder extends Seeder
      */
     public function run(): void
     {
-        DocumentCategory::create([
-            'key_name' => 'pds',
-            'name' => 'Personal Data Sheet',
-            'is_active' => true,
-        ]);
+        $categories = [
+            [
+                'key_name' => 'pds',
+                'name' => 'Personal Data Sheet',
+                'is_active' => true,
+            ],
+            [
+                'key_name' => 'appointment',
+                'name' => 'Appointment',
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($categories as $category) {
+            DocumentCategory::firstOrCreate(
+                ['key_name' => $category['key_name']],
+                $category,
+            );
+        }
     }
 }

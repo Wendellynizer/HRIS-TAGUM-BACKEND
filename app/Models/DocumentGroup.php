@@ -14,20 +14,9 @@ class DocumentGroup extends Model
 
     protected $fillable = [
         'name',
-        'is_active',
         'created_by',
         'updated_by',
     ];
-
-    /**
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'is_active' => 'boolean',
-        ];
-    }
 
     public function employeeDocuments(): HasMany
     {

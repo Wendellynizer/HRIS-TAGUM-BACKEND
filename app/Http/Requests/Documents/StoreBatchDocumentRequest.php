@@ -5,6 +5,7 @@ namespace App\Http\Requests\Documents;
 use App\Constants\Constants;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\File;
 
 class StoreBatchDocumentRequest extends FormRequest
@@ -25,7 +26,7 @@ class StoreBatchDocumentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'document_category_id' => ['required', 'exists:tblDocumentCategory,id'],
+            'document_category_id' => ['required', Rule::exists('tblDocumentCategory', 'id')->where('is_active', true)],
             'files' => ['required', 'array', 'min:1'],
             'files.*' => [
                 'required',

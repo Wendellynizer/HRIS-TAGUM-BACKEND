@@ -5,6 +5,7 @@ namespace App\Http\Requests\Documents;
 use App\Constants\Constants;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\File;
 
 class StoreDocumentRequest extends FormRequest
@@ -25,7 +26,7 @@ class StoreDocumentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'document_category_id' => ['required', 'exists:tblDocumentCategory,id'],
+            'document_category_id' => ['required', Rule::exists('tblDocumentCategory', 'id')->where('is_active', true)],
             'file' => [
                 'required',
                 'file',

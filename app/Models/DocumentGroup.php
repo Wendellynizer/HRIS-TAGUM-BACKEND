@@ -14,6 +14,7 @@ class DocumentGroup extends Model
 
     protected $fillable = [
         'name',
+        'employee_control_no',
         'created_by',
         'updated_by',
     ];

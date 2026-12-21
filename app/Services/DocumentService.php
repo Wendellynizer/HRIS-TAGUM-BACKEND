@@ -11,7 +11,7 @@ use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 class DocumentService
 {
-    public function showDocumentCategories(string $controlNo)
+    public function showRoot(string $controlNo)
     {
         if (blank($controlNo)) {
             throw new UnprocessableEntityHttpException('Control No. cannot be empty.');
@@ -26,21 +26,23 @@ class DocumentService
                     ->latest()
                     ->limit(4),
             ])
+            ->orderByRaw('CASE WHEN key_name = ? THEN 1 ELSE 0 END', ['misc'])
+            ->orderBy('name')
             ->get();
     }
 
-    public function showDocumentsFromCategory(string $controlNo, DocumentCategory $documentCategory)
-    {
-        return EmployeeDocument::query()
-            ->where('control_no', $controlNo)
-            ->where('document_category_id', $documentCategory)
-            ->get();
-    }
+    // public function showDocumentsFromCategory(string $controlNo, DocumentCategory $documentCategory)
+    // {
+    //     return EmployeeDocument::query()
+    //         ->where('control_no', $controlNo)
+    //         ->where('document_category_id', $documentCategory->id)
+    //         ->get();
+    // }
 
-    public function showDocumentDetails(string $id)
-    {
-        return EmployeeDocument::find($id);
-    }
+    // public function showDocumentDetails(string $id)
+    // {
+    //     return EmployeeDocument::find($id);
+    // }
 
     public function upload(string $controlNo, array $data)
     {
@@ -137,14 +139,13 @@ class DocumentService
     public function delete(EmployeeDocument $document)
     {
         $filePath = $document->file_path;
-        $fileExists = Storage::disk(Constants::EXTERNAL_DISK_NAME)->exists($filePath);
 
         DB::transaction(function () use ($document) {
             $document->delete();
         });
 
 
-        if ($filePath && $fileExists) {
+        if ($filePath) {
             Storage::disk(Constants::EXTERNAL_DISK_NAME)->delete($filePath);
         }
     }

@@ -5,7 +5,7 @@ test('it renames a document title', function () {
 
     $response = $this->postJson(
         route('documents.rename', $document->id),
-        ['file_name' => 'Updated PDS.pdf']
+        ['title' => 'Updated PDS.pdf']
     );
 
     $response->assertOk()

@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class EmployeeDocument extends Model
 {
@@ -38,7 +37,7 @@ class EmployeeDocument extends Model
 
     public function employee(): BelongsTo
     {
-        return $this->belongsTo(PersonalInfo::class, 'ControlNo', 'ControlNo');
+        return $this->belongsTo(PersonalInfo::class, 'control_no', 'ControlNo');
     }
 
     public function category(): BelongsTo

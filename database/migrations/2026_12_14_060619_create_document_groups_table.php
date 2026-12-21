@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::create('tblDocumentGroup', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
+            $table->string('employee_control_no')->index();
+            $table->string('name');
             $table->foreignId('created_by')->constrained('tblHrisUser');
             $table->foreignId('updated_by')->nullable()->constrained('tblHrisUser');
             $table->timestamps();
+
+            $table->unique(['employee_control_no', 'name']);
         });
     }
 

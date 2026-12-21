@@ -16,9 +16,9 @@ class EmployeeDocumentController extends Controller
         private readonly DocumentService $documentService
     ) {}
 
-    public function showDocumentCategories(string $controlNo)
+    public function showRoot(string $controlNo)
     {
-        $documents = $this->documentService->showDocumentCategories($controlNo);
+        $documents = $this->documentService->showRoot($controlNo);
 
         return response()->json([
             'success' => true,
@@ -28,10 +28,15 @@ class EmployeeDocumentController extends Controller
 
     public function showDocuments(string $controlNo, DocumentCategory $documentCategory)
     {
-        return EmployeeDocument::query()
+        $documents = EmployeeDocument::query()
             ->where('control_no', $controlNo)
             ->where('document_category_id', $documentCategory->id)
             ->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $documents
+        ], 200);
     }
 
     public function showDocumentDetails(EmployeeDocument $document)
@@ -63,19 +68,21 @@ class EmployeeDocumentController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Document uploaded successfully',
+            'message' => 'Documents uploaded successfully',
             'data' => $result
         ], 201);
     }
 
+    public function moveCategory() {}
+
     public function rename(Request $request, EmployeeDocument $document)
     {
         $validated = $request->validate([
-            'file_name' => ['required', 'string', 'max:255']
+            'title' => ['required', 'string', 'max:255']
         ]);
 
         $document->update([
-            'title' => $validated['file_name'],
+            'title' => $validated['title'],
             'updated_by' => $request->user()->id
         ]);
 

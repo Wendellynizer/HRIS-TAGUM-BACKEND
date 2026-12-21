@@ -24,6 +24,11 @@ class DocumentCategorySeeder extends Seeder
                 'name' => 'Appointment',
                 'is_active' => true,
             ],
+            [
+                'key_name' => 'misc',
+                'name' => 'Miscellaneous',
+                'is_active' => true,
+            ],
         ];
 
         foreach ($categories as $category) {

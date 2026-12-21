@@ -9,6 +9,7 @@ use App\Models\DocumentCategory;
 use App\Models\EmployeeDocument;
 use App\Services\DocumentService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class EmployeeDocumentController extends Controller
 {
@@ -73,8 +74,6 @@ class EmployeeDocumentController extends Controller
         ], 201);
     }
 
-    public function moveCategory() {}
-
     public function rename(Request $request, EmployeeDocument $document)
     {
         $validated = $request->validate([
@@ -117,6 +116,46 @@ class EmployeeDocumentController extends Controller
             'success' => true,
             'message' => 'Documents deleted successfully',
             'data' => null
+        ], 200);
+    }
+
+    public function moveToCategory(Request $request)
+    {
+        $validated = $request->validate([
+            'document_ids' => ['required', 'array', 'min:1'],
+            'document_ids.*' => ['required', 'integer', 'distinct', 'exists:tblEmployeeDocument,id'],
+            'document_category_id' => ['required', 'integer', Rule::exists('tblDocumentCategory', 'id')->where('is_active', true)],
+        ]);
+
+        $documents = $this->documentService->moveToCategory(
+            $validated['document_ids'],
+            $validated['document_category_id'],
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Documents moved to category successfully',
+            'data' => $documents
+        ], 200);
+    }
+
+    public function moveToGroup(Request $request)
+    {
+        $validated = $request->validate([
+            'document_ids' => ['required', 'array', 'min:1'],
+            'document_ids.*' => ['required', 'integer', 'distinct', 'exists:tblEmployeeDocument,id'],
+            'document_group_id' => ['nullable', 'integer', 'exists:tblDocumentGroup,id'],
+        ]);
+
+        $documents = $this->documentService->moveToGroup(
+            $validated['document_ids'],
+            $validated['document_group_id'] ?? null,
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Documents moved to group successfully',
+            'data' => $documents
         ], 200);
     }
 }

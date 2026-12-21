@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Constants\Constants;
 use App\Models\DocumentCategory;
+use App\Models\DocumentGroup;
 use App\Models\EmployeeDocument;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -167,5 +168,85 @@ class DocumentService
         }
 
         return $deletedCount;
+    }
+
+    public function moveToCategory(array $documentIds, int $documentCategoryId)
+    {
+        $category = DocumentCategory::whereKey($documentCategoryId)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $documents = EmployeeDocument::whereIn('id', $documentIds)->get();
+        $disk = Storage::disk(Constants::EXTERNAL_DISK_NAME);
+        $userId = request()->user()->id;
+        $movedFiles = [];
+
+        try {
+            $pendingUpdates = [];
+
+            foreach ($documents as $document) {
+                $updates = [
+                    'document_category_id' => $category->id,
+                    'updated_by' => $userId,
+                ];
+
+                $oldPath = $document->file_path;
+                if ($oldPath) {
+                    $fileName = $document->file_name ?: basename($oldPath);
+                    $newPath = "{$document->control_no}/{$category->key_name}/{$fileName}";
+
+                    if ($oldPath !== $newPath && $disk->exists($oldPath)) {
+                        $disk->move($oldPath, $newPath);
+                        $movedFiles[] = ['from' => $oldPath, 'to' => $newPath];
+                        $updates['file_path'] = $newPath;
+                    }
+                }
+
+                $pendingUpdates[$document->id] = $updates;
+            }
+
+            DB::transaction(function () use ($documents, $pendingUpdates) {
+                foreach ($documents as $document) {
+                    $document->update($pendingUpdates[$document->id]);
+                }
+            });
+        } catch (\Throwable $e) {
+            foreach ($movedFiles as $moved) {
+                if ($disk->exists($moved['to'])) {
+                    $disk->move($moved['to'], $moved['from']);
+                }
+            }
+
+            throw $e;
+        }
+
+        return EmployeeDocument::whereIn('id', $documentIds)->get();
+    }
+
+    public function moveToGroup(array $documentIds, ?int $documentGroupId)
+    {
+        $userId = request()->user()->id;
+
+        if ($documentGroupId === null) {
+            EmployeeDocument::whereIn('id', $documentIds)->update([
+                'document_group_id' => null,
+                'updated_by' => $userId,
+            ]);
+
+            return EmployeeDocument::whereIn('id', $documentIds)->get();
+        }
+
+        $group = DocumentGroup::findOrFail($documentGroupId);
+
+        EmployeeDocument::whereIn('id', $documentIds)
+            ->where('control_no', $group->employee_control_no)
+            ->update([
+                'document_group_id' => $group->id,
+                'updated_by' => $userId,
+            ]);
+
+        return EmployeeDocument::whereIn('id', $documentIds)
+            ->where('control_no', $group->employee_control_no)
+            ->get();
     }
 }

@@ -19,6 +19,8 @@ Route::middleware([
 
     Route::prefix('documents')->name('documents.')->group(function () {
         Route::post('/batch-delete', [EmployeeDocumentController::class, 'batchDelete'])->name('batch-delete');
+        Route::post('/move-to-category', [EmployeeDocumentController::class, 'moveToCategory'])->name('move-to-category');
+        Route::post('/move-to-group', [EmployeeDocumentController::class, 'moveToGroup'])->name('move-to-group');
         Route::get('/{document}', [EmployeeDocumentController::class, 'showDocumentDetails'])->name('show-document-details');
         Route::post('/{document}/rename', [EmployeeDocumentController::class, 'rename'])->name('rename');
         Route::post('/{document}/delete', [EmployeeDocumentController::class, 'delete'])->name('delete');

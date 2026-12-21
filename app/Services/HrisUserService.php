@@ -85,7 +85,8 @@ class HrisUserService
         $this->deleteStoredPhoto($user->profile_pic);
 
         return $photo instanceof UploadedFile
-            ? $photo->store('profile-photos', 'public')
+            // ? $photo->store('profile-photos', 'public')
+            ? $photo->store('profile-photos', 'external_storage')
             : null;
     }
 

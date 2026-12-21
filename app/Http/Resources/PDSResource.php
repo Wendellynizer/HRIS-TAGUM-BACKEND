@@ -82,7 +82,7 @@ class PDSResource extends JsonResource
             'issued_at' => $this->IssuedAt,
             'issued_on' => $this->IssuedOn,
             'date_accomplished' => $this->DateAccom,
-            'profile_pic' => $this->Pics ? Storage::disk('public')->url($this->Pics) : null,
+            'profile_pic' => $this->Pics ? Storage::disk('external_storage')->url($this->Pics) : null,
 
             'personal_addt' => PersonalInfoAdditionalResource::make($this->whenLoaded('personalInfoAdditional')),
 

@@ -25,6 +25,11 @@ class DocumentCategorySeeder extends Seeder
                 'is_active' => true,
             ],
             [
+                'key_name' => 'service_record',
+                'name' => 'Service Record',
+                'is_active' => true,
+            ],
+            [
                 'key_name' => 'misc',
                 'name' => 'Miscellaneous',
                 'is_active' => true,

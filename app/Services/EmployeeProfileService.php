@@ -12,7 +12,7 @@ class EmployeeProfileService
     public function getEmployeeProfileDetails(PersonalInfo $employee)
     {
         $data = $employee->load([
-            'personalInfoAdditional:ID,ControlNo,FatherFirstname,FatherMiddlename,MotherFirstname,MotherMiddlename,Rhouse,Rstreet,Rsubdivision,Rbarangay,Rcity,Rprovince',
+            'personalInfoAdditional:ID,ControlNo,CellphoneNo,FatherFirstname,FatherMiddlename,MotherFirstname,MotherMiddlename,Rhouse,Rstreet,Rsubdivision,Rbarangay,Rcity,Rprovince',
             'educations:PMID,ControlNo,Education,School,Degree,Graduated',
             'civilServices:PMID,ControlNo,CivilServe',
             'trainings:PMID,ControlNo,Training,Dates,DateFrom,DateTo',

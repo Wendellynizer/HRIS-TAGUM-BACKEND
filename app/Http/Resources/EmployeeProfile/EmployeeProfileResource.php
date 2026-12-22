@@ -34,9 +34,19 @@ class EmployeeProfileResource extends JsonResource
             ? $this->Address
             : $this->formatResidentialAddress($this->personalInfoAdditional);
 
+
+        $latestService = $this->relationLoaded('services')
+            ? $this->services->sortByDesc('ToDate')->first()
+            : null;
+
+        $isActive = $latestService?->FromDate && $latestService?->ToDate
+            ? today()->betweenIncluded($latestService->FromDate, $latestService->ToDate)
+            : false;
+
         return [
             'id' => $this->PMID,
             'control_no' => $this->ControlNo,
+            'is_active' => $isActive,
             'profile_picture' => $this->Pics
                 ? Storage::disk('external_storage')->url($this->Pics)
                 : null,
@@ -47,6 +57,7 @@ class EmployeeProfileResource extends JsonResource
             'birth_date' => $this->BirthDate?->format('Y-m-d') ?? $this->BirthDate,
             'birth_place' => $this->BirthPlace,
             'address' => $address,
+            'mobile_no' => $this->personalInfoAdditional?->CellphoneNo,
             'father_fullname' => $fatherFullname,
             'mother_fullname' => $motherFullname,
             'educations' => $this->whenLoaded(

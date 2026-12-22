@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Report;
 
 use App\Http\Controllers\Controller;
 use App\Models\PersonalInfo;
+use App\Models\PlantCodeItem\ContractualPlantCode;
+use App\Models\PlantCodeItem\HonorariumPlantCode;
+use App\Models\Service;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -60,6 +63,8 @@ class ReportController extends Controller
                     ['key' => 'division', 'label' => 'Division', 'type' => 'string'],
                     ['key' => 'section', 'label' => 'Section', 'type' => 'string'],
                     ['key' => 'branch', 'label' => 'Branch', 'type' => 'string'],
+                    ['key' => 'office_assignment', 'label' => 'Office Assignment', 'type' => 'string'],
+                    ['key' => 'charges', 'label' => 'Charges', 'type' => 'string'],
                     ['key' => 'from_date', 'label' => 'Appointment / From Date', 'type' => 'date'],
                     ['key' => 'to_date', 'label' => 'To Date', 'type' => 'date'],
                     ['key' => 'rate_mon', 'label' => 'Monthly Salary', 'type' => 'currency'],
@@ -188,7 +193,9 @@ class ReportController extends Controller
             $chunk->load(['latestService', 'personalInfoAdditional']);
         });
 
-        $rows = $records->values()->map(function (PersonalInfo $emp, int $index) {
+        [$contractualHeadings, $honorariumHeadings] = $this->loadOfficeAssignmentMaps($records);
+
+        $rows = $records->values()->map(function (PersonalInfo $emp, int $index) use ($contractualHeadings, $honorariumHeadings) {
             $latest = $emp->latestService;
 
             return [
@@ -223,6 +230,8 @@ class ReportController extends Controller
                 'division' => (string) ($latest?->Divisions ?? ''),
                 'section' => (string) ($latest?->Sections ?? ''),
                 'branch' => (string) ($latest?->Branch ?? ''),
+                'office_assignment' => $this->resolveOfficeAssignment($latest, $contractualHeadings, $honorariumHeadings),
+                'charges' => (string) ($latest?->Charges ?? ''),
                 'from_date' => $latest?->FromDate ? $latest->FromDate->format('Y-m-d') : '',
                 'to_date' => $latest?->ToDate ? $latest->ToDate->format('Y-m-d') : '',
                 'rate_mon' => $latest?->RateMon ? (float) $latest->RateMon : 0,
@@ -253,5 +262,86 @@ class ReportController extends Controller
             'preview_count' => $rows->count(),
             'rows' => $rows,
         ]);
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<int, PersonalInfo>  $records
+     * @return array{0: array<string, string>, 1: array<string, string>}
+     */
+    private function loadOfficeAssignmentMaps($records): array
+    {
+        $contractualCodes = [];
+        $honorariumCodes = [];
+
+        foreach ($records as $emp) {
+            $latest = $emp->latestService;
+            $plantCode = trim((string) ($latest?->PlantCode ?? ''));
+            if ($plantCode === '') {
+                continue;
+            }
+
+            $status = strtoupper(trim((string) ($latest?->Status ?? '')));
+            if ($status === 'CONTRACTUAL' || $status === 'JOB ORDER') {
+                $contractualCodes[] = $plantCode;
+            } elseif ($status === 'HONORARIUM') {
+                $honorariumCodes[] = $plantCode;
+            }
+        }
+
+        return [
+            $this->loadPlantCodeHeadings(ContractualPlantCode::class, $contractualCodes),
+            $this->loadPlantCodeHeadings(HonorariumPlantCode::class, $honorariumCodes),
+        ];
+    }
+
+    /**
+     * @param  class-string<ContractualPlantCode|HonorariumPlantCode>  $modelClass
+     * @param  array<int, string>  $plantCodes
+     * @return array<string, string>
+     */
+    private function loadPlantCodeHeadings(string $modelClass, array $plantCodes): array
+    {
+        $uniqueCodes = array_values(array_unique($plantCodes));
+        if ($uniqueCodes === []) {
+            return [];
+        }
+
+        $headings = [];
+
+        foreach (array_chunk($uniqueCodes, 1000) as $chunk) {
+            $rows = $modelClass::query()
+                ->whereIn('PlantCode', $chunk)
+                ->get(['PlantCode', 'Heading']);
+
+            foreach ($rows as $row) {
+                $code = trim((string) ($row->PlantCode ?? ''));
+                $heading = trim((string) ($row->Heading ?? ''));
+                if ($code !== '' && $heading !== '') {
+                    $headings[$code] = $heading;
+                }
+            }
+        }
+
+        return $headings;
+    }
+
+    /**
+     * @param  array<string, string>  $contractualHeadings
+     * @param  array<string, string>  $honorariumHeadings
+     */
+    private function resolveOfficeAssignment(?Service $service, array $contractualHeadings, array $honorariumHeadings): string
+    {
+        $plantCode = trim((string) ($service?->PlantCode ?? ''));
+        if ($plantCode === '') {
+            return '';
+        }
+
+        $status = strtoupper(trim((string) ($service?->Status ?? '')));
+
+        return match ($status) {
+            'CONTRACTUAL', 'JOB ORDER' => $contractualHeadings[$plantCode] ?? '',
+            'HONORARIUM' => $honorariumHeadings[$plantCode] ?? '',
+            default => '',
+        };
     }
 }

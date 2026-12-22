@@ -11,6 +11,7 @@ use App\Http\Resources\Lookups\OfficeResource;
 use App\Http\Resources\Lookups\SectionResource;
 use App\Models\Branch;
 use App\Models\CivilService;
+use App\Models\DepartmentHead;
 use App\Models\Designation;
 use App\Models\Division;
 use App\Models\DocumentCategory;
@@ -194,65 +195,6 @@ class LookupController extends Controller
         return response()->json(SectionResource::collection($sections));
     }
 
-    /**
-     * @return array<string, array<int, string>>
-     */
-    private function serviceFilterRules(bool $requireStatus = true): array
-    {
-        $statusPrefix = $requireStatus ? ['status'] : [];
-
-        return [
-            'status' => array_values(array_filter([
-                'nullable',
-                $requireStatus ? 'required_with:charge,appointment_from,appointment_to' : null,
-                'in:CONTRACTUAL,HONORARIUM,CASUAL',
-            ])),
-            'charge' => [
-                'exclude_if:status,CASUAL',
-                'nullable',
-                'required_with:' . implode(',', [...$statusPrefix, 'appointment_from', 'appointment_to']),
-                'string',
-            ],
-            'appointment_from' => [
-                'nullable',
-                'required_with:' . implode(',', [...$statusPrefix, 'charge', 'appointment_to']),
-                'date',
-            ],
-            'appointment_to' => [
-                'nullable',
-                'required_with:' . implode(',', [...$statusPrefix, 'charge', 'appointment_from']),
-                'date',
-                'after_or_equal:appointment_from',
-            ],
-        ];
-    }
-
-    /**
-     * @param array<string, mixed> $validated
-     */
-    private function hasServiceFilters(array $validated): bool
-    {
-        return filled($validated['status'] ?? null)
-            || filled($validated['charge'] ?? null)
-            || filled($validated['appointment_from'] ?? null)
-            || filled($validated['appointment_to'] ?? null);
-    }
-
-    /**
-     * @param array<string, mixed> $validated
-     */
-    private function applyServiceFilters($query, array $validated): void
-    {
-        $status = $validated['status'] ?? null;
-        $charge = $validated['charge'] ?? null;
-        $appointmentFrom = $validated['appointment_from'] ?? null;
-        $appointmentTo = $validated['appointment_to'] ?? null;
-
-        $query->when(filled($status), fn($q) => $q->where('xService.Status', $status))
-            ->when(filled($charge), fn($q) => $q->where('xService.Charges', $charge))
-            ->when(filled($appointmentFrom), fn($q) => $q->where('xService.FromDate', '>=', $appointmentFrom))
-            ->when(filled($appointmentTo), fn($q) => $q->where('xService.ToDate', '<=', $appointmentTo));
-    }
 
     /**
      * lookups.employee-statuses.
@@ -343,48 +285,14 @@ class LookupController extends Controller
         return response()->json($sepCauses);
     }
 
-    public function officeAssignments(Request $request): JsonResponse
+    public function officeAssignments(): JsonResponse
     {
-        $validated = $request->validate([
-            'status' => ['nullable', Rule::enum(PlantCodeType::class)],
-        ]);
+        $departmentHeads = DepartmentHead::select(
+            ['id', 'designation', 'full_name', 'surname', 'firstname', 'middlename', 'office', 'department_id', 'status']
+        )
+            ->get();
 
-        $status = isset($validated['status'])
-            ? PlantCodeType::from($validated['status'])
-            : null;
-
-        if ($status === PlantCodeType::Casual) {
-            return response()->json([]);
-        }
-
-        $query = match ($status) {
-            PlantCodeType::Contractual => $this->headingQuery(ContractualPlantCode::class)->distinct(),
-            PlantCodeType::Honorarium => $this->headingQuery(HonorariumPlantCode::class)->distinct(),
-            null => $this->headingQuery(ContractualPlantCode::class)
-                ->union($this->headingQuery(HonorariumPlantCode::class)),
-        };
-
-        $headings = $query
-            ->orderBy('Heading')
-            ->pluck('Heading')
-            ->map(fn($heading) => trim((string) $heading))
-            ->filter(fn($heading) => $heading !== '')
-            ->unique()
-            ->sort(SORT_STRING | SORT_FLAG_CASE)
-            ->values();
-
-        return response()->json($headings);
-    }
-
-    /**
-     * @param class-string<ContractualPlantCode|HonorariumPlantCode> $modelClass
-     */
-    private function headingQuery(string $modelClass): Builder
-    {
-        return $modelClass::query()
-            ->select('Heading')
-            ->whereNotNull('Heading')
-            ->where('Heading', '!=', '');
+        return response()->json($departmentHeads);
     }
 
     public function funds(): JsonResponse
@@ -431,6 +339,66 @@ class LookupController extends Controller
         return response()->json($categories);
     }
 
+    /**
+     * @return array<string, array<int, string>>
+     */
+    private function serviceFilterRules(bool $requireStatus = true): array
+    {
+        $statusPrefix = $requireStatus ? ['status'] : [];
+
+        return [
+            'status' => array_values(array_filter([
+                'nullable',
+                $requireStatus ? 'required_with:charge,appointment_from,appointment_to' : null,
+                'in:CONTRACTUAL,HONORARIUM,CASUAL',
+            ])),
+            'charge' => [
+                'exclude_if:status,CASUAL',
+                'nullable',
+                'required_with:' . implode(',', [...$statusPrefix, 'appointment_from', 'appointment_to']),
+                'string',
+            ],
+            'appointment_from' => [
+                'nullable',
+                'required_with:' . implode(',', [...$statusPrefix, 'charge', 'appointment_to']),
+                'date',
+            ],
+            'appointment_to' => [
+                'nullable',
+                'required_with:' . implode(',', [...$statusPrefix, 'charge', 'appointment_from']),
+                'date',
+                'after_or_equal:appointment_from',
+            ],
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $validated
+     */
+    private function hasServiceFilters(array $validated): bool
+    {
+        return filled($validated['status'] ?? null)
+            || filled($validated['charge'] ?? null)
+            || filled($validated['appointment_from'] ?? null)
+            || filled($validated['appointment_to'] ?? null);
+    }
+
+    /**
+     * @param array<string, mixed> $validated
+     */
+    private function applyServiceFilters($query, array $validated): void
+    {
+        $status = $validated['status'] ?? null;
+        $charge = $validated['charge'] ?? null;
+        $appointmentFrom = $validated['appointment_from'] ?? null;
+        $appointmentTo = $validated['appointment_to'] ?? null;
+
+        $query->when(filled($status), fn($q) => $q->where('xService.Status', $status))
+            ->when(filled($charge), fn($q) => $q->where('xService.Charges', $charge))
+            ->when(filled($appointmentFrom), fn($q) => $q->where('xService.FromDate', '>=', $appointmentFrom))
+            ->when(filled($appointmentTo), fn($q) => $q->where('xService.ToDate', '<=', $appointmentTo));
+    }
+
     private function filteredChargesQuery(Request $request)
     {
         $validated = $request->validate([
@@ -451,5 +419,16 @@ class LookupController extends Controller
             ->select('Charges')
             ->distinct()
             ->orderBy('Charges');
+    }
+
+    /**
+     * @param class-string<ContractualPlantCode|HonorariumPlantCode> $modelClass
+     */
+    private function headingQuery(string $modelClass): Builder
+    {
+        return $modelClass::query()
+            ->select('Heading')
+            ->whereNotNull('Heading')
+            ->where('Heading', '!=', '');
     }
 }

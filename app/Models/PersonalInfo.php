@@ -80,6 +80,8 @@ class PersonalInfo extends Model
             'BirthDate' => 'date:Y-m-d',
             'IssuedOn' => 'datetime',
             'DateAccom' => 'datetime',
+            'Weights' => 'decimal:2',
+            'Heights' => 'decimal:2',
         ];
     }
 

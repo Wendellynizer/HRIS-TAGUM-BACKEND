@@ -115,6 +115,7 @@ class PDSPayload
                 'citizenship_status' => '',
                 'birth_country' => '',
                 'philsys_no' => '1234-5678-9012-3456',
+                'pwd_id' => 'PWD-1234-5678',
             ],
 
             'pwd' => [

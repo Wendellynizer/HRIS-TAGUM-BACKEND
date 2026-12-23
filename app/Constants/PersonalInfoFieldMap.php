@@ -106,6 +106,7 @@ final class PersonalInfoFieldMap
         'citizenship_status' => 'citizenshipStatus',
         'birth_country' => 'birthcountry',
         'philsys_no' => 'PhilSysNo',
+        'pwd_id' => 'pwd_id',
     ];
 
     /**

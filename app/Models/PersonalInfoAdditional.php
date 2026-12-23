@@ -61,6 +61,7 @@ class PersonalInfoAdditional extends Model
         'citizenshipStatus',
         'birthcountry',
         'PhilSysNo',
+        'pwd_id',
     ];
 
     public function personalInfo(): BelongsTo

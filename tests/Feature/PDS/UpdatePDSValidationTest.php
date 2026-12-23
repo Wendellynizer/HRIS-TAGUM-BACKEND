@@ -137,3 +137,14 @@ test('philsys_no in personal_addt enforces max length 50', function () {
     $response->assertUnprocessable()
         ->assertJsonValidationErrors(['personal_addt.philsys_no']);
 });
+
+test('pwd_id in personal_addt enforces max length 50', function () {
+    $response = $this->postJson(route('update', $this->person), [
+        'personal_addt' => [
+            'pwd_id' => str_repeat('1', 51),
+        ],
+    ]);
+
+    $response->assertUnprocessable()
+        ->assertJsonValidationErrors(['personal_addt.pwd_id']);
+});

@@ -31,6 +31,7 @@ class UpdatePDSTest extends TestCase
                 'rstreet' => 'Main St',
                 'email_add' => 'updated.email@example.org',
                 'philsys_no' => '9876-5432-1098-7654',
+                'pwd_id' => 'PWD-9876-5432',
             ],
         ]);
 
@@ -42,7 +43,8 @@ class UpdatePDSTest extends TestCase
             ->assertJsonPath('data.surname', 'UpdatedSurname')
             ->assertJsonPath('data.firstname', 'UpdatedFirstname')
             ->assertJsonPath('data.address', $expectedAddress)
-            ->assertJsonPath('data.personal_addt.philsys_no', '9876-5432-1098-7654');
+            ->assertJsonPath('data.personal_addt.philsys_no', '9876-5432-1098-7654')
+            ->assertJsonPath('data.personal_addt.pwd_id', 'PWD-9876-5432');
 
         $this->assertDatabaseHas('xPersonal', [
             'ControlNo' => $personalInfo->ControlNo,
@@ -57,6 +59,7 @@ class UpdatePDSTest extends TestCase
             'Rstreet' => 'Main St',
             'EmailAdd' => 'updated.email@example.org',
             'PhilSysNo' => '9876-5432-1098-7654',
+            'pwd_id' => 'PWD-9876-5432',
         ]);
     }
 
